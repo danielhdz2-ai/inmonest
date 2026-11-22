@@ -54,3 +54,8 @@ export function shouldIncludePathInSitemap(path: string): boolean {
   if (!shouldIncludeGestoriaDeepPathInSitemap(path)) return false
   return true
 }
+
+/** Solo pregenerar barrios prioritarios en build (Vercel Hobby). Resto → 404 (dynamicParams: false). */
+export function barcelonaBarrioStaticParams(barrioSlugs: readonly string[]) {
+  return barrioSlugs.filter((barrio) => SITEMAP_BCN_BARRIOS.has(barrio)).map((barrio) => ({ barrio }))
+}

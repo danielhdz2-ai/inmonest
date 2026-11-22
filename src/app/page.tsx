@@ -22,6 +22,9 @@ import { CtaBand } from '@/components/ui/CtaBand'
 const BASE_URL = 'https://inmonest.com'
 const HERO_VIDEO = `${BASE_URL}/video/gestoria-hero-walking.mp4`
 
+/** 30 días — consumo Vercel Hobby (ver docs/VERCEL_CONSUMO_SANEAR.md) */
+export const revalidate = 2_592_000
+
 export const metadata: Metadata = {
   title: 'Gestoría inmobiliaria online · 5.0 en Google (20 opiniones)',
   description:

@@ -7,11 +7,14 @@ import {
 } from '@/lib/barcelona-alquiler-habitacion-barrios'
 import { getCiudadImage } from '@/lib/gestoria-images'
 import { withGestoriaIndexRobots } from '@/lib/gestoria-indexacion-tier'
+import { barcelonaBarrioStaticParams } from '@/lib/sitemap-crawl-budget'
 
 const BASE_URL = 'https://inmonest.com'
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
-  return BARCELONA_HABITACION_BARRIO_SLUGS.map((barrio) => ({ barrio }))
+  return barcelonaBarrioStaticParams(BARCELONA_HABITACION_BARRIO_SLUGS)
 }
 
 export async function generateMetadata({

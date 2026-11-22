@@ -8,11 +8,14 @@ import {
 } from '@/lib/barcelona-pack-arras-documental-barrios'
 import { getCiudadImage } from '@/lib/gestoria-images'
 import { withGestoriaIndexRobots } from '@/lib/gestoria-indexacion-tier'
+import { barcelonaBarrioStaticParams } from '@/lib/sitemap-crawl-budget'
 
 const BASE_URL = 'https://inmonest.com'
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
-  return BARCELONA_PACK_ARRAS_DOCUMENTAL_BARRIO_SLUGS.map((barrio) => ({ barrio }))
+  return barcelonaBarrioStaticParams(BARCELONA_PACK_ARRAS_DOCUMENTAL_BARRIO_SLUGS)
 }
 
 export async function generateMetadata({

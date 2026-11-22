@@ -9,9 +9,6 @@ export const metadata: Metadata = {
   robots: 'noindex, nofollow', // No indexar páginas 404
 }
 
-// Forzar status 404 en el servidor
-export const dynamic = 'force-dynamic'
-
 export default function NotFound() {
   return (
     <>

@@ -13,12 +13,19 @@
 | Más bots bloqueados (SEO/IA, no Googlebot) | Menos lecturas ISR de terceros |
 | `vercel.json` + sitemap: CDN 7–30 días | Menos transferencia edge↔origen |
 
-## Fase 2 — Tras medir 7 días en dashboard
+## Fase 2 — Implementada (control continuo)
 
-1. Vercel → Logs: filtrar rutas con más invocaciones; añadir `noindex` puntual si alguna escapa.
-2. Reducir `generateStaticParams` de barrios BCN a `SITEMAP_BCN_BARRIOS` (opcional: resto on-demand).
-3. Pausar envíos masivos de indexación GSC hasta consumo &lt; 60 %.
-4. Valorar `output: 'export'` solo en silos 100 % estáticos (evaluar caso a caso).
+| Medida | Archivo |
+|--------|---------|
+| Barrios BCN: solo 8 prioritarios en build + `dynamicParams: false` | `sitemap-crawl-budget.ts`, `barcelona/*/page.tsx` |
+| CI: `revalidate` ≥ 7d y sin `force-dynamic` en marketing | `scripts/audit-vercel-isr.mjs`, `.github/workflows/vercel-budget.yml` |
+| Home ISR 30d; 404 sin `force-dynamic` | `src/app/page.tsx`, `not-found.tsx` |
+| Maintenance semanal → solo manual | `.github/workflows/maintenance-bot.yml` |
+
+Tras medir 7 días en dashboard:
+
+1. Vercel → Logs: rutas con más invocaciones.
+2. Pausar envíos masivos GSC si consumo &gt; 70 %.
 
 ## Fase 3 — Si el negocio exige miles de URLs indexadas
 

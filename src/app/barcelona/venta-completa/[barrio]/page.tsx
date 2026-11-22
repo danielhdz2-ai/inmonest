@@ -7,11 +7,14 @@ import {
   listBarcelonaVentaCompletaBarrios,
 } from '@/lib/barcelona-venta-completa-barrios'
 import { withGestoriaIndexRobots } from '@/lib/gestoria-indexacion-tier'
+import { barcelonaBarrioStaticParams } from '@/lib/sitemap-crawl-budget'
 
 const BASE_URL = 'https://inmonest.com'
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
-  return BARCELONA_VENTA_COMPLETA_SLUGS.map((barrio) => ({ barrio }))
+  return barcelonaBarrioStaticParams(BARCELONA_VENTA_COMPLETA_SLUGS)
 }
 
 export async function generateMetadata({
