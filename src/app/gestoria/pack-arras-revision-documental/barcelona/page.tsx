@@ -9,7 +9,7 @@ const config = PACK_ARRAS_DOCUMENTAL_CIUDADES.barcelona
 
 export const metadata = buildPackArrasDocumentalMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function PackArrasDocumentalBarcelonaPage() {
   return (

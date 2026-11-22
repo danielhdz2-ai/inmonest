@@ -8,7 +8,7 @@ const config = PRESTAMO_PARTICULARES_CIUDADES.valencia
 
 export const metadata = buildPrestamoParticularesMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function PrestamoParticularesValenciaPage() {
   return <PrestamoParticularesCiudadLanding config={config} />

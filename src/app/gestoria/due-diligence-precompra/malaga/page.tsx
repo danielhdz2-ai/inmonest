@@ -5,7 +5,7 @@ const config = DUE_DILIGENCE_CIUDADES.malaga
 
 export const metadata = buildDueDiligenceMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function DueDiligenceMalagaPage() {
   return <DueDiligenceCiudadLanding config={config} />

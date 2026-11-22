@@ -5,7 +5,7 @@ const config = PACK_ARRAS_VENDEDOR_CIUDADES.sevilla
 
 export const metadata = buildMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function PackArrasVendedorSevillaPage() {
   return <PackArrasVendedorCiudadLanding config={config} />

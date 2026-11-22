@@ -5,7 +5,7 @@ const config = ALQUILER_HABITACION_CIUDADES['san-sebastian']
 
 export const metadata = buildMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function ContratoAlquilerHabitacionSanSebastianPage() {
   return <AlquilerHabitacionCiudadLanding config={config} />

@@ -8,7 +8,7 @@ const config = PACK_ARRAS_DOCUMENTAL_CIUDADES.bilbao
 
 export const metadata = buildPackArrasDocumentalMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function PackArrasDocumentalBilbaoPage() {
   return <PackArrasDocumentalCiudadLanding config={config} />

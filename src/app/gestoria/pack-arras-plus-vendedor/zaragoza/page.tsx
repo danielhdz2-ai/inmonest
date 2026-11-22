@@ -5,7 +5,7 @@ const config = PACK_ARRAS_VENDEDOR_CIUDADES.zaragoza
 
 export const metadata = buildMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function PackArrasVendedorZaragozaPage() {
   return <PackArrasVendedorCiudadLanding config={config} />

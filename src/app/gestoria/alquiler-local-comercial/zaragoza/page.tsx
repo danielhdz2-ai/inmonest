@@ -8,7 +8,7 @@ const config = ALQUILER_LOCAL_COMERCIAL_CIUDADES.zaragoza
 
 export const metadata = buildAlquilerLocalComercialMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function AlquilerLocalComercialZaragozaPage() {
   return <AlquilerLocalComercialCiudadLanding config={config} />

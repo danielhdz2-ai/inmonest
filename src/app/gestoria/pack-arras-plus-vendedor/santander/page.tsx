@@ -8,7 +8,7 @@ const config = PACK_ARRAS_VENDEDOR_CIUDADES.santander
 
 export const metadata = buildPackArrasVendedorMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function PackArrasVendedorSantanderPage() {
   return <PackArrasVendedorCiudadLanding config={config} />

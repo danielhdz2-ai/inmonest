@@ -5,7 +5,7 @@ const config = DUE_DILIGENCE_CIUDADES.murcia
 
 export const metadata = buildMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function DueDiligenceMurciaPage() {
   return <DueDiligenceCiudadLanding config={config} />

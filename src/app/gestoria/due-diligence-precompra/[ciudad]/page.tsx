@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ciudad: s
   return buildDueDiligenceMetadata(config)
 }
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default async function DueDiligenceCiudadDinamicaPage({
   params,

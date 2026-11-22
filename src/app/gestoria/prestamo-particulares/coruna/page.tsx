@@ -5,7 +5,7 @@ const config = PRESTAMO_PARTICULARES_CIUDADES.coruna
 
 export const metadata = buildMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function PrestamoParticularesCorunaPage() {
   return <PrestamoParticularesCiudadLanding config={config} />

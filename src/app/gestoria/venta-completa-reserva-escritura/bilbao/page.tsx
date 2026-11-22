@@ -5,7 +5,7 @@ const config = VENTA_COMPLETA_CIUDADES.bilbao
 
 export const metadata = buildVentaCompletaMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function VentaCompletaBilbaoPage() {
   return <VentaCompletaCiudadLanding config={config} />

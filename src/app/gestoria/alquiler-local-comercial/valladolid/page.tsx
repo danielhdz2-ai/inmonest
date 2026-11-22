@@ -5,7 +5,7 @@ const config = ALQUILER_LOCAL_COMERCIAL_CIUDADES.valladolid
 
 export const metadata = buildMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function AlquilerLocalComercialValladolidPage() {
   return <AlquilerLocalComercialCiudadLanding config={config} />

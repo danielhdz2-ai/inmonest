@@ -5,7 +5,7 @@ const config = PRESTAMO_PARTICULARES_CIUDADES.santander
 
 export const metadata = buildMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function PrestamoParticularesSantanderPage() {
   return <PrestamoParticularesCiudadLanding config={config} />

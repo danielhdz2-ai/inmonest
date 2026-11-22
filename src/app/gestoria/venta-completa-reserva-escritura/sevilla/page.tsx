@@ -5,7 +5,7 @@ const config = VENTA_COMPLETA_CIUDADES.sevilla
 
 export const metadata = buildVentaCompletaMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function VentaCompletaSevillaPage() {
   return <VentaCompletaCiudadLanding config={config} />

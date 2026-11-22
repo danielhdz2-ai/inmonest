@@ -5,7 +5,7 @@ const config = VENTA_COMPLETA_CIUDADES.madrid
 
 export const metadata = buildVentaCompletaMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function VentaCompletaMadridPage() {
   return <VentaCompletaCiudadLanding config={config} />

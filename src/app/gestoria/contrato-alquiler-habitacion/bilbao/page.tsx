@@ -8,7 +8,7 @@ const config = ALQUILER_HABITACION_CIUDADES.bilbao
 
 export const metadata = buildAlquilerHabitacionMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function ContratoAlquilerHabitacionBilbaoPage() {
   return <AlquilerHabitacionCiudadLanding config={config} />

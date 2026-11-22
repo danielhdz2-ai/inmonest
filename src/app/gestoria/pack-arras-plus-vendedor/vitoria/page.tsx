@@ -8,7 +8,7 @@ const config = PACK_ARRAS_VENDEDOR_CIUDADES.vitoria
 
 export const metadata = buildPackArrasVendedorMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function PackArrasVendedorVitoriaPage() {
   return <PackArrasVendedorCiudadLanding config={config} />

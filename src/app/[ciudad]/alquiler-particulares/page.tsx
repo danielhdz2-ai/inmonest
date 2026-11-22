@@ -9,7 +9,7 @@ import {
 import { getAlquilerParticularesCiudadDatos } from '@/lib/alquiler-particulares-ciudad-datos'
 import { getPortalAlquilerParticularesMeta } from '@/lib/portal-ciudad-generic'
 
-export const revalidate = 43200
+export const revalidate = 2592000
 
 const BASE_URL = 'https://inmonest.com'
 

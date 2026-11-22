@@ -19,6 +19,20 @@ import {
   PORTAL_CLOSED_REDIRECTS,
 } from '@/lib/portal-closed'
 import { resolvePortalEmbudoRedirect } from '@/lib/portal-embudo-redirects'
+import { shouldIncludePathInSitemap } from '@/lib/sitemap-crawl-budget'
+
+function withCrawlBudgetHeaders(request: NextRequest, response: NextResponse): NextResponse {
+  const { pathname } = request.nextUrl
+  if (pathname.startsWith('/api/')) return response
+  if (!shouldIncludePathInSitemap(pathname)) {
+    response.headers.set('X-Robots-Tag', 'noindex, follow')
+    response.headers.set(
+      'Cache-Control',
+      'public, s-maxage=604800, stale-while-revalidate=2592000',
+    )
+  }
+  return response
+}
 
 export async function middleware(request: NextRequest) {
   const host = request.headers.get('host')?.split(':')[0]?.toLowerCase()
@@ -95,7 +109,9 @@ export async function middleware(request: NextRequest) {
     'GPTBot', 'ChatGPT-User', 'CCBot', 'anthropic-ai', 'Claude-Web',
     'cohere-ai', 'Omgilibot', 'Omgili', 'FacebookBot', 'Bytespider',
     'PetalBot', 'SemrushBot', 'AhrefsBot', 'DotBot', 'MJ12bot',
-    'BLEXBot', 'DataForSeoBot'
+    'BLEXBot', 'DataForSeoBot', 'Google-Extended', 'Applebot-Extended',
+    'meta-externalagent', 'ImagesiftBot', 'Timpibot', 'Scrapy',
+    'AwarioBot', 'SeekportBot', 'ZoominfoBot', 'serpstatbot',
   ]
   
   if (blockedBots.some(bot => userAgent.includes(bot))) {
@@ -253,7 +269,7 @@ export async function middleware(request: NextRequest) {
   const needsAuthCheck = protectedPaths.some((p) => pathname.startsWith(p))
 
   if (!needsAuthCheck) {
-    return NextResponse.next({ request })
+    return withCrawlBudgetHeaders(request, NextResponse.next({ request }))
   }
 
   let supabaseResponse = NextResponse.next({ request })
@@ -309,7 +325,7 @@ export async function middleware(request: NextRequest) {
     console.error('[middleware] auth check failed, allowing request through:', err)
   }
 
-  return supabaseResponse
+  return withCrawlBudgetHeaders(request, supabaseResponse)
 }
 
 // ── CONFIGURACIÓN ──────────────────────────────────────────────────────────

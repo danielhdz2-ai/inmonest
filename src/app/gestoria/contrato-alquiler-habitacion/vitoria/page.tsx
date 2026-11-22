@@ -5,7 +5,7 @@ const config = ALQUILER_HABITACION_CIUDADES.vitoria
 
 export const metadata = buildMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function ContratoAlquilerHabitacionVitoriaPage() {
   return <AlquilerHabitacionCiudadLanding config={config} />

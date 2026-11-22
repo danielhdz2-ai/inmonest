@@ -46,7 +46,7 @@ export async function generateMetadata({
   }
 }
 
-export const revalidate = 86400  // 24 horas (antes: 1h - optimizado para reducir CPU)
+export const revalidate = 2592000
 
 export default async function ContratoAlquilerPremiumCiudadPage({
   params,

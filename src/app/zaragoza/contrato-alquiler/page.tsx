@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 }
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function ContratoAlquilerZaragozaPage() {
   return <ContratoAlquilerCiudadPremium config={cfg} />

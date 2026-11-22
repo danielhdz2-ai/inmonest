@@ -2,14 +2,14 @@ import type { MetadataRoute } from 'next'
 import { AGENCIAS_GESTORIA_CIUDAD_SLUGS } from '@/lib/agencias-gestoria-ciudades'
 import { isGestoriaPathIndexable } from '@/lib/gestoria-indexacion-tier'
 import { buildInventarioSitemapEntries, dedupeSitemapByUrl } from '@/lib/sitemap-inventario'
-
-export const revalidate = 86400
+/** 7 días — ver src/lib/vercel-isr-config.ts */
+export const revalidate = 604_800
 
 const BASE_URL = 'https://inmonest.com'
 const today = new Date()
 
 const STATIC_PAGES: MetadataRoute.Sitemap = [
-  { url: BASE_URL, lastModified: today, changeFrequency: 'daily', priority: 1.0 },
+  { url: BASE_URL, lastModified: today, changeFrequency: 'monthly', priority: 1.0 },
   { url: `${BASE_URL}/gestoria`, lastModified: today, changeFrequency: 'weekly', priority: 0.9 },
   { url: `${BASE_URL}/opiniones`, lastModified: today, changeFrequency: 'weekly', priority: 0.88 },
   { url: `${BASE_URL}/gestoria/contrato-alquiler`, lastModified: today, changeFrequency: 'weekly', priority: 0.95 },

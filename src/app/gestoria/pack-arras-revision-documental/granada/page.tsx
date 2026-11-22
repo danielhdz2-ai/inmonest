@@ -5,7 +5,7 @@ const config = PACK_ARRAS_DOCUMENTAL_CIUDADES.granada
 
 export const metadata = buildMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function PackArrasDocumentalGranadaPage() {
   return <PackArrasDocumentalCiudadLanding config={config} />

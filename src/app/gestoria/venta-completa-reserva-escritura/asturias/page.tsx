@@ -8,7 +8,7 @@ const config = VENTA_COMPLETA_CIUDADES.asturias
 
 export const metadata = buildVentaCompletaMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function VentaCompletaAsturiasPage() {
   return <VentaCompletaCiudadLanding config={config} />

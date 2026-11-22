@@ -8,7 +8,7 @@ const config = ALQUILER_LOCAL_COMERCIAL_CIUDADES.valencia
 
 export const metadata = buildAlquilerLocalComercialMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function AlquilerLocalComercialValenciaPage() {
   return <AlquilerLocalComercialCiudadLanding config={config} />

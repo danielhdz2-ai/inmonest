@@ -8,7 +8,7 @@ const config = PRESTAMO_PARTICULARES_CIUDADES.zaragoza
 
 export const metadata = buildPrestamoParticularesMetadata(config)
 
-export const revalidate = 86400
+export const revalidate = 2592000
 
 export default function PrestamoParticularesZaragozaPage() {
   return <PrestamoParticularesCiudadLanding config={config} />
