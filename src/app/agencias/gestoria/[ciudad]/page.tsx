@@ -14,6 +14,9 @@ export function generateStaticParams() {
   return AGENCIAS_GESTORIA_CIUDAD_SLUGS.map((ciudad) => ({ ciudad }))
 }
 
+export const dynamicParams = false
+
+
 /** Redirige /agencias/gestoria/{ciudad} → /gestoria/{ciudad}/agencias (301 vía seo-redirects + fallback) */
 export default async function AgenciasGestoriaCiudadRedirect({ params }: Props) {
   const { ciudad: slug } = await params

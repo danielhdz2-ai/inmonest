@@ -10,6 +10,9 @@ export function generateStaticParams() {
   return gestoriaCiudadesSoloRutaDinamicaParams()
 }
 
+export const dynamicParams = false
+
+
 export async function generateMetadata({ params }: { params: Promise<{ ciudad: string }> }) {
   const { ciudad } = await params
   const config = ALQUILER_LOCAL_COMERCIAL_CIUDADES[ciudad]

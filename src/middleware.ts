@@ -106,12 +106,15 @@ export async function middleware(request: NextRequest) {
   
   const userAgent = request.headers.get('user-agent') || ''
   const blockedBots = [
-    'GPTBot', 'ChatGPT-User', 'CCBot', 'anthropic-ai', 'Claude-Web',
+    'GPTBot', 'ChatGPT-User', 'CCBot', 'anthropic-ai', 'Claude-Web', 'ClaudeBot',
     'cohere-ai', 'Omgilibot', 'Omgili', 'FacebookBot', 'Bytespider',
     'PetalBot', 'SemrushBot', 'AhrefsBot', 'DotBot', 'MJ12bot',
     'BLEXBot', 'DataForSeoBot', 'Google-Extended', 'Applebot-Extended',
     'meta-externalagent', 'ImagesiftBot', 'Timpibot', 'Scrapy',
     'AwarioBot', 'SeekportBot', 'ZoominfoBot', 'serpstatbot',
+    'YandexBot', 'Baiduspider', 'Amazonbot', 'Diffbot', 'YouBot',
+    'FriendlyCrawler', 'MauiBot', 'PerplexityBot', 'Quora-Bot',
+    'SiteAuditBot', 'VelenPublicWebCrawler', 'YisouSpider',
   ]
   
   if (blockedBots.some(bot => userAgent.includes(bot))) {
@@ -339,6 +342,6 @@ export const config = {
      * - favicon.ico
      * - public folder
      */
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|sitemap\\.xml|robots\\.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?|txt|xml)$).*)',
   ],
 }

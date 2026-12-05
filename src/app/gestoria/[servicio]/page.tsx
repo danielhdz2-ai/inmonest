@@ -876,6 +876,9 @@ export function generateStaticParams() {
   return Object.keys(SERVICIOS).map((servicio) => ({ servicio }))
 }
 
+export const dynamicParams = false
+
+
 export async function generateMetadata({
   params,
 }: {

@@ -28,6 +28,9 @@ export function generateStaticParams() {
   return LEGACY_CIUDAD_SLUGS.map((ciudad) => ({ ciudad }))
 }
 
+export const dynamicParams = false
+
+
 export default async function AsesoriaCompraCiudadLegacyRedirect({
   params,
 }: {

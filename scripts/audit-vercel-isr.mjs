@@ -3,6 +3,7 @@
  * Evita regresiones que disparan ISR/CPU en Vercel Hobby.
  * - revalidate en marketing >= 7 días (604800)
  * - marketing sin force-dynamic
+ * - cualquier generateStaticParams en marketing → dynamicParams false
  * - barcelona/[barrio] usa barcelonaBarrioStaticParams + dynamicParams false
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -56,6 +57,18 @@ for (const file of files) {
         `❌ revalidate=${n} (< ${MIN_REVALIDATE_SEC}s) en ${relPosix}`,
       )
     }
+  }
+}
+
+for (const file of files) {
+  const rel = relative(ROOT, file).replace(/\\/g, '/')
+  if (!isMarketingRel(rel)) continue
+  const src = readFileSync(file, 'utf8')
+  const hasStaticParams = /export\s+function\s+generateStaticParams/.test(src)
+  if (!hasStaticParams) continue
+  if (!/export\s+const\s+dynamicParams\s*=\s*false/.test(src)) {
+    failed = true
+    console.error(`❌ generateStaticParams sin dynamicParams=false: ${rel}`)
   }
 }
 

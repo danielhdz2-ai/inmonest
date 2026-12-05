@@ -20,6 +20,9 @@ export function generateStaticParams() {
   return AGENCIAS_GESTORIA_CIUDAD_SLUGS.map((ciudad) => ({ ciudad }))
 }
 
+export const dynamicParams = false
+
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { ciudad: slug } = await params
   const ciudad = getAgenciaGestoriaCiudad(slug)

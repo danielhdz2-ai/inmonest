@@ -18,9 +18,12 @@
 | Medida | Archivo |
 |--------|---------|
 | Barrios BCN: solo 8 prioritarios en build + `dynamicParams: false` | `sitemap-crawl-budget.ts`, `barcelona/*/page.tsx` |
+| **Todas** las rutas con `generateStaticParams` → `dynamicParams: false` | `[ciudad]`, `gestoria/*/[ciudad]`, etc. |
 | CI: `revalidate` ≥ 7d y sin `force-dynamic` en marketing | `scripts/audit-vercel-isr.mjs`, `.github/workflows/vercel-budget.yml` |
 | Home ISR 30d; 404 sin `force-dynamic` | `src/app/page.tsx`, `not-found.tsx` |
-| Maintenance semanal → solo manual | `.github/workflows/maintenance-bot.yml` |
+| Maintenance **mensual** (GitHub → `/api/maintenance`) | `.github/workflows/maintenance-bot.yml` |
+| Middleware sin pasar por `sitemap.xml` / `robots.txt` | `src/middleware.ts` matcher |
+| Home + imágenes: caché CDN 7–30 días | `vercel.json`, `next.config.ts` `images.minimumCacheTTL` |
 
 Tras medir 7 días en dashboard:
 

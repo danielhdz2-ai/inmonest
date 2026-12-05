@@ -17,6 +17,9 @@ export function generateStaticParams() {
   return CIUDADES_PORTAL_EXTENDIDAS_SLUGS.map((ciudad) => ({ ciudad }))
 }
 
+export const dynamicParams = false
+
+
 export async function generateMetadata({
   params,
 }: {

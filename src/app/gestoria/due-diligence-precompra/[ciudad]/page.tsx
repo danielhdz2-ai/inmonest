@@ -10,6 +10,9 @@ export function generateStaticParams() {
   return gestoriaDueDiligenceDinamicaParams()
 }
 
+export const dynamicParams = false
+
+
 export async function generateMetadata({ params }: { params: Promise<{ ciudad: string }> }) {
   const { ciudad } = await params
   const config = DUE_DILIGENCE_CIUDADES[ciudad]

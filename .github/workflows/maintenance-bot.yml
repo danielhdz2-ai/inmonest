@@ -3,8 +3,8 @@ name: '🔧 Bot de Mantenimiento - Limpieza Avanzada'
 on:
   # NOTA: Requiere CRON_SECRET configurado en GitHub Secrets (ver CONFIGURAR_SECRETS_GITHUB.md)
   schedule:
-    # Todos los lunes a las 06:00 AM UTC (08:00 AM España)
-    - cron: '0 6 * * 1'
+    # Día 1 de cada mes 06:00 UTC — menos Fluid CPU en Vercel Hobby
+    - cron: '0 6 1 * *'
   workflow_dispatch:  # Permitir ejecución manual desde GitHub
 
 jobs:

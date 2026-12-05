@@ -54,6 +54,9 @@ export function generateStaticParams() {
   return Object.keys(CIUDADES).map((ciudad) => ({ ciudad }))
 }
 
+export const dynamicParams = false
+
+
 export async function generateMetadata({
   params,
 }: {

@@ -18,6 +18,9 @@ export function generateStaticParams() {
   return CONTRATOS_INMOBILIARIOS_CIUDAD_SLUGS.map((ciudad) => ({ ciudad }))
 }
 
+export const dynamicParams = false
+
+
 export async function generateMetadata({
   params,
 }: {
