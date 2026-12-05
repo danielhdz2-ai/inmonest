@@ -18,34 +18,77 @@
       "source": "/sitemap.xml",
       "headers": [
         { "key": "Cache-Control", "value": "public, s-maxage=604800, stale-while-revalidate=2592000" },
+        { "key": "CDN-Cache-Control", "value": "public, s-maxage=604800, stale-while-revalidate=2592000" },
         { "key": "X-Robots-Tag", "value": "noai, noimageai" }
       ]
     },
     {
       "source": "/",
       "headers": [
-        { "key": "Cache-Control", "value": "public, s-maxage=604800, stale-while-revalidate=2592000" },
+        { "key": "Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=120" },
         { "key": "X-Robots-Tag", "value": "noai, noimageai" }
       ]
     },
     {
-      "source": "/(gestoria|vender-casa|agencias|contacto|seguridad|blog|servicios|opiniones|hipoteca|calculadora-gastos-compra|calculadora-gastos-alquiler|calculadora-ahorro-comisiones|vender-piso-sin-agencia|sobre-nosotros|contratos-inmobiliarios)",
+      "source": "/gestoria/:path*",
       "headers": [
-        { "key": "Cache-Control", "value": "public, s-maxage=604800, stale-while-revalidate=2592000" },
+        { "key": "Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=120" },
         { "key": "X-Robots-Tag", "value": "noai, noimageai" }
       ]
     },
     {
-      "source": "/barcelona/contrato-(arras|alquiler)/:barrio",
+      "source": "/barcelona/:path*",
       "headers": [
-        { "key": "Cache-Control", "value": "public, s-maxage=604800, stale-while-revalidate=2592000" },
+        { "key": "Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=120" },
+        { "key": "X-Robots-Tag", "value": "noai, noimageai" }
+      ]
+    },
+    {
+      "source": "/blog/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=120" },
         { "key": "X-Robots-Tag", "value": "noai, noimageai" }
       ]
     },
     {
       "source": "/:ciudad/(alquiler-particulares|alquiler-sin-agencia|contrato-alquiler|contrato-arras|vender-piso|pisos|alquiler-temporada|pisos-particulares-sin-comision)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, s-maxage=604800, stale-while-revalidate=2592000" },
+        { "key": "Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=120" },
+        { "key": "X-Robots-Tag", "value": "noai, noimageai" }
+      ]
+    },
+    {
+      "source": "/(vender-casa|agencias|contacto|seguridad|servicios|opiniones|hipoteca|calculadora-gastos-compra|calculadora-gastos-alquiler|calculadora-ahorro-comisiones|vender-piso-sin-agencia|sobre-nosotros|contratos-inmobiliarios|cookies|privacidad|aviso-legal|terminos)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=120" },
+        { "key": "X-Robots-Tag", "value": "noai, noimageai" }
+      ]
+    },
+    {
+      "source": "/(castellon|bilbao|granada|mallorca|zaragoza)/(contrato-alquiler|contrato-arras)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "public, s-maxage=2592000, stale-while-revalidate=2592000" },
+        { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=120" },
         { "key": "X-Robots-Tag", "value": "noai, noimageai" }
       ]
     },
@@ -58,4 +101,3 @@
   ],
   "crons": []
 }
-

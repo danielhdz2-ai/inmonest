@@ -68,11 +68,11 @@ async function cleanDemandListings(): Promise<{ deleted: number }> {
   return { deleted: rows.length }
 }
 
-async function cleanBrokenImages(origin: string): Promise<{ deleted: number; checked: number }> {
+async function cleanBrokenImages(): Promise<{ deleted: number; checked: number }> {
   const portalOr = "or=(" + HOTLINK_PORTALS.map(p => ilike('source_portal', p + '%')).join(',') + ")"
 
   const res = await fetch(
-    SUPABASE_URL + "/rest/v1/listings?status=eq.published&" + portalOr + "&select=id&limit=80&order=published_at.asc",
+    SUPABASE_URL + "/rest/v1/listings?status=eq.published&" + portalOr + "&select=id&limit=25&order=published_at.asc",
     { headers: h() }
   )
   if (!res.ok) return { deleted: 0, checked: 0 }
@@ -80,7 +80,7 @@ async function cleanBrokenImages(origin: string): Promise<{ deleted: number; che
   const listings = await res.json() as Array<{ id: string }>
   let deleted = 0
 
-  const CONCURRENCY = 10
+  const CONCURRENCY = 5
   for (let i = 0; i < listings.length; i += CONCURRENCY) {
     const batch = listings.slice(i, i + CONCURRENCY)
     await Promise.all(batch.map(async ({ id }) => {
@@ -99,10 +99,10 @@ async function cleanBrokenImages(origin: string): Promise<{ deleted: number; che
       }
 
       try {
-        const proxyUrl = origin + "/api/img-proxy?url=" + encodeURIComponent(firstUrl)
-        const check = await fetch(proxyUrl, {
+        const check = await fetch(firstUrl, {
           method: 'HEAD',
           signal: AbortSignal.timeout(6000),
+          redirect: 'follow',
         })
         if (!check.ok) {
           await del('listing_images', "listing_id=eq." + id)
@@ -120,7 +120,7 @@ async function cleanBrokenImages(origin: string): Promise<{ deleted: number; che
 
 async function cleanFewPhotosAgencies(): Promise<{ deleted: number }> {
   const res = await fetch(
-    SUPABASE_URL + "/rest/v1/listings?status=eq.published&is_particular=eq.false&select=id&limit=200&order=published_at.asc",
+    SUPABASE_URL + "/rest/v1/listings?status=eq.published&is_particular=eq.false&select=id&limit=50&order=published_at.asc",
     { headers: h() }
   )
   if (!res.ok) return { deleted: 0 }
@@ -128,7 +128,7 @@ async function cleanFewPhotosAgencies(): Promise<{ deleted: number }> {
   const listings = await res.json() as Array<{ id: string }>
   let deleted = 0
 
-  const CONCURRENCY = 15
+  const CONCURRENCY = 8
   for (let i = 0; i < listings.length; i += CONCURRENCY) {
     const batch = listings.slice(i, i + CONCURRENCY)
     await Promise.all(batch.map(async ({ id }) => {
@@ -165,12 +165,11 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'SUPABASE_SERVICE_KEY no configurado' }, { status: 500 })
   }
 
-  const origin    = request.nextUrl.origin
   const startedAt = Date.now()
 
   const [demandR, brokenR, photosR] = await Promise.allSettled([
     cleanDemandListings(),
-    cleanBrokenImages(origin),
+    cleanBrokenImages(),
     cleanFewPhotosAgencies(),
   ])
 

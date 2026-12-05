@@ -24,6 +24,8 @@
 | Maintenance **mensual** (GitHub → `/api/maintenance`) | `.github/workflows/maintenance-bot.yml` |
 | Middleware sin pasar por `sitemap.xml` / `robots.txt` | `src/middleware.ts` matcher |
 | Home + imágenes: caché CDN 7–30 días | `vercel.json`, `next.config.ts` `images.minimumCacheTTL` |
+| Cabeceras `CDN-Cache-Control` / `Vercel-CDN-Cache-Control` en landings | `vercel.json`, `marketing-cdn-headers.ts`, middleware |
+| Maintenance sin `/api/img-proxy` + lotes más pequeños | `api/maintenance/route.ts` |
 
 Tras medir 7 días en dashboard:
 

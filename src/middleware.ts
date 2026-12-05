@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import {
-  publicApiLimit,
   authedApiLimit,
   authLimit,
   publishLimit,
@@ -20,17 +19,20 @@ import {
 } from '@/lib/portal-closed'
 import { resolvePortalEmbudoRedirect } from '@/lib/portal-embudo-redirects'
 import { shouldIncludePathInSitemap } from '@/lib/sitemap-crawl-budget'
+import {
+  applyMarketingCdnHeaders,
+  isMarketingCdnCacheablePath,
+} from '@/lib/marketing-cdn-headers'
 
-function withCrawlBudgetHeaders(request: NextRequest, response: NextResponse): NextResponse {
+function withCrawlBudgetHeaders(
+  request: NextRequest,
+  response: NextResponse,
+): NextResponse {
   const { pathname } = request.nextUrl
-  if (pathname.startsWith('/api/')) return response
-  if (!shouldIncludePathInSitemap(pathname)) {
-    response.headers.set('X-Robots-Tag', 'noindex, follow')
-    response.headers.set(
-      'Cache-Control',
-      'public, s-maxage=604800, stale-while-revalidate=2592000',
-    )
-  }
+  if (!isMarketingCdnCacheablePath(pathname, request.method)) return response
+
+  const noindex = !shouldIncludePathInSitemap(pathname)
+  applyMarketingCdnHeaders(response, noindex ? { noindex: true } : undefined)
   return response
 }
 
@@ -44,6 +46,25 @@ export async function middleware(request: NextRequest) {
   }
 
   const { pathname } = request.nextUrl
+
+  const userAgent = request.headers.get('user-agent') || ''
+  const blockedBots = [
+    'GPTBot', 'ChatGPT-User', 'CCBot', 'anthropic-ai', 'Claude-Web', 'ClaudeBot',
+    'cohere-ai', 'Omgilibot', 'Omgili', 'FacebookBot', 'Bytespider',
+    'PetalBot', 'SemrushBot', 'AhrefsBot', 'DotBot', 'MJ12bot',
+    'BLEXBot', 'DataForSeoBot', 'Google-Extended', 'Applebot-Extended',
+    'meta-externalagent', 'ImagesiftBot', 'Timpibot', 'Scrapy',
+    'AwarioBot', 'SeekportBot', 'ZoominfoBot', 'serpstatbot',
+    'YandexBot', 'Baiduspider', 'Amazonbot', 'Diffbot', 'YouBot',
+    'FriendlyCrawler', 'MauiBot', 'PerplexityBot', 'Quora-Bot',
+    'SiteAuditBot', 'VelenPublicWebCrawler', 'YisouSpider',
+    'Sogou', 'Exabot', 'MegaIndex', 'rogerbot', 'ltx71', 'Pinterestbot',
+    'archive.org_bot', 'ia_archiver', 'BUbiNG', 'linkdexbot', 'SeznamBot',
+  ]
+
+  if (blockedBots.some((bot) => userAgent.includes(bot))) {
+    return new NextResponse('Bot not allowed', { status: 403 })
+  }
 
   if (isPortalListingApi(pathname)) {
     return NextResponse.json({ error: 'Portal de anuncios desactivado' }, { status: 410 })
@@ -102,25 +123,6 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // ── 0. BLOQUEO DE BOTS AGRESIVOS (protección CPU) ─────────────────────────
-  
-  const userAgent = request.headers.get('user-agent') || ''
-  const blockedBots = [
-    'GPTBot', 'ChatGPT-User', 'CCBot', 'anthropic-ai', 'Claude-Web', 'ClaudeBot',
-    'cohere-ai', 'Omgilibot', 'Omgili', 'FacebookBot', 'Bytespider',
-    'PetalBot', 'SemrushBot', 'AhrefsBot', 'DotBot', 'MJ12bot',
-    'BLEXBot', 'DataForSeoBot', 'Google-Extended', 'Applebot-Extended',
-    'meta-externalagent', 'ImagesiftBot', 'Timpibot', 'Scrapy',
-    'AwarioBot', 'SeekportBot', 'ZoominfoBot', 'serpstatbot',
-    'YandexBot', 'Baiduspider', 'Amazonbot', 'Diffbot', 'YouBot',
-    'FriendlyCrawler', 'MauiBot', 'PerplexityBot', 'Quora-Bot',
-    'SiteAuditBot', 'VelenPublicWebCrawler', 'YisouSpider',
-  ]
-  
-  if (blockedBots.some(bot => userAgent.includes(bot))) {
-    return new NextResponse('Bot not allowed', { status: 403 })
-  }
-
   // ── 0.5 NORMALIZACIÓN DE URLs Y CANÓNICAS ALTERNATIVAS ────────────────────
   
   // Eliminar trailing slash (excepto para root /)
@@ -163,8 +165,11 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 301)
   }
 
-  // Teléfono pegado a slug de ciudad (GSC: /barcelona/+34745022862 o /bilbao/ 34745022862)
-  const decodedPath = decodeURIComponent(pathname)
+  const needsPhoneJunkRedirects =
+    pathname.includes('34745022862') || /\/\d{9,}/.test(pathname) || /%2B3474/i.test(pathname)
+  const decodedPath = needsPhoneJunkRedirects ? decodeURIComponent(pathname) : pathname
+
+  if (needsPhoneJunkRedirects) {
   const gestoriaPhoneSlug = decodedPath.match(/^\/([a-z0-9-]+)\/\+34745022862\/?$/)
   if (gestoriaPhoneSlug) {
     const url = request.nextUrl.clone()
@@ -201,6 +206,7 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone()
     url.pathname = '/'
     return NextResponse.redirect(url, 301)
+  }
   }
 
   // ── 1. RATE LIMITING (primero para evitar spam) ───────────────────────────
@@ -342,6 +348,6 @@ export const config = {
      * - favicon.ico
      * - public folder
      */
-    '/((?!_next/static|_next/image|favicon.ico|sitemap\\.xml|robots\\.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?|txt|xml)$).*)',
+    '/((?!_next/static|_next/image|_next/data|favicon.ico|sw\\.js|sitemap\\.xml|robots\\.txt|.*\\.(?:svg|png|jpg|jpeg|jfif|gif|webp|avif|ico|woff2?|txt|xml|mp4|webm|json)$).*)',
   ],
 }

@@ -217,6 +217,8 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 2_592_000,
+    deviceSizes: [640, 828, 1200],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256],
     // CDNs externos usados por los scrapers — evita errores de dominio no permitido
     remotePatterns: [
       { protocol: 'https', hostname: 'cdnsolvproep.solvia.es' },
