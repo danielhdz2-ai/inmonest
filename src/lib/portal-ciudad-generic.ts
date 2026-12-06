@@ -5,7 +5,6 @@ import {
   type LandingsCiudadPremiumSlug,
 } from '@/lib/landings-ciudad-premium'
 import { getCiudadPortalNombre } from '@/lib/ciudades-portal'
-import { GESTORIA_GOOGLE_AGGREGATE } from '@/lib/gestoria-reviews-schema'
 import { getPortalCiudadEnriquecimiento } from '@/lib/portal-ciudad-enriquecimiento'
 
 export type PortalCiudadDatos = {
