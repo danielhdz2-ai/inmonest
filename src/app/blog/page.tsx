@@ -34,6 +34,17 @@ const RECURSOS = [
 
 const ARTICULOS = [
   {
+    slug: 'inmonest-gestoria-inmobiliaria-particulares-sin-agencia',
+    href: '/blog/inmonest-gestoria-inmobiliaria-particulares-sin-agencia',
+    titulo: 'Qué es Inmonest: gestoría inmobiliaria para comprar y vender entre particulares',
+    resumen:
+      'Qué hace Inmonest hoy, diferencia con agencias, todos los trámites para compradores y vendedores sin inmobiliaria, proceso online y despacho Barcelona.',
+    fecha: '6 de diciembre de 2026',
+    categoria: 'Gestoría',
+    lectura: '14 min',
+    etiqueta: 'Nuevo',
+  },
+  {
     slug: 'errores-comprar-piso-entre-particulares-2026',
     href: '/blog/errores-comprar-piso-entre-particulares-2026',
     titulo: '10 errores al comprar piso entre particulares (guía 2026)',
