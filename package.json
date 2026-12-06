@@ -23,7 +23,8 @@
     "detect-404s": "npx tsx scripts/detect-404s.mts",
     "audit:seo": "node scripts/audit-seo-regression.mjs",
     "audit:vercel-isr": "node scripts/audit-vercel-isr.mjs",
-    "audit:gestoria-landings": "node scripts/audit-gestoria-landing-quality.mjs"
+    "audit:gestoria-landings": "node scripts/audit-gestoria-landing-quality.mjs",
+    "audit:landings-live": "npx tsx scripts/audit-landings-live.mts"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

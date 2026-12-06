@@ -31,7 +31,6 @@ export const GESTORIA_INDEXAR_PRIORIDAD_ALTA = [
   '/gestoria/revision-alquiler',
   '/gestoria/revision-correccion-arras',
   '/gestoria/asesoramiento-arras-venta',
-  '/gestoria/contrato-arras',
   '/gestoria/cuanto-cuesta-contrato-alquiler',
   '/gestoria/guia-arras-penitenciales',
   '/gestoria/acompanamiento-reserva-arras',

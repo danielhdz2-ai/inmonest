@@ -3,16 +3,35 @@ import {
   GESTORIA_INDEXAR_PRIORIDAD_MEDIA,
 } from '@/lib/gestoria-indexar-urls'
 
-/** Barrios BCN con contenido y prioridad GSC (roadmap); el resto sigue vivo pero fuera del sitemap. */
+/**
+ * Barrios BCN con landing completa (todas las rutas /barcelona/.../[barrio]).
+ * Debe coincidir con los slugs definidos en los módulos barcelona-*-barrios.
+ */
 export const SITEMAP_BCN_BARRIOS = new Set([
+  'barceloneta',
+  'ciutat-vella',
+  'diagonal-mar',
   'eixample',
-  'gracia',
-  'sants',
-  'les-corts',
-  'sant-antoni',
-  'poblenou',
-  'sarria',
+  'el-born',
+  'el-carmel',
+  'el-clot',
   'el-raval',
+  'gracia',
+  'horta',
+  'horta-guinardo',
+  'hostafrancs',
+  'la-barceloneta',
+  'la-marina',
+  'les-corts',
+  'montjuic',
+  'nou-barris',
+  'pedralbes',
+  'poblenou',
+  'sant-andreu',
+  'sant-antoni',
+  'sants',
+  'sarria',
+  'vila-olimpica',
 ])
 
 const PRIORIDAD_SITEMAP = new Set([
@@ -55,7 +74,7 @@ export function shouldIncludePathInSitemap(path: string): boolean {
   return true
 }
 
-/** Solo pregenerar barrios prioritarios en build (Vercel Hobby). Resto → 404 (dynamicParams: false). */
+/** Pregenera en build todos los barrios con contenido (evita 404 con dynamicParams: false). */
 export function barcelonaBarrioStaticParams(barrioSlugs: readonly string[]) {
-  return barrioSlugs.filter((barrio) => SITEMAP_BCN_BARRIOS.has(barrio)).map((barrio) => ({ barrio }))
+  return barrioSlugs.map((barrio) => ({ barrio }))
 }

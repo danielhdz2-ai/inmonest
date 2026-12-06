@@ -16,6 +16,17 @@ import {
   GESTORIA_INDEXAR_PRIORIDAD_MEDIA,
 } from '@/lib/gestoria-indexar-urls'
 
+/** URLs que en producción son 301/308: el sitemap debe listar el destino canónico. */
+const SITEMAP_CANONICAL_PATH: Record<string, string> = {
+  '/gestoria/contrato-arras': '/gestoria/arras-penitenciales',
+  '/gestoria/granada': '/granada/contrato-alquiler',
+  '/gestoria/palma': '/gestoria/mallorca',
+}
+
+function canonicalizeMarketingPath(path: string): string {
+  return SITEMAP_CANONICAL_PATH[path] ?? path
+}
+
 /** Rutas de landings gestoría en sitemap (presupuesto de rastreo acotado). */
 export function collectIndexableMarketingPaths(): string[] {
   const fromLandings = LANDINGS_POR_CIUDAD.filter((l) => SITEMAP_LANDING_IDS.has(l.id)).flatMap((landing) =>
@@ -38,9 +49,11 @@ export function collectIndexableMarketingPaths(): string[] {
     ...getBarcelonaPackArrasDocumentalBarrioPaths(),
   ]
 
-  return [...new Set([...fromLandings, ...fromGestoria, ...portalHubs, ...barcelonaBarrios])].filter(
-    (path) => isGestoriaPathIndexable(path) && shouldIncludePathInSitemap(path),
-  )
+  const raw = [...new Set([...fromLandings, ...fromGestoria, ...portalHubs, ...barcelonaBarrios])]
+    .map(canonicalizeMarketingPath)
+    .filter((path) => isGestoriaPathIndexable(path) && shouldIncludePathInSitemap(path))
+
+  return [...new Set(raw)]
 }
 
 type ChangeFreq = NonNullable<MetadataRoute.Sitemap[0]['changeFrequency']>
