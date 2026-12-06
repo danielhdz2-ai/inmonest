@@ -38,10 +38,10 @@ const ARTICULOS = [
     href: '/blog/inmonest-gestoria-inmobiliaria-particulares-sin-agencia',
     titulo: 'Qué es Inmonest: gestoría inmobiliaria para comprar y vender entre particulares',
     resumen:
-      'Qué hace Inmonest hoy, diferencia con agencias, todos los trámites para compradores y vendedores sin inmobiliaria, proceso online y despacho Barcelona.',
+      'Qué es Inmonest, gestoría para particulares, módulos con imagen por servicio, tabla para contratar online y trámites comprador/vendedor sin agencia.',
     fecha: '6 de diciembre de 2026',
     categoria: 'Gestoría',
-    lectura: '14 min',
+    lectura: '18 min',
     etiqueta: 'Nuevo',
   },
   {
