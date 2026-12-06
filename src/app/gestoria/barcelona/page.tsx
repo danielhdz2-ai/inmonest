@@ -28,7 +28,9 @@ import { listBarcelonaVentaCompletaBarrios } from '@/lib/barcelona-venta-complet
 import { listBarcelonaAlquilerBarrios } from '@/lib/barcelona-contrato-alquiler-barrios'
 import { listBarcelonaArrasBarrios } from '@/lib/barcelona-contrato-arras-barrios'
 import GestoriaCiudadHubAboveFold from '@/components/GestoriaCiudadHubAboveFold'
+import BarcelonaConversionStrip from '@/components/BarcelonaConversionStrip'
 import { gestoriaHubWhatsAppMessage } from '@/lib/gestoria-contact'
+import { precioLabel } from '@/lib/gestoria-precios-ui'
 
 const BASE_URL = 'https://inmonest.com'
 const CIUDAD = 'barcelona'
@@ -94,20 +96,35 @@ export default function GestoriaBarcelonaPage() {
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
-                href="#servicios"
+                href="/gestoria/solicitar/contrato-alquiler"
                 className="inline-flex items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-sm font-bold text-forest-900 shadow-lg shadow-black/30 transition hover:bg-gold-400"
               >
-                Ver servicios
+                Solicitar LAU — {precioLabel('contrato-alquiler', 'barcelona')}
               </Link>
               <Link
-                href="/gestoria"
+                href="/barcelona/contrato-alquiler"
                 className="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/10 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15"
               >
-                Todos los contratos
+                Guía alquiler Barcelona
+              </Link>
+              <Link
+                href="#servicios"
+                className="inline-flex items-center justify-center rounded-full border border-white/25 px-8 py-3.5 text-sm font-semibold text-white/90 transition hover:bg-white/10"
+              >
+                Ver todos los servicios
               </Link>
             </div>
+            <p className="mt-4 text-sm text-white/70">
+              ¿Entraste buscando pisos?{' '}
+              <Link href="/barcelona/alquiler-particulares" className="font-semibold text-gold-200 underline">
+                Te explicamos el cambio a gestoría
+              </Link>
+              .
+            </p>
           </div>
         </GestoriaHeroFullBleed>
+
+        <BarcelonaConversionStrip variant="hub" />
 
         <GestoriaCiudadAgenciasBanner ciudadSlug="barcelona" ciudadNombre="Barcelona" />
 

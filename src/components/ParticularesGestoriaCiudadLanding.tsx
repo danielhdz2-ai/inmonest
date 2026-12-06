@@ -20,6 +20,7 @@ import {
 import { precioLabel } from '@/lib/gestoria-precios-ui'
 import { GESTORIA_NAV_SOLICITAR_LABEL_MOBILE, GESTORIA_SOLICITAR_HUB } from '@/lib/gestoria-nav'
 import { LANDINGS_CIUDAD_PREMIUM_SLUGS } from '@/lib/landings-ciudad-premium'
+import BarcelonaConversionStrip from '@/components/BarcelonaConversionStrip'
 
 const BASE_URL = 'https://inmonest.com'
 
@@ -97,8 +98,16 @@ export default function ParticularesGestoriaCiudadLanding({
   const waPath = variant === 'hub' ? `/${ciudad}` : `/${ciudad}/${waSegment}`
   const waHref = buildGestoriaWhatsAppHref(gestoriaWhatsAppMessageForPath(waPath))
 
-  const h1 =
-    variant === 'pisos'
+  const isBarcelonaPortalAlquiler =
+    ciudad === 'barcelona' &&
+    (variant === 'alquiler-particulares' ||
+      variant === 'alquiler-sin-agencia' ||
+      variant === 'pisos' ||
+      variant === 'pisos-sin-comision')
+
+  const h1 = isBarcelonaPortalAlquiler
+    ? `¿Buscabas pisos en Barcelona?`
+    : variant === 'pisos'
       ? `Particulares en ${nombre}: contrato LAU y arras`
       : variant === 'hub'
         ? `Gestoría inmobiliaria en ${nombre} para particulares`
@@ -110,14 +119,17 @@ export default function ParticularesGestoriaCiudadLanding({
               ? `Pisos de particulares en ${nombre}`
               : `Alquiler entre particulares en ${nombre}`
 
-  const h1Accent =
-    variant === 'pisos' || variant === 'pisos-sin-comision'
+  const h1Accent = isBarcelonaPortalAlquiler
+    ? 'Hacemos el contrato LAU · desde 145 €'
+    : variant === 'pisos' || variant === 'pisos-sin-comision'
       ? 'sin portal, con gestoría online'
       : variant === 'vender-piso'
         ? 'arras, venta integral y gestoría'
         : variant === 'alquiler-sin-agencia'
           ? 'contrato LAU, temporada y habitación'
           : 'con contrato LAU blindado'
+
+  const gestoriaBreadcrumbHref = ciudad === 'barcelona' ? '/gestoria/barcelona' : '/gestoria'
 
   const faqMerged = [TRANSITION_FAQ, ...faqs.filter((f) => f.q !== TRANSITION_FAQ.q)]
 
@@ -185,8 +197,8 @@ export default function ParticularesGestoriaCiudadLanding({
               Inicio
             </Link>
             <span>/</span>
-            <Link href="/gestoria" className="hover:text-white/70 transition-colors">
-              Gestoría
+            <Link href={gestoriaBreadcrumbHref} className="hover:text-white/70 transition-colors">
+              Gestoría {ciudad === 'barcelona' ? 'Barcelona' : ''}
             </Link>
             <span>/</span>
             <span className="text-white/70">{nombre}</span>
@@ -194,7 +206,7 @@ export default function ParticularesGestoriaCiudadLanding({
 
           <div className="inline-flex items-center gap-2 bg-gold-500/15 border border-gold-500/30 rounded-full px-3.5 py-1 mb-4">
             <span className="text-xs font-semibold text-gold-300 tracking-wide uppercase">
-              Gestoría para particulares
+              {isBarcelonaPortalAlquiler ? 'No listamos anuncios · gestoría LAU' : 'Gestoría para particulares'}
             </span>
           </div>
 
@@ -229,14 +241,16 @@ export default function ParticularesGestoriaCiudadLanding({
               href={contratoHref}
               className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
             >
-              Ver landing {nombre}
+              Guía contrato alquiler · {nombre}
             </Link>
-            <Link
-              href={GESTORIA_SOLICITAR_HUB}
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-gold-400/50 text-gold-200 font-semibold hover:bg-gold-500/10 transition-colors"
-            >
-              {GESTORIA_NAV_SOLICITAR_LABEL_MOBILE}
-            </Link>
+            {ciudad === 'barcelona' && (
+              <Link
+                href="/gestoria/barcelona"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-gold-400/50 text-gold-200 font-semibold hover:bg-gold-500/10 transition-colors"
+              >
+                Hub gestoría Barcelona
+              </Link>
+            )}
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4">
@@ -258,12 +272,23 @@ export default function ParticularesGestoriaCiudadLanding({
         <div className="max-w-4xl mx-auto px-4 py-5 text-sm text-amber-950 leading-relaxed">
           <strong>Inmonest ya no publica ni busca anuncios.</strong> Si alquilas o alquilas en {nombre} como
           particular, nuestro servicio es jurídico: contrato LAU, arras, revisión y panel de cliente — sin
-          comisiones de intermediación inmobiliaria.{' '}
-          <Link href="/opiniones" className="underline font-semibold text-amber-900 hover:text-amber-950">
-            Opiniones 5.0 en Google
-          </Link>
+          comisiones de intermediación inmobiliaria.
+          {ciudad === 'barcelona' && (
+            <>
+              {' '}
+              <Link
+                href="/gestoria/barcelona"
+                className="underline font-semibold text-amber-900 hover:text-amber-950"
+              >
+                Ver todos los servicios en Barcelona
+              </Link>
+              .
+            </>
+          )}
         </div>
       </section>
+
+      {ciudad === 'barcelona' && <BarcelonaConversionStrip variant="portal" />}
 
       {mercado && (variant === 'pisos' || variant === 'vender-piso') && (
         <section className="max-w-4xl mx-auto px-4 py-10">
