@@ -1,7 +1,14 @@
 import Link from 'next/link'
 
+type BcnStripLink = {
+  href: string
+  label: string
+  hint: string
+  primary?: boolean
+}
+
 /** Rutas Barcelona que ya existen en el repo — solo enlaces, sin landings nuevas. */
-const BCN_LINKS = [
+const BCN_LINKS: BcnStripLink[] = [
   {
     href: '/gestoria/solicitar/contrato-alquiler',
     label: 'Pedir contrato LAU',
@@ -33,7 +40,7 @@ const BCN_LINKS = [
     label: 'Hub gestoría BCN',
     hint: 'Todos los servicios',
   },
-] as const
+]
 
 type Variant = 'portal' | 'hub'
 
@@ -68,7 +75,7 @@ export default function BarcelonaConversionStrip({ variant = 'portal' }: Props) 
               <Link
                 href={item.href}
                 className={
-                  item.primary
+                  item.primary === true
                     ? 'inline-flex flex-col rounded-xl bg-gold-500 px-4 py-2.5 text-center text-sm font-bold text-forest-900 shadow-sm hover:bg-gold-400 transition-colors'
                     : 'inline-flex flex-col rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-center text-sm font-semibold text-gray-900 hover:border-gold-300 hover:text-gold-800 transition-colors'
                 }
