@@ -10,6 +10,7 @@ export type TramiteOnlineSectionTipo =
   | 'venta-completa'
   | 'compra-completa'
   | 'pack-arras-documental'
+  | 'pack-arras-vendedor'
 
 export type TramiteOnlinePunto = { titulo: string; desc: string }
 
@@ -169,6 +170,34 @@ export function getTramiteOnlineSectionContent(
         ],
         imagenAlt: `Compra completa online en ${ciudad}`,
         overlaySubtitulo: `${ciudad} · gestor asignado · pack compra completa`,
+      }
+
+    case 'pack-arras-vendedor':
+      return {
+        titulo: `Pack Arras Vendedor en ${ciudad} con gestor asignado — online o en Les Corts`,
+        hero:
+          'Trámite 100 % online para vender a particular: arras penitenciales redactadas, revisión documental y expediente vendedor — tarifa plana 450 € IVA incluido.',
+        desc: 'Panel mi-cuenta/contratos, gestor con teléfono directo en 24 h y firma digital. Cita presencial en Les Corts sin suplemento.',
+        puntos: [
+          {
+            titulo: 'Panel mi-cuenta/contratos',
+            desc: 'Sube nota simple, actas y docs del comprador; sigue arras y checklist vendedor.',
+          },
+          {
+            titulo: 'Gestor con teléfono directo',
+            desc: 'Asignado en menos de 24 h — WhatsApp, llamada o videollamada.',
+          },
+          {
+            titulo: 'Arras vendedor + revisión',
+            desc: 'Redacción de arras en 48 h y alertas documentales antes de la señal.',
+          },
+          {
+            titulo: 'Online o despacho Barcelona',
+            desc: 'Mismo precio online o en Mejía Lequerica 44 (Les Corts).',
+          },
+        ],
+        imagenAlt: `Pack Arras Vendedor online en ${ciudad}`,
+        overlaySubtitulo: `${ciudad} · gestor asignado · pack vendedor 450 €`,
       }
 
     case 'pack-arras-documental':

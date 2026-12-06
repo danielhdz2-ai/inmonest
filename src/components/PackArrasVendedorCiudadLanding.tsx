@@ -22,8 +22,13 @@ import {
 } from '@/lib/pack-arras-vendedor-ciudad-data'
 import { getPackArrasVendedorFaq } from '@/lib/pack-arras-vendedor-ciudad-faq'
 import { getPackArrasVendedorEnriquecimiento } from '@/lib/pack-arras-vendedor-enriquecimiento'
+import GestoriaPackArrasVendedorModulosCompletos from '@/components/GestoriaPackArrasVendedorModulosCompletos'
+import GestoriaBarcelonaHubMiniStrip from '@/components/GestoriaBarcelonaHubMiniStrip'
+import GestoriaBarrioBarcelonaFaqAboveFold from '@/components/GestoriaBarrioBarcelonaFaqAboveFold'
+import type { ReactNode } from 'react'
 
 const SOLICITAR_URL = '/gestoria/solicitar/pack-arras-plus-vendedor'
+const PANEL_PACK_VENDEDOR_ANCHOR = 'panel-gestoria-pack-arras-vendedor'
 
 const PACK_INCLUYE = [
   'Arras penitenciales redactadas por gestoría (PDF en 48 h)',
@@ -35,10 +40,33 @@ const PACK_INCLUYE = [
 
 type Props = {
   config: PackArrasVendedorCiudadConfig
+  pagePath?: string
+  breadcrumbHub?: { name: string; path: string }
+  includeBarcelonaLocalBusiness?: boolean
+  barrioNombre?: string
+  barrioSlug?: string
+  barrioSeoContent?: ReactNode
+  showBarrioFaqAboveFold?: boolean
+  showModulosIlustrados?: boolean
+  lugarModulos?: string
 }
 
-export default function PackArrasVendedorCiudadLanding({ config }: Props) {
+export default function PackArrasVendedorCiudadLanding({
+  config,
+  pagePath: pagePathProp,
+  breadcrumbHub,
+  includeBarcelonaLocalBusiness,
+  barrioNombre,
+  barrioSlug,
+  barrioSeoContent,
+  showBarrioFaqAboveFold,
+  showModulosIlustrados,
+  lugarModulos,
+}: Props) {
   const { nombre, slug, region, precioEjemploPiso } = config
+  const pagePath = pagePathProp ?? `/gestoria/pack-arras-plus-vendedor/${slug}`
+  const breadcrumbsMiddle = breadcrumbHub ?? { name: 'Pack vendedor', path: '/gestoria/pack-arras-plus-vendedor' }
+  const lugarModulosNombre = lugarModulos ?? nombre
   const agenciaMin = comisionAgenciaMin(precioEjemploPiso)
   const agenciaMax = comisionAgenciaMax(precioEjemploPiso)
   const faq = getPackArrasVendedorFaq(nombre, region, precioEjemploPiso, config.faqPrioritarias)
@@ -47,17 +75,16 @@ export default function PackArrasVendedorCiudadLanding({ config }: Props) {
   return (
     <>
       <GestoriaLandingSeo
-        pagePath={`/gestoria/pack-arras-plus-vendedor/${slug}`}
-        pageTitle={`Pack Arras Plus vendedor en ${nombre}`}
-        description={config.hero.lead}
+        pagePath={pagePath}
+        pageTitle={config.meta.ogTitle}
+        description={config.meta.description}
         servicioNombre="Pack Arras Plus vendedor"
         ciudadNombre={nombre}
         precioEuros={PACK_ARRAS_VENDEDOR_PRECIO}
         faqs={faq}
-        breadcrumbs={gestoriaLandingBreadcrumbs(
-          { name: 'Pack vendedor', path: '/gestoria/pack-arras-plus-vendedor' },
-          { name: nombre },
-        )}
+        includeBarcelonaLocalBusiness={includeBarcelonaLocalBusiness}
+        barrioNombreForLocalBusiness={barrioNombre}
+        breadcrumbs={gestoriaLandingBreadcrumbs(breadcrumbsMiddle, { name: nombre })}
       />
       <Navbar />
       <WhatsAppButton />
@@ -66,7 +93,7 @@ export default function PackArrasVendedorCiudadLanding({ config }: Props) {
         breadcrumbs={[
           { label: 'Inicio', href: '/' },
           { label: 'Gestoría', href: '/gestoria' },
-          { label: 'Pack Arras Vendedor', href: '/gestoria/pack-arras-plus-vendedor' },
+          { label: breadcrumbsMiddle.name, href: breadcrumbsMiddle.path },
           { label: nombre },
         ]}
         badge={`Gestoría inmobiliaria · Vendedor particular · ${region}`}
@@ -79,7 +106,19 @@ export default function PackArrasVendedorCiudadLanding({ config }: Props) {
         footnote={`Arras + documentación · Gestor en 24h · Sin comisión sobre el precio del piso`}
       />
 
-      {local && (
+      {barrioNombre && barrioSlug ? (
+        <GestoriaBarcelonaHubMiniStrip barrioNombre={barrioNombre} barrioSlug={barrioSlug} />
+      ) : null}
+
+      {showBarrioFaqAboveFold && barrioNombre ? (
+        <GestoriaBarrioBarcelonaFaqAboveFold
+          barrioNombre={barrioNombre}
+          servicioLabel="Pack Arras Vendedor"
+          faqs={faq}
+        />
+      ) : null}
+
+      {local && !barrioSlug && (
         <section className="py-14 px-4 bg-white border-t border-gray-100">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{local.gestoriaTitulo}</h2>
@@ -88,7 +127,9 @@ export default function PackArrasVendedorCiudadLanding({ config }: Props) {
         </section>
       )}
 
-      <AgenciaGestoriaPanelDemo audience="particular" particularRole="vendedor" ciudadNombre={nombre} />
+      <div id={showModulosIlustrados ? PANEL_PACK_VENDEDOR_ANCHOR : undefined} className="scroll-mt-24">
+        <AgenciaGestoriaPanelDemo audience="particular" particularRole="vendedor" ciudadNombre={nombre} />
+      </div>
 
       <section className="py-14 px-4 bg-slate-50 border-t border-gray-100">
         <div className="max-w-4xl mx-auto">
@@ -112,7 +153,23 @@ export default function PackArrasVendedorCiudadLanding({ config }: Props) {
         </div>
       </section>
 
-      {local && (
+      {showModulosIlustrados ? (
+        <GestoriaPackArrasVendedorModulosCompletos
+          lugarNombre={lugarModulosNombre}
+          solicitarHref={SOLICITAR_URL}
+          panelAnchorId={PANEL_PACK_VENDEDOR_ANCHOR}
+          showDespachoBarcelona
+          headingPasosOverride={
+            barrioNombre
+              ? `Cómo funciona el Pack Arras Vendedor en ${barrioNombre}, paso a paso`
+              : undefined
+          }
+        />
+      ) : null}
+
+      {barrioSeoContent}
+
+      {local && !barrioSlug && (
         <>
           <section className="py-14 px-4 bg-white">
             <div className="max-w-6xl mx-auto">

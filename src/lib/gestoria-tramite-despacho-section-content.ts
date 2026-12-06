@@ -2,6 +2,7 @@ import { INMONEST_OFICINA_BARCELONA } from '@/lib/inmonest-oficina-barcelona'
 import { COMPLETA_RESERVA_ESCRITURA_PRECIO } from '@/lib/completa-reserva-escritura-pasos-content'
 import type { CompletaServicioModo } from '@/lib/completa-reserva-escritura-pasos-content'
 import { PACK_ARRAS_DOCUMENTAL_PRECIO } from '@/lib/pack-arras-documental-ciudad-data'
+import { PACK_ARRAS_VENDEDOR_PRECIO } from '@/lib/pack-arras-vendedor-ciudad-data'
 
 export type DespachoTramitePunto = { titulo: string; desc: string }
 
@@ -43,6 +44,38 @@ export function getPackArrasDocumentalDespachoContent(lugarNombre: string): Desp
     ],
     imagenAlt: `Despacho Inmonest Les Corts — Pack Arras Plus ${lugarNombre}`,
     overlaySubtitulo: `${lugarNombre} · Mejía Lequerica 44 · gestor asignado`,
+  }
+}
+
+export function getPackArrasVendedorDespachoContent(lugarNombre: string): DespachoTramiteSectionContent {
+  const dir = INMONEST_OFICINA_BARCELONA.direccionCompleta
+  const precio = PACK_ARRAS_VENDEDOR_PRECIO
+
+  return {
+    titulo: `Pack Arras Vendedor en ${lugarNombre} con cita en despacho Les Corts — ${precio} € IVA incl.`,
+    hero:
+      'Vendes a particular y prefieres repasar arras o entregar documentación en persona. Mismo pack 450 €: panel online + reunión en Les Corts sin coste extra.',
+    desc: `${INMONEST_OFICINA_BARCELONA.horario}. ${dir}. Ideal si vienes desde ${lugarNombre}.`,
+    puntos: [
+      {
+        titulo: 'Mismo gestor asignado',
+        desc: 'Lo acordado por WhatsApp queda en el panel; la cita complementa el seguimiento digital.',
+      },
+      {
+        titulo: 'Revisión de borradores de arras',
+        desc: 'Repaso cláusula a cláusula antes de firmar la señal con el comprador.',
+      },
+      {
+        titulo: 'Entrega de documentación en mano',
+        desc: 'Nota simple, actas o certificados cuando no quieres escanear.',
+      },
+      {
+        titulo: `${precio} € planos — online o presencial`,
+        desc: 'Sin % sobre el precio del piso; gestoría para vendedor, no agencia.',
+      },
+    ],
+    imagenAlt: `Despacho Inmonest Les Corts — Pack Arras Vendedor ${lugarNombre}`,
+    overlaySubtitulo: `${lugarNombre} · Mejía Lequerica 44 · vendedor particular`,
   }
 }
 

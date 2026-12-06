@@ -10,6 +10,7 @@ import { getBarcelonaTemporadaBarrioPaths } from '@/lib/barcelona-alquiler-tempo
 import { getBarcelonaVentaCompletaBarrioPaths } from '@/lib/barcelona-venta-completa-barrios'
 import { getBarcelonaCompraCompletaBarrioPaths } from '@/lib/barcelona-compra-completa-barrios'
 import { getBarcelonaPackArrasDocumentalBarrioPaths } from '@/lib/barcelona-pack-arras-documental-barrios'
+import { getBarcelonaPackArrasVendedorBarrioPaths } from '@/lib/barcelona-pack-arras-vendedor-barrios'
 import { SITEMAP_LANDING_IDS, shouldIncludePathInSitemap } from '@/lib/sitemap-crawl-budget'
 import {
   GESTORIA_INDEXAR_PRIORIDAD_ALTA,
@@ -47,6 +48,7 @@ export function collectIndexableMarketingPaths(): string[] {
     ...getBarcelonaVentaCompletaBarrioPaths(),
     ...getBarcelonaCompraCompletaBarrioPaths(),
     ...getBarcelonaPackArrasDocumentalBarrioPaths(),
+    ...getBarcelonaPackArrasVendedorBarrioPaths(),
   ]
 
   const raw = [...new Set([...fromLandings, ...fromGestoria, ...portalHubs, ...barcelonaBarrios])]
@@ -75,6 +77,7 @@ function resolvePriority(path: string): number {
   if (path.includes('/barcelona/contrato-arras/')) return 0.86
   if (path.includes('/barcelona/contrato-alquiler/')) return 0.86
   if (path.includes('/barcelona/contrato-alquiler-habitacion/')) return 0.86
+  if (path.includes('/barcelona/pack-arras-vendedor/')) return 0.87
   if (path.includes('/barcelona/alquiler-temporada/')) return 0.86
   if (path.endsWith('/alquiler-temporada')) return 0.86
   if (path.includes('/revision-correccion-arras/')) return 0.86

@@ -52,7 +52,7 @@ export const SITEMAP_LANDING_IDS = new Set([
 ])
 
 const BCN_BARRIO_PREFIX =
-  /^\/barcelona\/(contrato-alquiler|contrato-arras|venta-completa|compra-completa|alquiler-temporada|contrato-alquiler-habitacion|pack-arras-comprador)\/([^/]+)/
+  /^\/barcelona\/(contrato-alquiler|contrato-arras|venta-completa|compra-completa|alquiler-temporada|contrato-alquiler-habitacion|pack-arras-comprador|pack-arras-vendedor)\/([^/]+)/
 
 export function shouldIncludeBarcelonaBarrioInSitemap(path: string): boolean {
   const match = path.match(BCN_BARRIO_PREFIX)
