@@ -52,10 +52,9 @@ export function getPortalAlquilerParticularesMeta(slug: string): { title: string
   const nombre =
     getLandingsCiudadPremiumNombre(slug) ?? getCiudadPortalNombre(slug) ?? slug
   const datos = getPortalCiudadDatos(slug)
-  const reviews = GESTORIA_GOOGLE_AGGREGATE.reviewCount
   return {
-    title: `Contrato alquiler LAU en ${nombre} · Gestoría · ${GESTORIA_GOOGLE_AGGREGATE.ratingValue}★`,
-    description: `Gestoría inmobiliaria en ${nombre}: contrato LAU, arras y revisión. ${reviews} reseñas Google. Sin portal de anuncios. Desde 145 €, 48 h. ${datos.descripcion_seo.slice(0, 90)}`,
+    title: `Contrato alquiler ${nombre} desde 145 € · LAU · gestoría online`,
+    description: `No buscamos piso: formalizamos tu alquiler entre particulares en ${nombre}. Contrato LAU, arras y revisión. Gestor asignado, entrega 48 h. ${datos.descripcion_seo.slice(0, 100)}`,
   }
 }
 

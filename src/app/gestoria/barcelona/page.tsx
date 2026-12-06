@@ -38,7 +38,7 @@ const META_DESCRIPTION =
   'Gestoría inmobiliaria Barcelona para particulares: LAU, arras y venta/compra completa 687 €. Zona tensionada, cédula Generalitat. Sin comisión de agencia. Entrega 48 h.'
 
 export const metadata: Metadata = {
-  title: 'Gestoría inmobiliaria Barcelona | particulares',
+  title: 'Gestoría inmobiliaria para particulares en Barcelona',
   description: META_DESCRIPTION,
   keywords: 'gestoría inmobiliaria barcelona, gestoría para particulares barcelona, comprar piso barcelona sin agencia, vender piso barcelona, contrato arras barcelona, asesoría compra vivienda barcelona',
   alternates: { canonical: `${BASE_URL}/gestoria/barcelona` },

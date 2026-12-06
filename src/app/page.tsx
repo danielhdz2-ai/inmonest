@@ -26,14 +26,14 @@ const HERO_VIDEO = `${BASE_URL}/video/gestoria-hero-walking.mp4`
 export const revalidate = 2_592_000
 
 export const metadata: Metadata = {
-  title: 'Gestoría inmobiliaria online · 5.0 en Google (20 opiniones)',
+  title: 'Gestoría inmobiliaria para particulares online',
   description:
     'Contratos LAU, arras y compraventa entre particulares en España. Gestor asignado, precio cerrado desde 61 €, entrega 48 h. Sin portal de anuncios.',
   alternates: { canonical: BASE_URL },
   openGraph: {
-    title: 'Inmonest | Gestoría inmobiliaria online en 48 h',
+    title: 'Gestoría inmobiliaria para particulares online | Inmonest',
     description:
-      'Alquiler LAU, arras y compraventa entre particulares. Valoración 5.0 en Google. Contrata online con gestor asignado.',
+      'Alquiler LAU, arras y compraventa entre particulares. Contrata online con gestor asignado en 48 h.',
     url: BASE_URL,
     type: 'website',
     locale: 'es_ES',

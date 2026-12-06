@@ -36,11 +36,11 @@ export async function generateMetadata({
       `Contrato alquiler LAU en ${nombre} · Gestoría online · 145 €`,
     description:
       portalMeta.description ??
-      `Gestoría inmobiliaria en ${nombre}. Contrato LAU, arras, 20 opiniones 5.0 en Google. Sin buscar pisos: formalizamos tu alquiler entre particulares. Renta orientativa: ${datos.precio_medio}.`,
+      `Gestoría para particulares en ${nombre}: contrato LAU y arras, sin portal de pisos. Desde 145 €, entrega 48 h. Renta orientativa: ${datos.precio_medio}.`,
     keywords: `contrato alquiler ${nombre.toLowerCase()} particulares, LAU ${nombre.toLowerCase()}, gestoría alquiler ${nombre.toLowerCase()}`,
     alternates: { canonical: `${BASE_URL}/${ciudad}/alquiler-particulares` },
     openGraph: {
-      title: `Contrato LAU en ${nombre} — gestoría Inmonest · 5.0 Google`,
+      title: `Contrato alquiler ${nombre} · gestoría online Inmonest`,
       description: datos.descripcion_seo.slice(0, 160),
       url: `${BASE_URL}/${ciudad}/alquiler-particulares`,
       locale: 'es_ES',

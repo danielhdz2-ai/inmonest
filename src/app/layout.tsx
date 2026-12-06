@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     template: '%s | Inmonest',
   },
   description:
-    'Gestoría inmobiliaria online en España: contrato alquiler LAU, arras, temporada y compraventa entre particulares. Precio cerrado, gestor asignado, entrega en 48 h. Valoración 5.0 en Google.',
+    'Gestoría inmobiliaria online en España: contrato alquiler LAU, arras, temporada y compraventa entre particulares. Precio cerrado, gestor asignado, entrega en 48 h.',
   keywords: [
     'gestoría inmobiliaria online',
     'contratos de arras',
