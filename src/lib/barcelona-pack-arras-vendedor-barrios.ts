@@ -5,6 +5,10 @@ import {
   BARCELONA_PACK_ARRAS_VENDEDOR_BARRIO_SLUGS_LOTE1,
   BARCELONA_PACK_ARRAS_VENDEDOR_BARRIOS_LOTE1,
 } from '@/lib/barcelona-pack-arras-vendedor-barrios-lote1'
+import {
+  BARCELONA_PACK_ARRAS_VENDEDOR_BARRIO_SLUGS_LOTE2,
+  BARCELONA_PACK_ARRAS_VENDEDOR_BARRIOS_LOTE2,
+} from '@/lib/barcelona-pack-arras-vendedor-barrios-lote2'
 
 export type { BarcelonaPackArrasVendedorBarrioConfig } from '@/lib/barcelona-pack-arras-vendedor-barrios-types'
 
@@ -12,12 +16,14 @@ export const BARCELONA_PACK_ARRAS_VENDEDOR_BASE = '/barcelona/pack-arras-vendedo
 
 export const BARCELONA_PACK_ARRAS_VENDEDOR_BARRIO_SLUGS = [
   ...BARCELONA_PACK_ARRAS_VENDEDOR_BARRIO_SLUGS_LOTE1,
+  ...BARCELONA_PACK_ARRAS_VENDEDOR_BARRIO_SLUGS_LOTE2,
 ] as const
 
 export type BarcelonaPackArrasVendedorBarrioSlug = (typeof BARCELONA_PACK_ARRAS_VENDEDOR_BARRIO_SLUGS)[number]
 
 const BARRIOS: Record<string, BarcelonaPackArrasVendedorBarrioConfig> = {
   ...BARCELONA_PACK_ARRAS_VENDEDOR_BARRIOS_LOTE1,
+  ...BARCELONA_PACK_ARRAS_VENDEDOR_BARRIOS_LOTE2,
 }
 
 export function getBarcelonaPackArrasVendedorBarrio(

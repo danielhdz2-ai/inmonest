@@ -34,6 +34,17 @@ const RECURSOS = [
 
 const ARTICULOS = [
   {
+    slug: 'actualidad-vivienda-espana-diciembre-2026',
+    href: '/blog/actualidad-vivienda-espana-diciembre-2026',
+    titulo: 'Actualidad vivienda España — diciembre 2026',
+    resumen:
+      'Cierre de año: precios +13 %, alquiler tenso, 700.000 compraventas y checklist para particulares. Imágenes, banners Inmonest y servicios para contratar.',
+    fecha: '9 de diciembre de 2026',
+    categoria: 'Actualidad',
+    lectura: '14 min',
+    etiqueta: 'Nuevo',
+  },
+  {
     slug: 'inmonest-gestoria-inmobiliaria-particulares-sin-agencia',
     href: '/blog/inmonest-gestoria-inmobiliaria-particulares-sin-agencia',
     titulo: 'Qué es Inmonest: gestoría inmobiliaria para comprar y vender entre particulares',
