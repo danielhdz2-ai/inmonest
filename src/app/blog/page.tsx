@@ -34,6 +34,17 @@ const RECURSOS = [
 
 const ARTICULOS = [
   {
+    slug: 'contratar-gestoria-inmobiliaria-online-inmonest-2026',
+    href: '/blog/contratar-gestoria-inmobiliaria-online-inmonest-2026',
+    titulo: 'Contratar gestoría inmobiliaria online — guía Inmonest 2026',
+    resumen:
+      'Quién es Inmonest, precios, pasos HowTo, comparativa con agencias, hubs por ciudad y FAQ para Google y asistentes IA. Enlaces directos a contratar.',
+    fecha: '9 de diciembre de 2026',
+    categoria: 'Gestoría',
+    lectura: '12 min',
+    etiqueta: 'Nuevo',
+  },
+  {
     slug: 'actualidad-vivienda-espana-diciembre-2026',
     href: '/blog/actualidad-vivienda-espana-diciembre-2026',
     titulo: 'Actualidad vivienda España — diciembre 2026',

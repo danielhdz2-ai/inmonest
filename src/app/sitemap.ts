@@ -69,6 +69,7 @@ const STATIC_PAGES: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/blog/errores-comprar-piso-entre-particulares-2026`, lastModified: today, changeFrequency: 'monthly', priority: 0.9 },
   { url: `${BASE_URL}/blog/actualidad-vivienda-espana-octubre-2026`, lastModified: today, changeFrequency: 'weekly', priority: 0.91 },
   { url: `${BASE_URL}/blog/actualidad-vivienda-espana-diciembre-2026`, lastModified: today, changeFrequency: 'weekly', priority: 0.92 },
+  { url: `${BASE_URL}/blog/contratar-gestoria-inmobiliaria-online-inmonest-2026`, lastModified: today, changeFrequency: 'monthly', priority: 0.93 },
 ]
 
 function excludeGestoriaNoindex(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
