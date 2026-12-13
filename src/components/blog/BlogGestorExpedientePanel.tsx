@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { GESTOR_DANIEL_HERNANDEZ } from '@/lib/gestores-inmonest'
-import { GESTORIA_PHONE_DISPLAY, GESTORIA_PHONE_TEL, GESTORIA_PHONE_WA } from '@/lib/gestoria-contact'
+import { GESTORIA_PHONE_DISPLAY, GESTORIA_PHONE_HREF, GESTORIA_PHONE_WA } from '@/lib/gestoria-contact'
 
 type BlogGestorExpedientePanelProps = {
   whatsappMessage?: string
@@ -47,7 +47,7 @@ export function BlogGestorExpedientePanel({
               WhatsApp gestor
             </a>
             <a
-              href={GESTORIA_PHONE_TEL}
+              href={GESTORIA_PHONE_HREF}
               className="inline-flex rounded-lg bg-gold-500 px-4 py-2.5 text-xs font-bold text-gray-900 hover:bg-gold-600 transition-colors"
             >
               Llamar {GESTORIA_PHONE_DISPLAY}

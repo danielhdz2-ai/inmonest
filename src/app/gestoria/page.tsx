@@ -287,7 +287,6 @@ export default function GestoriaPage() {
         ciudad="España"
         ciudadSlug="gestoria"
         servicio="gestoria"
-        whatsappMessage="Hola, necesito información sobre gestoría inmobiliaria en Inmonest"
       />
       <WhatsAppButton />
     </>

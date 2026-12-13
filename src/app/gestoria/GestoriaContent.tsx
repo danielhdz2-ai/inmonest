@@ -501,10 +501,7 @@ export default function GestoriaPage() {
           <p className="text-white/85 text-sm sm:text-lg max-w-xl leading-relaxed line-clamp-4 sm:line-clamp-none">
             Arras, alquiler LAU y compraventa redactados por gestores expertos. Gestoría online para particulares en toda España.
           </p>
-          <MobileGestoriaContactRow
-            whatsappMessage="Hola, necesito información sobre gestoría inmobiliaria en Inmonest"
-            className="mt-4 sm:mt-5"
-          />
+          <MobileGestoriaContactRow className="mt-4 sm:mt-5" />
           <div className="hidden sm:flex flex-wrap gap-3 mt-6">
             <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-white text-sm">
               <Scale className="w-4 h-4 text-gold-300 shrink-0" />

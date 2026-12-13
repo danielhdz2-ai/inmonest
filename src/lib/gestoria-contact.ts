@@ -1,37 +1,159 @@
 import { getCiudadPortalNombre, isCiudadPortalActiva } from '@/lib/ciudades-portal'
+import { getNombreCiudad } from '@/lib/gestoria-ciudades-inventario'
+import { GESTORIA_SERVICIOS } from '@/lib/gestoria-catalogo'
 
 export const GESTORIA_PHONE_DISPLAY = '745 022 862'
 export const GESTORIA_PHONE_TEL = '+34745022862'
+/** Enlaces `tel:` para CTAs «Llamar» (el número solo no funciona en `<a href>`). */
+export const GESTORIA_PHONE_HREF = `tel:${GESTORIA_PHONE_TEL}`
 export const GESTORIA_PHONE_WA = '34745022862'
+
+const WEB_FIRMA = '— Contacto desde la web inmonest.com'
+
+/** Slug de URL → slug de catálogo (cuando la ruta no coincide con el producto). */
+const PATH_SERVICIO_ALIASES: Record<string, string> = {
+  'contrato-alquiler-habitacion': 'alquiler-habitaciones',
+  'due-diligence-precompra': 'pack-due-diligence-precompra',
+  'compra-completa': 'compra-completa-reserva-escritura',
+  'venta-completa': 'venta-completa-reserva-escritura',
+  'pack-arras-vendedor': 'pack-arras-plus-vendedor',
+  'pack-arras-comprador': 'pack-arras-revision-documental',
+  'pack-arras-documental': 'pack-arras-revision-documental',
+  'asesoria-compra-piso': 'compra-completa-reserva-escritura',
+  'revision-correccion-arras': 'revision-correccion-arras',
+}
+
+const SEGMENTO_SIN_CATALOGO: Record<string, string> = {
+  'cuanto-cuesta-contrato-alquiler': 'Guía: cuánto cuesta el contrato de alquiler',
+  'contratos-inmobiliarios': 'Contratos inmobiliarios',
+  'vender-piso': 'Venta entre particulares / pack venta hasta escritura',
+}
+
+export function buildGestoriaLandingWhatsAppMessage(producto: string): string {
+  return `Hola, buenas. Estoy interesado en recibir información sobre ${producto} (gestoría inmobiliaria Inmonest). ${WEB_FIRMA}`
+}
+
+/** @deprecated Usar buildGestoriaLandingWhatsAppMessage(resolveProductoLandingFromPath(path)) */
+export const GESTORIA_WHATSAPP_MENSAJE_PREDETERMINADO = buildGestoriaLandingWhatsAppMessage(
+  'los servicios de gestoría inmobiliaria',
+)
 
 export function buildGestoriaWhatsAppHref(message: string): string {
   return `https://wa.me/${GESTORIA_PHONE_WA}?text=${encodeURIComponent(message)}`
 }
 
-/** Mensaje pre-rellenado hub ciudad (GSC «gestoría inmobiliaria [ciudad]»). */
-export function gestoriaHubWhatsAppMessage(ciudadNombre: string): string {
-  return `Hola Daniel, busco gestoría inmobiliaria en ${ciudadNombre} para particulares (LAU, arras o compraventa).`
+function formatCiudad(slug: string): string {
+  return getCiudadPortalNombre(slug) ?? getNombreCiudad(slug)
 }
 
-const SERVICIO_WHATSAPP: Record<string, string> = {
-  'contrato-alquiler':
-    'Hola Daniel, quiero contratar un contrato de alquiler LAU (145€). ¿Me indicáis los datos que necesitáis?',
-  'rescision-alquiler':
-    'Hola Daniel, necesito ayuda con rescisión de alquiler o devolución de fianza (120€).',
-  'contrato-compraventa':
-    'Hola Daniel, necesito redactar un contrato de compraventa privado entre particulares.',
-  'compra-completa-reserva-escritura':
-    'Hola Daniel, me interesa el pack compra completa hasta escritura (687€).',
-  'venta-completa-reserva-escritura':
-    'Hola Daniel, ya tengo comprador y quiero el pack venta completa hasta escritura (687€).',
-  'arras-penitenciales': 'Hola Daniel, quiero contratar arras penitenciales (145€).',
-  'cuanto-cuesta-contrato-alquiler':
-    'Hola Daniel, tengo dudas sobre el precio del contrato de alquiler en gestoría (145€).',
+function formatBarrio(slug: string): string {
+  return slug
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ')
+}
+
+function nombreServicioDesdeSlug(slug: string): string | undefined {
+  const canon = PATH_SERVICIO_ALIASES[slug] ?? slug
+  return GESTORIA_SERVICIOS[canon]?.nombre ?? SEGMENTO_SIN_CATALOGO[slug]
+}
+
+/** Nombre del producto/servicio según la URL de la landing (para el texto de WhatsApp). */
+export function resolveProductoLandingFromPath(pathname: string): string {
+  const path = pathname?.split('?')[0]?.replace(/\/$/, '') || '/'
+  const parts = path.split('/').filter(Boolean)
+
+  if (parts.length === 0) return 'los servicios de gestoría inmobiliaria'
+
+  if (parts[0] === 'gestoria' && parts.length === 1) {
+    return 'los servicios de gestoría inmobiliaria'
+  }
+
+  if (parts[0] === 'calculadora-gastos-alquiler') {
+    return GESTORIA_SERVICIOS['contrato-alquiler']?.nombre ?? 'Contrato de Alquiler LAU'
+  }
+
+  if (parts[0] === 'calculadora-gastos-compra' || parts[0] === 'calculadora-ahorro-comisiones') {
+    return GESTORIA_SERVICIOS['compra-completa-reserva-escritura']?.nombre ?? 'Compra completa hasta escritura'
+  }
+
+  if (parts[0] === 'vender-piso-sin-agencia' || parts[0] === 'vender-casa') {
+    return GESTORIA_SERVICIOS['venta-completa-reserva-escritura']?.nombre ?? 'Venta completa hasta escritura'
+  }
+
+  if (parts[0] === 'blog') {
+    if (parts.length === 1) return 'los servicios de gestoría inmobiliaria (blog)'
+    const titulo = parts[1].replace(/-/g, ' ')
+    return `gestoría inmobiliaria relacionada con «${titulo}»`
+  }
+
+  if (parts[0] === 'contratos-inmobiliarios') {
+    const base = SEGMENTO_SIN_CATALOGO['contratos-inmobiliarios']
+    return parts[1] ? `${base} en ${formatCiudad(parts[1])}` : base
+  }
+
+  if (parts[0] === 'servicios' || parts[0] === 'opiniones') {
+    return 'los servicios de gestoría inmobiliaria'
+  }
+
+  if (parts[0] === 'gestoria') {
+    const [, a, b, c] = parts
+    if (!a) return 'los servicios de gestoría inmobiliaria'
+
+    const nombreServicio = nombreServicioDesdeSlug(a)
+    if (nombreServicio) {
+      if (b && b !== 'agencias') {
+        return `${nombreServicio} en ${formatCiudad(b)}`
+      }
+      return nombreServicio
+    }
+
+    if (b === 'agencias') {
+      return `gestoría inmobiliaria para agencias en ${formatCiudad(a)}`
+    }
+
+    return `gestoría inmobiliaria en ${formatCiudad(a)}`
+  }
+
+  const ciudadSlug = parts[0]
+  const enCiudad = isCiudadPortalActiva(ciudadSlug) || getNombreCiudad(ciudadSlug) !== ciudadSlug
+  if (enCiudad || parts.length >= 2) {
+    const ciudad = formatCiudad(ciudadSlug)
+    const seg = parts[1]
+    if (!seg) return `gestoría inmobiliaria en ${ciudad}`
+
+    const nombreServicio = nombreServicioDesdeSlug(seg)
+    const barrio = parts[2]
+
+    if (nombreServicio) {
+      if (barrio) return `${nombreServicio} en ${formatBarrio(barrio)} (${ciudad})`
+      return `${nombreServicio} en ${ciudad}`
+    }
+
+    if (seg === 'vender-piso') {
+      return `${GESTORIA_SERVICIOS['venta-completa-reserva-escritura']?.nombre ?? 'Venta completa'} en ${ciudad}`
+    }
+
+    const segLabel = seg.replace(/-/g, ' ')
+    if (barrio) return `${segLabel} en ${formatBarrio(barrio)} (${ciudad})`
+    return `${segLabel} en ${ciudad}`
+  }
+
+  return 'los servicios de gestoría inmobiliaria'
+}
+
+/** Mensaje pre-rellenado hub ciudad (GSC «gestoría inmobiliaria [ciudad]»). */
+export function gestoriaHubWhatsAppMessage(ciudadNombre: string): string {
+  return buildGestoriaLandingWhatsAppMessage(`gestoría inmobiliaria en ${ciudadNombre}`)
 }
 
 /** Mensajes WA por landing de servicio (CTR / conversión GSC). */
 export function gestoriaServicioWhatsAppMessage(servicioSlug: string, servicioNombre: string): string {
-  return SERVICIO_WHATSAPP[servicioSlug] ?? `Hola Daniel, tengo dudas sobre ${servicioNombre}.`
+  const producto =
+    GESTORIA_SERVICIOS[servicioSlug]?.nombre ??
+    nombreServicioDesdeSlug(servicioSlug) ??
+    servicioNombre
+  return buildGestoriaLandingWhatsAppMessage(producto)
 }
 
 const ALLOWED_PREFIXES = [
@@ -55,13 +177,12 @@ const CITY_LANDING_SEGMENTS = new Set([
   'pisos-particulares-sin-comision',
   'contrato-alquiler',
   'contrato-arras',
+  'alquiler-temporada',
 ])
 
 const CONTRACT_LANDING_PATTERN = /\/contrato-(alquiler|arras)(\/|$)/
 const BARCELONA_COMPLETA_PATTERN =
-  /\/barcelona\/(venta-completa|compra-completa|pack-arras-comprador)(\/|$)/
-const GESTORIA_HUB_CIUDAD_PATTERN =
-  /^\/gestoria\/(madrid|barcelona|valencia|sevilla|malaga|bilbao|zaragoza|alicante|palma|mallorca)$/
+  /\/barcelona\/(venta-completa|compra-completa|pack-arras-comprador|pack-arras-vendedor|pack-arras-documental|alquiler-temporada|contrato-alquiler-habitacion)(\/|$)/
 
 const PRIVATE_PATH_PREFIXES = ['/admin', '/mi-cuenta', '/login', '/registro', '/auth', '/api']
 
@@ -72,6 +193,7 @@ function isCiudadLandingPath(pathname: string): boolean {
   if (!isCiudadPortalActiva(ciudad)) return false
   if (parts.length === 1) return true
   if (parts.length === 2 && segment) return CITY_LANDING_SEGMENTS.has(segment)
+  if (parts.length === 3 && segment && CITY_LANDING_SEGMENTS.has(segment)) return true
   return false
 }
 
@@ -97,49 +219,7 @@ export function shouldShowGestoriaPhone(pathname: string): boolean {
   return false
 }
 
-/** Mensaje WA contextual por ruta (más conversión que el genérico). */
+/** Mensaje WA con producto de la landing + firma web Inmonest. */
 export function gestoriaWhatsAppMessageForPath(pathname: string): string {
-  const path = pathname || '/'
-
-  if (path === '/') {
-    return 'Hola Daniel, quiero información sobre la gestoría inmobiliaria Inmonest (contrato LAU, arras o compraventa).'
-  }
-
-  if (path.startsWith('/calculadora-gastos-alquiler')) {
-    return 'Hola Daniel, he visto la calculadora de alquiler y quiero contratar el contrato LAU (145€). ¿Qué datos necesitáis?'
-  }
-
-  if (path.startsWith('/contratos-inmobiliarios')) {
-    return 'Hola Daniel, busco redactar un contrato inmobiliario con Inmonest. ¿Me orientáis?'
-  }
-
-  const hubMatch = path.match(GESTORIA_HUB_CIUDAD_PATTERN)
-  if (hubMatch) {
-    const slug = hubMatch[1]
-    const nombre =
-      getCiudadPortalNombre(slug) ??
-      (slug === 'mallorca' || slug === 'palma' ? 'Mallorca' : slug)
-    return gestoriaHubWhatsAppMessage(nombre)
-  }
-
-  for (const [slug, message] of Object.entries(SERVICIO_WHATSAPP)) {
-    if (path === `/gestoria/${slug}` || path.startsWith(`/gestoria/${slug}/`)) {
-      return message
-    }
-  }
-
-  const parts = path.split('/').filter(Boolean)
-  if (parts.length >= 1 && isCiudadPortalActiva(parts[0])) {
-    const nombre = getCiudadPortalNombre(parts[0]) ?? parts[0]
-    const segment = parts[1]
-    if (segment === 'vender-piso') {
-      return `Hola Daniel, quiero vender en ${nombre} entre particulares (arras o pack venta 687€).`
-    }
-    if (segment === 'contrato-arras') {
-      return `Hola Daniel, quiero contratar arras penitenciales en ${nombre} (145€).`
-    }
-    return `Hola Daniel, quiero contratar un contrato de alquiler LAU en ${nombre} (145€). ¿Me indicáis los datos?`
-  }
-
-  return 'Hola Daniel, busco gestoría inmobiliaria Inmonest para particulares (LAU, arras o compraventa).'
+  return buildGestoriaLandingWhatsAppMessage(resolveProductoLandingFromPath(pathname))
 }

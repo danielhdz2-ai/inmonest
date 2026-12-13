@@ -1,7 +1,9 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import TrackedContactLink from '@/components/TrackedContactLink'
 import { mobileNavBottom } from '@/lib/mobile-app-layout'
+import { GESTORIA_PHONE_HREF, gestoriaWhatsAppMessageForPath } from '@/lib/gestoria-contact'
 
 type Servicio = 'alquiler' | 'arras' | 'gestoria' | 'due-diligence'
 
@@ -14,19 +16,6 @@ type Props = {
 
 const WA = '34745022862'
 
-function defaultWa(servicio: Servicio, ciudad: string) {
-  switch (servicio) {
-    case 'alquiler':
-      return `Hola, necesito info sobre el contrato de alquiler en ${ciudad}`
-    case 'arras':
-      return `Hola, necesito info sobre el contrato de arras en ${ciudad}`
-    case 'due-diligence':
-      return `Hola, firmé arras y necesito due diligence pre-compra en ${ciudad}`
-    default:
-      return `Hola, necesito gestoría inmobiliaria en ${ciudad}`
-  }
-}
-
 /** Barra fija encima del nav inferior tipo app (no lo tapa). */
 export default function StickyMobileContratoCta({
   ciudad,
@@ -34,7 +23,8 @@ export default function StickyMobileContratoCta({
   servicio,
   whatsappMessage,
 }: Props) {
-  const waText = encodeURIComponent(whatsappMessage ?? defaultWa(servicio, ciudad))
+  const pathname = usePathname() ?? '/'
+  const waText = encodeURIComponent(whatsappMessage ?? gestoriaWhatsAppMessageForPath(pathname))
 
   return (
     <div
@@ -47,7 +37,7 @@ export default function StickyMobileContratoCta({
         <TrackedContactLink
           event="click_phone"
           city={ciudadSlug}
-          href="tel:+34745022862"
+          href={GESTORIA_PHONE_HREF}
           className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gold-600 hover:bg-gold-700 active:bg-gold-800 text-white font-bold py-3 text-sm min-h-[44px] touch-manipulation"
         >
           <svg className="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden>

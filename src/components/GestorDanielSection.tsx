@@ -2,10 +2,11 @@ import Image from 'next/image'
 import { GESTOR_DANIEL_HERNANDEZ } from '@/lib/gestores-inmonest'
 import {
   GESTORIA_PHONE_DISPLAY,
-  GESTORIA_PHONE_TEL,
+  GESTORIA_PHONE_HREF,
   GESTORIA_PHONE_WA,
 } from '@/lib/gestoria-contact'
 import type { GestorServicioCopy } from '@/lib/gestoria-servicio-template'
+import TrackedContactLink from '@/components/TrackedContactLink'
 import { GestoriaCheckIcon } from '@/components/ui/GestoriaCheckIcon'
 
 type GestorDanielSectionProps = {
@@ -72,12 +73,14 @@ export default function GestorDanielSection({ copy, whatsappMessage }: GestorDan
             >
               WhatsApp con Daniel
             </a>
-            <a
-              href={GESTORIA_PHONE_TEL}
+            <TrackedContactLink
+              event="click_phone"
+              city="gestoria"
+              href={GESTORIA_PHONE_HREF}
               className="inline-flex items-center justify-center rounded-full border border-gold-500/60 text-gold-400 px-5 py-2.5 text-sm font-semibold hover:bg-white/5 transition-colors"
             >
               Llamar — {GESTORIA_PHONE_DISPLAY}
-            </a>
+            </TrackedContactLink>
           </div>
         </div>
       </div>

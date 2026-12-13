@@ -1,4 +1,8 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
 import TrackedContactLink from '@/components/TrackedContactLink'
+import { GESTORIA_PHONE_HREF, gestoriaWhatsAppMessageForPath } from '@/lib/gestoria-contact'
 
 const WA = '34745022862'
 
@@ -10,17 +14,19 @@ type Props = {
 
 export function MobileGestoriaContactRow({
   ciudadSlug = 'gestoria',
-  whatsappMessage = 'Hola, necesito información sobre gestoría inmobiliaria',
+  whatsappMessage,
   className = '',
 }: Props) {
-  const waHref = `https://wa.me/${WA}?text=${encodeURIComponent(whatsappMessage)}`
+  const pathname = usePathname() ?? '/gestoria'
+  const message = whatsappMessage ?? gestoriaWhatsAppMessageForPath(pathname)
+  const waHref = `https://wa.me/${WA}?text=${encodeURIComponent(message)}`
 
   return (
     <div className={`flex gap-2 lg:hidden ${className}`}>
       <TrackedContactLink
         event="click_phone"
         city={ciudadSlug}
-        href="tel:+34745022862"
+        href={GESTORIA_PHONE_HREF}
         className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-semibold py-3 text-sm touch-manipulation min-h-[44px]"
       >
         <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden>
