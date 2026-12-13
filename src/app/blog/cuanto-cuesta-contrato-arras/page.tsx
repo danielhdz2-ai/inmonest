@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageHeroImage from '@/components/PageHeroImage'
 import GestoriaBlogCompraVenta687Cta from '@/components/GestoriaBlogCompraVenta687Cta'
+import { BlogArrasPenitencialesCta } from '@/components/blog/BlogArrasPenitencialesCta'
 
 const BASE_URL = 'https://inmonest.com'
 const FECHA = '2026-05-27'
@@ -463,18 +464,7 @@ export default function CuantoCuestaArrasPage() {
             En una operación de 200.000€-400.000€, gastarte 145€ en proteger jurídicamente tu señal de 15.000€-30.000€ no es un gasto, es sentido común.
           </p>
 
-          <div className="bg-amber-50 border border-amber-200 rounded-lg p-6 my-8">
-            <h3 className="text-lg font-bold text-gray-900 mt-0 mb-3">📋 ¿Listo para proteger tu señal?</h3>
-            <p className="text-sm text-gray-700 mb-4">
-              Solicita tu <strong>contrato de arras personalizado</strong> en Inmonest. Lo redactamos en 48-72h y te lo enviamos por email listo para firmar. Revisión de nota simple incluida.
-            </p>
-            <Link 
-              href="/gestoria"
-              className="inline-block bg-gold-500 hover:bg-[#b8872a] text-white font-semibold px-6 py-3 rounded-lg transition"
-            >
-              Ver servicios de gestoría →
-            </Link>
-          </div>
+          <BlogArrasPenitencialesCta />
 
         </article>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import TotalRentalCostCalculator from '@/components/TotalRentalCostCalculator'
+import CalculadoraLauCta from '@/components/marketing/CalculadoraLauCta'
 import Navbar from '@/components/NavbarServer'
 import PageHeroImage from '@/components/PageHeroImage'
 import WhatsAppButton from '@/components/WhatsAppButton'
@@ -121,18 +122,7 @@ export default function CalculadoraGastosAlquilerPage() {
             {/* Calculadora Sticky */}
             <div className="lg:sticky lg:top-24">
               <TotalRentalCostCalculator alquilerMensual={1000} />
-              
-              <div className="mt-6 bg-cream-100 border border-gold-200 rounded-xl p-5">
-                <p className="text-sm text-forest-900 mb-3">
-                  💡 <strong>¿Ya sabes tu presupuesto?</strong> Encuentra pisos de particulares sin comisión de agencia.
-                </p>
-                <Link 
-                  href="/gestoria/contrato-alquiler" 
-                  className="block w-full bg-gold-600 hover:bg-gold-700 text-white font-bold py-3 rounded-lg text-center transition-colors"
-                >
-                  Ver pisos en alquiler sin comisión
-                </Link>
-              </div>
+              <CalculadoraLauCta />
             </div>
 
             {/* Contenido SEO */}
@@ -221,23 +211,22 @@ export default function CalculadoraGastosAlquilerPage() {
 
               {/* CTA Final */}
               <div className="bg-gradient-to-r from-gold-600 to-teal-600 rounded-xl p-8 text-center text-white">
-                <h3 className="text-2xl font-bold mb-3">¿Listo para alquilar sin sorpresas?</h3>
+                <h3 className="text-2xl font-bold mb-3">¿Vas a firmar el alquiler?</h3>
                 <p className="text-cream-100 mb-5">
-                  Encuentra pisos de particulares sin comisión de agencia<br />
-                  o contrata un contrato LAU profesional desde 145€.
+                  Redactamos tu contrato LAU por 145 € IVA incl. · gestor en 24 h · entrega en 48 h.
                 </p>
                 <div className="flex flex-wrap justify-center gap-3">
                   <Link
-                    href="/gestoria/contrato-alquiler"
+                    href="/gestoria/solicitar/contrato-alquiler"
                     className="inline-block bg-white text-gold-600 hover:bg-cream-100 font-bold px-8 py-3.5 rounded-full transition-colors"
                   >
-                    Explorar pisos en alquiler →
+                    Contratar contrato LAU
                   </Link>
                   <Link
-                    href="/gestoria/solicitar/contrato-alquiler"
+                    href="/gestoria/contrato-alquiler"
                     className="inline-block border-2 border-white text-white hover:bg-white/10 font-bold px-8 py-3.5 rounded-full transition-colors"
                   >
-                    Contrato LAU desde 145€ →
+                    Qué incluye el LAU
                   </Link>
                   <Link
                     href="/valencia/contrato-alquiler"

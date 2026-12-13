@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { BlogArrasPenitencialesCta } from '@/components/blog/BlogArrasPenitencialesCta'
 import PageHeroImage from '@/components/PageHeroImage'
 import { precioLabel } from '@/lib/gestoria-precios-ui'
 
@@ -153,6 +154,8 @@ export default function ArrasDiferenciasPage() {
           <p>
             No. El contrato de arras tiene plena validez jurídica con firma privada entre las partes, sin necesidad de notario. Solo la escritura de compraventa definitiva requiere notario obligatoriamente.
           </p>
+
+          <BlogArrasPenitencialesCta />
         </article>
 
         {/* CTA */}

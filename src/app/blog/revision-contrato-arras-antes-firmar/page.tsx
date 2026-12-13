@@ -3,6 +3,7 @@ import Link from 'next/link'
 import PageHeroImage from '@/components/PageHeroImage'
 import { precioLabel } from '@/lib/gestoria-precios-ui'
 import GestoriaBlogCompraVenta687Cta from '@/components/GestoriaBlogCompraVenta687Cta'
+import { BlogArrasPenitencialesCta } from '@/components/blog/BlogArrasPenitencialesCta'
 
 const BASE_URL = 'https://inmonest.com'
 const SLUG = 'revision-contrato-arras-antes-firmar'
@@ -391,6 +392,7 @@ export default function RevisionContratoArrasAntesFirmarPage() {
             </div>
           </div>
 
+          <BlogArrasPenitencialesCta />
           <GestoriaBlogCompraVenta687Cta />
         </article>
       </main>

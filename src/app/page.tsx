@@ -13,6 +13,7 @@ import HomeTestimonials from '@/components/home/HomeTestimonials'
 import HomeDiscoverGrid from '@/components/home/HomeDiscoverGrid'
 import HomePersonaIntents from '@/components/home/HomePersonaIntents'
 import HomeLocalPresencia from '@/components/home/HomeLocalPresencia'
+import HomeServiciosDestacadosLinks from '@/components/home/HomeServiciosDestacadosLinks'
 import GestoriaPanelShowcase from '@/components/GestoriaPanelShowcase'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import { Badge } from '@/components/ui/Badge'
@@ -231,6 +232,7 @@ export default function Home() {
         </div>
       </section>
 
+      <HomeServiciosDestacadosLinks />
       <HomeTrustStrip />
       <HomeHowItWorks />
       <HomePersonaIntents />

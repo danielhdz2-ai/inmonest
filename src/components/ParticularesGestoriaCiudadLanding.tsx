@@ -21,6 +21,7 @@ import { precioLabel } from '@/lib/gestoria-precios-ui'
 import { GESTORIA_NAV_SOLICITAR_LABEL_MOBILE, GESTORIA_SOLICITAR_HUB } from '@/lib/gestoria-nav'
 import { LANDINGS_CIUDAD_PREMIUM_SLUGS } from '@/lib/landings-ciudad-premium'
 import BarcelonaConversionStrip from '@/components/BarcelonaConversionStrip'
+import AlquilerParticularesTopBanner from '@/components/marketing/AlquilerParticularesTopBanner'
 
 const BASE_URL = 'https://inmonest.com'
 
@@ -180,6 +181,10 @@ export default function ParticularesGestoriaCiudadLanding({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJson }} />
 
       <Navbar />
+
+      {variant === 'alquiler-particulares' ? (
+        <AlquilerParticularesTopBanner ciudad={ciudad} nombre={nombre} />
+      ) : null}
 
       <section className="relative overflow-hidden bg-forest-900">
         <Image

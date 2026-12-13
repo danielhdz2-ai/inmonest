@@ -7,6 +7,7 @@ import ConditionalFooter from "@/components/ConditionalFooter";
 import ConditionalMobileBottomNav from "@/components/ConditionalMobileBottomNav";
 import CookieConsentProvider from "@/components/CookieConsentProvider";
 import GTMProvider from "@/components/GTMProvider";
+import MarketingCtaClickListener from "@/components/MarketingCtaClickListener";
 import OrganizationSchema from "@/components/OrganizationSchema";
 import PwaServiceWorkerRegister from "@/components/PwaServiceWorkerRegister";
 import PwaInstallBanner from "@/components/PwaInstallBanner";
@@ -139,6 +140,7 @@ export default function RootLayout({
         </Script>
         <CookieConsentProvider gtmId={GTM_ID}>
           <GTMProvider />
+          <MarketingCtaClickListener />
           <OrganizationSchema />
           {children}
           <ConditionalFooter />

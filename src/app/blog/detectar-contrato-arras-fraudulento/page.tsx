@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import GestoriaBlogCompraVenta687Cta from '@/components/GestoriaBlogCompraVenta687Cta'
+import { BlogArrasPenitencialesCta } from '@/components/blog/BlogArrasPenitencialesCta'
 
 const BASE_URL = 'https://inmonest.com'
 
@@ -304,6 +305,7 @@ export default function DetectarArrasFraudulentoBlogPost() {
           </div>
         </div>
 
+        <BlogArrasPenitencialesCta />
         <GestoriaBlogCompraVenta687Cta />
       </article>
     </>
