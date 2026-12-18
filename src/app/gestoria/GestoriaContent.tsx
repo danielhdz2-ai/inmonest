@@ -142,7 +142,7 @@ const SERVICES: Service[] = [
       'Condiciones resolutorias incluidas',
       'Entrega en 24h · PDF firmable digitalmente',
     ],
-    price: 145,
+    price: 120,
     image: '/gestoria4.jpg',
   },
 
@@ -223,7 +223,7 @@ const SERVICES: Service[] = [
       'Renuncia mutua a reclamaciones futuras',
       'Entrega en 48h · PDF firmable digitalmente',
     ],
-    price: 145,
+    price: 120,
     image: '/gestoria11.jpg',
   },
   {
@@ -238,7 +238,7 @@ const SERVICES: Service[] = [
       'Importes a devolver y plazos',
       'Entrega en 24h · PDF firmable digitalmente',
     ],
-    price: 145,
+    price: 120,
     image: '/gestoria2.jpg',
   },
 

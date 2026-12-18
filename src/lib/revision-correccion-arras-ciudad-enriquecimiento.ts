@@ -22,9 +22,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 > = {
   madrid: {
     meta: {
-      title: 'Revisar contrato de arras en Madrid antes de la señal — 145€',
+      title: 'Revisar contrato de arras en Madrid antes de la señal — 120€',
       description:
-        'Revisión de arras penitenciales en Madrid: plazo a notaría, hipoteca, penalizaciones y nota simple. Borrador corregido. 145€ IVA incl. Compra entre particulares.',
+        'Revisión de arras penitenciales en Madrid: plazo a notaría, hipoteca, penalizaciones y nota simple. Borrador corregido. 120€ IVA incl. Compra entre particulares.',
       keywords:
         'revision contrato arras madrid, revisar arras madrid, corregir señal compra piso madrid',
       ogTitle: 'Revisión arras Madrid — antes de firmar',
@@ -69,7 +69,7 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
     meta: {
       title: 'Revisión arras Barcelona — cláusulas catalanas antes de la señal',
       description:
-        'Revisión contrato arras en Barcelona y área metropolitana. ITP, plusvalía, idioma y condiciones. 145€. Gestor inmobiliario online.',
+        'Revisión contrato arras en Barcelona y área metropolitana. ITP, plusvalía, idioma y condiciones. 120€. Gestor inmobiliario online.',
       keywords: 'revision arras barcelona, revisar contrato señal barcelona, arras penitenciales cataluna',
       ogTitle: 'Revisión arras Barcelona',
       ogDescription: 'Arras en Cataluña revisadas por gestor antes de firmar.',
@@ -111,7 +111,7 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   valencia: {
     meta: {
-      title: 'Revisión arras Valencia — señal en Comunitat Valenciana 145€',
+      title: 'Revisión arras Valencia — señal en Comunitat Valenciana 120€',
       description:
         'Revisar contrato de arras en Valencia, Ruzafa o litoral. Cédula, AVANT y plazo a notaría. Corrección incluida. Online.',
       keywords: 'revision arras valencia, revisar señal compra valencia, arras penitenciales valencia',
@@ -147,7 +147,7 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
         a: 'Puedes combinar revisión arras con pack due diligence 350€ si aún no has firmado.',
       },
       {
-        q: '¿145€ incluye corrección?',
+        q: '¿120€ incluye corrección?',
         a: 'Sí, revisión y contrato corregido según servicio contratado.',
       },
     ],
@@ -157,7 +157,7 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
     meta: {
       title: 'Revisión arras Sevilla — revisar señal antes de Triana o Nervión',
       description:
-        'Revisión contrato arras en Sevilla. Andalucía, plazo a notaría, hipoteca. 145€ IVA incl. Compra directa entre particulares.',
+        'Revisión contrato arras en Sevilla. Andalucía, plazo a notaría, hipoteca. 120€ IVA incl. Compra directa entre particulares.',
       keywords: 'revision arras sevilla, revisar contrato arras sevilla',
       ogTitle: 'Revisión arras Sevilla',
       ogDescription: 'Arras andaluzas revisadas online.',
@@ -198,7 +198,7 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   malaga: {
     meta: {
-      title: 'Revisión arras Málaga — señal Costa del Sol y capital 145€',
+      title: 'Revisión arras Málaga — señal Costa del Sol y capital 120€',
       description:
         'Revisar arras en Málaga, Marbella o capital. Compradores extranjeros, hipoteca, plazos. Gestor andaluz online.',
       keywords: 'revision arras malaga, revisar señal compra malaga, arras costa del sol',
@@ -234,7 +234,7 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
       },
       {
         q: '¿Corrección incluida?',
-        a: 'Sí en servicio revisión + corrección 145€.',
+        a: 'Sí en servicio revisión + corrección 120€.',
       },
     ],
   },
@@ -243,7 +243,7 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
     meta: {
       title: 'Revisión arras Bilbao — señal en Bizkaia antes de notaría',
       description:
-        'Revisión contrato arras Bilbao y área. Régimen foral, hipoteca, plazo escritura. 145€ online.',
+        'Revisión contrato arras Bilbao y área. Régimen foral, hipoteca, plazo escritura. 120€ online.',
       keywords: 'revision arras bilbao, revisar arras bizkaia',
       ogTitle: 'Revisión arras Bilbao',
       ogDescription: 'Arras revisadas en mercado estable de Bizkaia.',
@@ -284,7 +284,7 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   zaragoza: {
     meta: {
-      title: 'Revisión arras Zaragoza — revisar señal en Aragón 145€',
+      title: 'Revisión arras Zaragoza — revisar señal en Aragón 120€',
       description:
         'Revisión arras penitenciales Zaragoza. Compra entre particulares, hipoteca, plazo notaría. Corrección 48h.',
       keywords: 'revision arras zaragoza, revisar contrato arras zaragoza',
@@ -320,14 +320,14 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
       },
       {
         q: '¿Precio revisión?',
-        a: '145€ IVA incluido revisión + corrección.',
+        a: '120€ IVA incluido revisión + corrección.',
       },
     ],
   },
 
   alicante: {
     meta: {
-      title: 'Revisión arras Alicante — señal Costa Blanca 145€',
+      title: 'Revisión arras Alicante — señal Costa Blanca 120€',
       description:
         'Revisar arras en Alicante, San Juan o Elche. Compradores extranjeros, hipoteca, cédula. Gestor online.',
       keywords: 'revision arras alicante, revisar señal alicante',
@@ -370,9 +370,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   castellon: {
     meta: {
-      title: 'Revisión arras Castellón — señal Grao y Plana 145€',
+      title: 'Revisión arras Castellón — señal Grao y Plana 120€',
       description:
-        'Revisar contrato arras Castelló de la Plana, Benicàssim o Vila-real. Plazo notaría, hipoteca, AVANT. 145€ online.',
+        'Revisar contrato arras Castelló de la Plana, Benicàssim o Vila-real. Plazo notaría, hipoteca, AVANT. 120€ online.',
       keywords: 'revision arras castellon, revisar señal castellon, arras castello plataforma',
       ogTitle: 'Revisión arras Castellón',
       ogDescription: 'Arras castellonenses revisadas antes de firmar.',
@@ -417,7 +417,7 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
     meta: {
       title: 'Revisión arras Murcia — revisar señal Región de Murcia',
       description:
-        'Revisión arras Murcia capital y Cartagena. 145€. Plazo escritura, hipoteca, cargas. Online.',
+        'Revisión arras Murcia capital y Cartagena. 120€. Plazo escritura, hipoteca, cargas. Online.',
       keywords: 'revision arras murcia, revisar señal murcia',
       ogTitle: 'Revisión arras Murcia',
       ogDescription: 'Arras murcianas revisadas.',
@@ -447,7 +447,7 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
       },
       {
         q: '¿Corrección?',
-        a: 'Incluida en servicio 145€.',
+        a: 'Incluida en servicio 120€.',
       },
       {
         q: '¿Online?',
@@ -458,9 +458,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   palma: {
     meta: {
-      title: 'Revisión arras Palma — señal Baleares e IBAVI 145€',
+      title: 'Revisión arras Palma — señal Baleares e IBAVI 120€',
       description:
-        'Revisar arras Palma de Mallorca. Normativa balear, compradores internacionales, plazo notaría. 145€.',
+        'Revisar arras Palma de Mallorca. Normativa balear, compradores internacionales, plazo notaría. 120€.',
       keywords: 'revision arras palma, revisar señal palma mallorca',
       ogTitle: 'Revisión arras Palma',
       ogDescription: 'Arras en Illes Balears revisadas.',
@@ -501,9 +501,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   mallorca: {
     meta: {
-      title: 'Revisión arras Mallorca — señal isla antes de notaría 145€',
+      title: 'Revisión arras Mallorca — señal isla antes de notaría 120€',
       description:
-        'Revisión contrato arras Mallorca (Palma, Calvià, Manacor). 145€. Hipoteca, penitencial, cargas.',
+        'Revisión contrato arras Mallorca (Palma, Calvià, Manacor). 120€. Hipoteca, penitencial, cargas.',
       keywords: 'revision arras mallorca, revisar señal mallorca',
       ogTitle: 'Revisión arras Mallorca',
       ogDescription: 'Arras en la isla revisadas online.',
@@ -544,9 +544,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   pamplona: {
     meta: {
-      title: 'Revisión arras Pamplona — señal Navarra 145€',
+      title: 'Revisión arras Pamplona — señal Navarra 120€',
       description:
-        'Revisar arras Pamplona y Navarra. Foral, hipoteca, plazo. 145€ online.',
+        'Revisar arras Pamplona y Navarra. Foral, hipoteca, plazo. 120€ online.',
       keywords: 'revision arras pamplona, revisar señal navarra',
       ogTitle: 'Revisión arras Pamplona',
       ogDescription: 'Arras navarras revisadas.',
@@ -587,9 +587,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   granada: {
     meta: {
-      title: 'Revisión arras Granada — señal Albaicín y PTS 145€',
+      title: 'Revisión arras Granada — señal Albaicín y PTS 120€',
       description:
-        'Revisión arras Granada capital y provincia. Universidad, turismo residencial. 145€.',
+        'Revisión arras Granada capital y provincia. Universidad, turismo residencial. 120€.',
       keywords: 'revision arras granada, revisar señal granada',
       ogTitle: 'Revisión arras Granada',
       ogDescription: 'Arras granadinas revisadas.',
@@ -630,9 +630,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   salamanca: {
     meta: {
-      title: 'Revisión arras Salamanca — señal casco y universidad 145€',
+      title: 'Revisión arras Salamanca — señal casco y universidad 120€',
       description:
-        'Revisar arras Salamanca. Compra entre particulares, hipoteca. 145€ online.',
+        'Revisar arras Salamanca. Compra entre particulares, hipoteca. 120€ online.',
       keywords: 'revision arras salamanca, revisar señal salamanca',
       ogTitle: 'Revisión arras Salamanca',
       ogDescription: 'Arras salmantinas revisadas.',
@@ -665,7 +665,7 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
         a: '350€ recomendable en casco.',
       },
       {
-        q: '¿145 €?',
+        q: '¿120€?',
         a: 'Revisión + corrección IVA incl.',
       },
     ],
@@ -673,9 +673,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   valladolid: {
     meta: {
-      title: 'Revisión arras Valladolid — señal Delicias y Rondilla 145€',
+      title: 'Revisión arras Valladolid — señal Delicias y Rondilla 120€',
       description:
-        'Revisión arras Valladolid. 145€. Hipoteca, plazo notaría, cargas.',
+        'Revisión arras Valladolid. 120€. Hipoteca, plazo notaría, cargas.',
       keywords: 'revision arras valladolid, revisar señal valladolid',
       ogTitle: 'Revisión arras Valladolid',
       ogDescription: 'Arras revisadas en Valladolid.',
@@ -716,9 +716,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   coruna: {
     meta: {
-      title: 'Revisión arras A Coruña — señal Orzán y puerto 145€',
+      title: 'Revisión arras A Coruña — señal Orzán y puerto 120€',
       description:
-        'Revisar arras A Coruña y Galicia. 145€. Plazo, hipoteca, cargas marítimas.',
+        'Revisar arras A Coruña y Galicia. 120€. Plazo, hipoteca, cargas marítimas.',
       keywords: 'revision arras coruna, revisar señal a coruna',
       ogTitle: 'Revisión arras A Coruña',
       ogDescription: 'Arras coruñesas revisadas.',
@@ -759,9 +759,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   asturias: {
     meta: {
-      title: 'Revisión arras Asturias — señal Oviedo, Gijón o Avilés 145€',
+      title: 'Revisión arras Asturias — señal Oviedo, Gijón o Avilés 120€',
       description:
-        'Revisión arras Asturias. 145€. Compra particular, hipoteca, ITE.',
+        'Revisión arras Asturias. 120€. Compra particular, hipoteca, ITE.',
       keywords: 'revision arras oviedo, revisar arras gijon asturias',
       ogTitle: 'Revisión arras Asturias',
       ogDescription: 'Arras en Principado revisadas.',
@@ -802,9 +802,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   santander: {
     meta: {
-      title: 'Revisión arras Santander — señal UC y Sardinero 145€',
+      title: 'Revisión arras Santander — señal UC y Sardinero 120€',
       description:
-        'Revisar arras Santander y Cantabria. 145€ online.',
+        'Revisar arras Santander y Cantabria. 120€ online.',
       keywords: 'revision arras santander, revisar señal santander',
       ogTitle: 'Revisión arras Santander',
       ogDescription: 'Arras cántabras revisadas.',
@@ -845,9 +845,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   vitoria: {
     meta: {
-      title: 'Revisión arras Vitoria — señal Álava 145€',
+      title: 'Revisión arras Vitoria — señal Álava 120€',
       description:
-        'Revisión arras Vitoria-Gasteiz. Foral, hipoteca. 145€.',
+        'Revisión arras Vitoria-Gasteiz. Foral, hipoteca. 120€.',
       keywords: 'revision arras vitoria, revisar señal vitoria gasteiz',
       ogTitle: 'Revisión arras Vitoria',
       ogDescription: 'Arras en Álava revisadas.',
@@ -888,9 +888,9 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
 
   'san-sebastian': {
     meta: {
-      title: 'Revisión arras San Sebastián — señal Gros y Donostia 145€',
+      title: 'Revisión arras San Sebastián — señal Gros y Donostia 120€',
       description:
-        'Revisar arras San Sebastián / Donostia. Rentas altas, hipoteca, plazo. 145€.',
+        'Revisar arras San Sebastián / Donostia. Rentas altas, hipoteca, plazo. 120€.',
       keywords: 'revision arras san sebastian, revisar señal donostia',
       ogTitle: 'Revisión arras Donostia',
       ogDescription: 'Arras en Gipuzkoa revisadas.',
@@ -924,7 +924,7 @@ export const REVISION_ARRAS_ENRIQUECIMIENTO: Record<
       },
       {
         q: '¿Corrección arras?',
-        a: 'Incluida 145€.',
+        a: 'Incluida 120€.',
       },
     ],
   },

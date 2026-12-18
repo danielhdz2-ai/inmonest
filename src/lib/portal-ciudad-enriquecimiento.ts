@@ -240,7 +240,7 @@ export const PORTAL_CIUDAD_ENRIQUECIMIENTO: Partial<
       },
       {
         q: '¿Arras si compro?',
-        a: 'Revisión o redacción desde 145€ en Vitoria.',
+        a: 'Revisión 120€ o redacción 145€ en Vitoria.',
       },
     ],
   },
@@ -263,7 +263,7 @@ export const PORTAL_CIUDAD_ENRIQUECIMIENTO: Partial<
       },
       {
         q: '¿Revisión arras al comprar?',
-        a: '145€ en /gestoria/revision-correccion-arras/san-sebastian.',
+        a: '120€ en /gestoria/revision-correccion-arras/san-sebastian.',
       },
     ],
   },

@@ -35,7 +35,7 @@ const ESTRELLA = [
   {
     href: '/gestoria/rescision-alquiler',
     label: 'Rescisión alquiler y fianza',
-    hint: '145 €',
+    hint: '120 €',
   },
   {
     href: '/gestoria/contrato-compraventa',

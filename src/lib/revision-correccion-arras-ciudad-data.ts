@@ -8,10 +8,9 @@ import {
 } from '@/lib/landings-ciudad-premium'
 import { REVISION_ARRAS_ENRIQUECIMIENTO } from '@/lib/revision-correccion-arras-ciudad-enriquecimiento'
 import { withGestoriaIndexRobots } from '@/lib/gestoria-indexacion-tier'
-import { getPrecioServicio } from '@/lib/gestoria-catalogo'
 
 const BASE_URL = 'https://inmonest.com'
-export const REVISION_ARRAS_PRECIO = getPrecioServicio('revision-correccion-arras') ?? 145
+export const REVISION_ARRAS_PRECIO = 120
 
 export type RevisionCorreccionArrasCiudadConfig = {
   slug: LandingsCiudadPremiumSlug

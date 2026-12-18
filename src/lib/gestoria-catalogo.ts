@@ -34,7 +34,7 @@ export const GESTORIA_SERVICIOS: Record<string, GestoriaServicio> = {
   },
   'reserva-compra': {
     nombre: 'Contrato de Reserva de Compra',
-    precio: 145,
+    precio: 120,
     categoria: 'Compraventa',
     incluye: [
       'Bloqueo jurídico del inmueble 48-72h',
@@ -78,7 +78,7 @@ export const GESTORIA_SERVICIOS: Record<string, GestoriaServicio> = {
   },
   'rescision-alquiler': {
     nombre: 'Contrato de Rescisión de Alquiler',
-    precio: 145,
+    precio: 120,
     categoria: 'Rescisión y fianzas',
     incluye: [
       'Acta de estado del inmueble',
@@ -100,7 +100,7 @@ export const GESTORIA_SERVICIOS: Record<string, GestoriaServicio> = {
   },
   'liquidacion-fianza': {
     nombre: 'Liquidación de Fianza',
-    precio: 145,
+    precio: 120,
     categoria: 'Rescisión y fianzas',
     incluye: [
       'Desglose de conceptos descontados',
@@ -240,7 +240,7 @@ export const GESTORIA_SERVICIOS: Record<string, GestoriaServicio> = {
   },
   'revision-alquiler': {
     nombre: 'Revisión de Contrato de Alquiler',
-    precio: 145,
+    precio: 120,
     categoria: 'Revisión Legal',
     incluye: [
       'Verificación Ley Vivienda 2026',
@@ -252,7 +252,7 @@ export const GESTORIA_SERVICIOS: Record<string, GestoriaServicio> = {
   },
   'revision-correccion': {
     nombre: 'Revisión + Corrección de Contrato',
-    precio: 145,
+    precio: 120,
     categoria: 'Revisión Legal',
     incluye: [
       'Todo lo anterior +',
@@ -264,7 +264,7 @@ export const GESTORIA_SERVICIOS: Record<string, GestoriaServicio> = {
   },
   'revision-correccion-arras': {
     nombre: 'Revisión + Corrección de Contrato de Arras',
-    precio: 145,
+    precio: 120,
     categoria: 'Revisión Legal',
     incluye: [
       'Análisis completo de cláusulas',
