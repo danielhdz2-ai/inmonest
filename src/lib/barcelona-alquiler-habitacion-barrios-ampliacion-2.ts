@@ -38,9 +38,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_2: Record<
     nombre: 'Hostafrancs',
     distrito: 'Sants-Montjuïc',
     meta: {
-      title: 'Contrato habitación Hostafrancs — frontera Sants · 120€',
+      title: 'Contrato habitación Hostafrancs — frontera Sants · 145€',
       description:
-        'Habitación en Hostafrancs: contrato Código Civil para pisos compartidos entre la estación y Montjuïc. Convivencia, fianza y 120 € · 48 h.',
+        'Habitación en Hostafrancs: contrato Código Civil para pisos compartidos entre la estación y Montjuïc. Convivencia, fianza y 145 € · 48 h.',
       keywords: ['contrato habitacion hostafrancs', 'alquiler habitacion hostafrancs barcelona'],
       ogTitle: 'Hostafrancs: habitación (distinto de LAU piso entero)',
       ogDescription: 'Pisos de 3-4 dormitorios cerca de Plaça Espanya — contrato por inquilino.',
@@ -81,7 +81,7 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_2: Record<
       puntos: [
         { titulo: 'Habitación', texto: 'Metros y mobiliario en anexo.' },
         { titulo: 'Gastos', texto: 'Cuota mensual clara.' },
-        { titulo: '120 €', texto: 'Inmonest · 48 h.' },
+        { titulo: '145 €', texto: 'Inmonest · 48 h.' },
       ],
     },
     paraPropietario: {
@@ -104,9 +104,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_2: Record<
     nombre: 'Pedralbes',
     distrito: 'Les Corts',
     meta: {
-      title: 'Contrato habitación Pedralbes — campus y fincas amplias · 120€',
+      title: 'Contrato habitación Pedralbes — campus y fincas amplias · 145€',
       description:
-        'Habitación en Pedralbes: contrato por inquilino en pisos compartidos cerca de ESADE, UB y Diagonal. Código Civil · 120 € IVA incl.',
+        'Habitación en Pedralbes: contrato por inquilino en pisos compartidos cerca de ESADE, UB y Diagonal. Código Civil · 145 € IVA incl.',
       keywords: ['contrato habitacion pedralbes', 'alquiler habitacion zona universitaria pedralbes'],
       ogTitle: 'Pedralbes: habitación de ticket alto (no plantilla LAU)',
       ogDescription: 'Rentas elevadas por dormitorio — fianza y convivencia por escrito.',
@@ -147,7 +147,7 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_2: Record<
       puntos: [
         { titulo: 'Inventario', texto: 'Calidades y electrodomésticos.' },
         { titulo: 'Fianza', texto: 'Plazo de devolución fijo.' },
-        { titulo: 'Asesor', texto: '120 € tarifa plana.' },
+        { titulo: 'Asesor', texto: '145 € tarifa plana.' },
       ],
     },
     paraPropietario: {
@@ -170,9 +170,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_2: Record<
     nombre: 'El Clot',
     distrito: 'Sant Martí',
     meta: {
-      title: 'Contrato habitación El Clot — Glòries y gran via · 120€',
+      title: 'Contrato habitación El Clot — Glòries y gran via · 145€',
       description:
-        'Alquiler de habitación en El Clot: pisos compartidos cerca de Glòries, Parc del Clot y gran via. Contrato Código Civil · 120 €.',
+        'Alquiler de habitación en El Clot: pisos compartidos cerca de Glòries, Parc del Clot y gran via. Contrato Código Civil · 145 €.',
       keywords: ['contrato habitacion el clot', 'alquiler habitacion clot barcelona', 'piso compartido clot'],
       ogTitle: 'El Clot: habitación para perfiles urbanos (SEO barrio)',
       ogDescription: 'Buen metro y pisos de 4 habitaciones — un contrato por inquilino.',
@@ -236,9 +236,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_2: Record<
     nombre: 'Horta',
     distrito: 'Horta-Guinardó',
     meta: {
-      title: 'Contrato habitación Horta — barrio residencial · 120€',
+      title: 'Contrato habitación Horta — barrio residencial · 145€',
       description:
-        'Habitación en Horta-Guinardó: contrato para pisos compartidos tranquilos, familias y estudiantes del Vall d’Hebron. 120 € · gestoría 48 h.',
+        'Habitación en Horta-Guinardó: contrato para pisos compartidos tranquilos, familias y estudiantes del Vall d’Hebron. 145 € · gestoría 48 h.',
       keywords: ['contrato habitacion horta barcelona', 'alquiler habitacion horta guinardo'],
       ogTitle: 'Horta: habitación en piso familiar compartido',
       ogDescription: 'Menos rotación que el centro — convivencia pactada.',
@@ -279,7 +279,7 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_2: Record<
       puntos: [
         { titulo: 'Estado', texto: 'Humedad y ventilación en anexo.' },
         { titulo: 'Gastos', texto: 'Reparto de calefacción.' },
-        { titulo: '120 €', texto: 'Redacción profesional.' },
+        { titulo: '145 €', texto: 'Redacción profesional.' },
       ],
     },
     paraPropietario: {
@@ -302,9 +302,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_2: Record<
     nombre: 'Sant Andreu',
     distrito: 'Sant Andreu',
     meta: {
-      title: 'Contrato habitación Sant Andreu — barrio en transformación · 120€',
+      title: 'Contrato habitación Sant Andreu — barrio en transformación · 145€',
       description:
-        'Habitación en Sant Andreu: contrato Código Civil para pisos compartidos cerca de La Sagrera, Fabra i Coats y vida de barrio. 120 € IVA incl.',
+        'Habitación en Sant Andreu: contrato Código Civil para pisos compartidos cerca de La Sagrera, Fabra i Coats y vida de barrio. 145 € IVA incl.',
       keywords: ['contrato habitacion sant andreu', 'alquiler habitacion sagrera barcelona'],
       ogTitle: 'Sant Andreu: habitación (no confundir con LAU genérico)',
       ogDescription: 'Demanda creciente — contrato por inquilino y fianza clara.',
@@ -345,7 +345,7 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_2: Record<
       puntos: [
         { titulo: 'Habitación', texto: 'Descripción y fotos.' },
         { titulo: 'Convivencia', texto: 'Cocina y lavadora.' },
-        { titulo: '120 €', texto: 'Inmonest online.' },
+        { titulo: '145 €', texto: 'Inmonest online.' },
       ],
     },
     paraPropietario: {

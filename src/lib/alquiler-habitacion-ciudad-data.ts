@@ -5,7 +5,7 @@ import { withGestoriaIndexRobots } from './gestoria-indexacion-tier'
 import { CASTELLON_HABITACION } from './ciudad-castellon-configs'
 
 const BASE_URL = 'https://inmonest.com'
-export const ALQUILER_HABITACION_PRECIO = 120
+export const ALQUILER_HABITACION_PRECIO = 145
 
 export type AlquilerHabitacionGestor = {
   nombre: string
@@ -97,14 +97,14 @@ export const ALQUILER_HABITACION_CIUDADES: Record<string, AlquilerHabitacionCiud
     ],
     enlaceContratoLau: '/madrid/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Madrid desde 120€',
+      title: 'Contrato alquiler habitación Madrid desde 145€',
       description:
-        '¿Alquilas una habitación en Madrid? Contrato profesional para particulares con asesor experto. Código Civil, normas de convivencia y protección ante impagos. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Madrid? Contrato profesional para particulares con asesor experto. Código Civil, normas de convivencia y protección ante impagos. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion madrid, alquilar habitacion madrid, contrato habitacion piso compartido madrid, coliving madrid contrato, arrendamiento habitacion madrid, gestoria alquiler habitacion madrid, alquiler habitacion particular madrid, piso compartido madrid contrato, alquiler habitacion moncloa, alquiler habitacion chamberi',
-      ogTitle: 'Contrato Alquiler Habitación Madrid — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Madrid — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Madrid. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Madrid. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -144,14 +144,14 @@ export const ALQUILER_HABITACION_CIUDADES: Record<string, AlquilerHabitacionCiud
     ],
     enlaceContratoLau: '/barcelona/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Barcelona desde 120€',
+      title: 'Contrato alquiler habitación Barcelona desde 145€',
       description:
-        '¿Alquilas una habitación en Barcelona? Contrato profesional para particulares con asesor experto. Normas de convivencia, Código Civil y protección legal. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Barcelona? Contrato profesional para particulares con asesor experto. Normas de convivencia, Código Civil y protección legal. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion barcelona, alquilar habitacion barcelona, contrato habitacion piso compartido barcelona, coliving barcelona contrato, arrendamiento habitacion barcelona, gestoria alquiler habitacion barcelona, alquiler habitacion gracia, alquiler habitacion eixample, piso compartido barcelona contrato',
-      ogTitle: 'Contrato Alquiler Habitación Barcelona — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Barcelona — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Barcelona. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Barcelona. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -193,19 +193,19 @@ export const ALQUILER_HABITACION_CIUDADES: Record<string, AlquilerHabitacionCiud
       },
       {
         q: '¿Qué incluye el contrato para pisos compartidos en Sevilla?',
-        a: 'Renta, fianza, normas de convivencia, uso de cocina y baño, preaviso de salida, causas de resolución por impago y procedimiento ante daños. Todo redactado por un gestor inmobiliario experto por 120€ IVA incluido.',
+        a: 'Renta, fianza, normas de convivencia, uso de cocina y baño, preaviso de salida, causas de resolución por impago y procedimiento ante daños. Todo redactado por un gestor inmobiliario experto por 145€ IVA incluido.',
       },
     ],
     enlaceContratoLau: '/sevilla/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Sevilla desde 120€',
+      title: 'Contrato alquiler habitación Sevilla desde 145€',
       description:
-        '¿Alquilas una habitación en Sevilla? Contrato profesional para particulares con asesor experto. Código Civil, normas de convivencia, coliving y protección ante impagos. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Sevilla? Contrato profesional para particulares con asesor experto. Código Civil, normas de convivencia, coliving y protección ante impagos. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion sevilla, alquilar habitacion sevilla, contrato habitacion piso compartido sevilla, coliving sevilla contrato, arrendamiento habitacion sevilla, gestoria alquiler habitacion sevilla, alquiler habitacion triana, alquiler habitacion nervion, piso compartido sevilla contrato, alquiler habitacion particular sevilla, alquiler habitacion estudiantes sevilla',
-      ogTitle: 'Contrato Alquiler Habitación Sevilla — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Sevilla — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Sevilla. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Sevilla. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -239,7 +239,7 @@ export const ALQUILER_HABITACION_CIUDADES: Record<string, AlquilerHabitacionCiud
     faqExtra: [
       {
         q: '¿Cuánto cuesta el contrato de alquiler de habitación en Málaga?',
-        a: '120€ IVA incluido. Tarifa plana por contrato personalizado, redacción jurídica y asesoramiento de un gestor inmobiliario experto. Entrega en 48 horas laborables en Málaga y provincia.',
+        a: '145€ IVA incluido. Tarifa plana por contrato personalizado, redacción jurídica y asesoramiento de un gestor inmobiliario experto. Entrega en 48 horas laborables en Málaga y provincia.',
       },
       {
         q: '¿Sirve para alquilar habitaciones a estudiantes en Teatinos?',
@@ -252,14 +252,14 @@ export const ALQUILER_HABITACION_CIUDADES: Record<string, AlquilerHabitacionCiud
     ],
     enlaceContratoLau: '/malaga/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Málaga desde 120€',
+      title: 'Contrato alquiler habitación Málaga desde 145€',
       description:
-        '¿Alquilas una habitación en Málaga? Contrato profesional para particulares con asesor experto. Teatinos, coliving, Código Civil y normas de convivencia. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Málaga? Contrato profesional para particulares con asesor experto. Teatinos, coliving, Código Civil y normas de convivencia. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion malaga, alquilar habitacion malaga, contrato habitacion piso compartido malaga, coliving malaga contrato, arrendamiento habitacion malaga, gestoria alquiler habitacion malaga, alquiler habitacion teatinos, alquiler habitacion centro malaga, piso compartido malaga contrato, alquiler habitacion particular malaga, alquiler habitacion estudiantes malaga',
-      ogTitle: 'Contrato Alquiler Habitación Málaga — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Málaga — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Málaga. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Málaga. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -306,14 +306,14 @@ export const ALQUILER_HABITACION_CIUDADES: Record<string, AlquilerHabitacionCiud
     ],
     enlaceContratoLau: '/bilbao/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Bilbao desde 120€',
+      title: 'Contrato alquiler habitación Bilbao desde 145€',
       description:
-        '¿Alquilas una habitación en Bilbao? Contrato profesional para particulares con asesor experto. Código Civil, normas de convivencia y protección ante impagos en Gran Bilbao. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Bilbao? Contrato profesional para particulares con asesor experto. Código Civil, normas de convivencia y protección ante impagos en Gran Bilbao. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion bilbao, alquilar habitacion bilbao, contrato habitacion piso compartido bilbao, coliving bilbao contrato, arrendamiento habitacion bilbao, gestoria alquiler habitacion bilbao, alquiler habitacion indautxu, alquiler habitacion deusto, piso compartido bilbao contrato, alquiler habitacion particular bilbao, alquiler habitacion getxo',
-      ogTitle: 'Contrato Alquiler Habitación Bilbao — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Bilbao — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Bilbao. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Bilbao. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -355,19 +355,19 @@ export const ALQUILER_HABITACION_CIUDADES: Record<string, AlquilerHabitacionCiud
       },
       {
         q: '¿Necesito un contrato distinto por cada habitación en Valencia?',
-        a: 'Sí, es lo recomendable. Si alquilas varias habitaciones a personas distintas en Ruzafa, Benimaclet u otro barrio, cada inquilino debe tener su propio contrato por 120€ IVA incluido.',
+        a: 'Sí, es lo recomendable. Si alquilas varias habitaciones a personas distintas en Ruzafa, Benimaclet u otro barrio, cada inquilino debe tener su propio contrato por 145€ IVA incluido.',
       },
     ],
     enlaceContratoLau: '/valencia/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Valencia desde 120€',
+      title: 'Contrato alquiler habitación Valencia desde 145€',
       description:
-        '¿Alquilas una habitación en Valencia? Contrato profesional para particulares con asesor experto. Ruzafa, Benimaclet, Código Civil y normas de convivencia. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Valencia? Contrato profesional para particulares con asesor experto. Ruzafa, Benimaclet, Código Civil y normas de convivencia. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion valencia, alquilar habitacion valencia, contrato habitacion piso compartido valencia, coliving valencia contrato, arrendamiento habitacion valencia, gestoria alquiler habitacion valencia, alquiler habitacion ruzafa, alquiler habitacion benimaclet, piso compartido valencia contrato, alquiler habitacion particular valencia, alquiler habitacion estudiantes valencia',
-      ogTitle: 'Contrato Alquiler Habitación Valencia — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Valencia — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Valencia. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Valencia. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -409,19 +409,19 @@ export const ALQUILER_HABITACION_CIUDADES: Record<string, AlquilerHabitacionCiud
       },
       {
         q: '¿Puedo incluir normas de convivencia en el contrato de habitación?',
-        a: 'Sí. Horarios, limpieza, visitas o uso de electrodomésticos pueden pactarse siempre que no sean abusivas. Tu gestor inmobiliario te ayuda a redactarlas con validez jurídica por 120€ IVA incluido.',
+        a: 'Sí. Horarios, limpieza, visitas o uso de electrodomésticos pueden pactarse siempre que no sean abusivas. Tu gestor inmobiliario te ayuda a redactarlas con validez jurídica por 145€ IVA incluido.',
       },
     ],
     enlaceContratoLau: '/zaragoza/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Zaragoza desde 120€',
+      title: 'Contrato alquiler habitación Zaragoza desde 145€',
       description:
-        '¿Alquilas una habitación en Zaragoza? Contrato profesional para particulares con asesor experto. Código Civil, normas de convivencia, coliving y protección ante impagos. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Zaragoza? Contrato profesional para particulares con asesor experto. Código Civil, normas de convivencia, coliving y protección ante impagos. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion zaragoza, alquilar habitacion zaragoza, contrato habitacion piso compartido zaragoza, coliving zaragoza contrato, arrendamiento habitacion zaragoza, gestoria alquiler habitacion zaragoza, alquiler habitacion delicias, alquiler habitacion san francisco, piso compartido zaragoza contrato, alquiler habitacion particular zaragoza, alquiler habitacion estudiantes zaragoza',
-      ogTitle: 'Contrato Alquiler Habitación Zaragoza — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Zaragoza — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Zaragoza. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Zaragoza. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -468,14 +468,14 @@ export const ALQUILER_HABITACION_CIUDADES: Record<string, AlquilerHabitacionCiud
     ],
     enlaceContratoLau: '/asturias/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Asturias desde 120€',
+      title: 'Contrato alquiler habitación Asturias desde 145€',
       description:
-        '¿Alquilas una habitación en Asturias? Contrato profesional para particulares en Oviedo, Gijón y Avilés. Código Civil, normas de convivencia y protección ante impagos. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Asturias? Contrato profesional para particulares en Oviedo, Gijón y Avilés. Código Civil, normas de convivencia y protección ante impagos. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion asturias, alquilar habitacion oviedo, contrato habitacion gijon, alquiler habitacion piso compartido asturias, coliving oviedo contrato, arrendamiento habitacion gijon, gestoria alquiler habitacion asturias, alquiler habitacion aviles, piso compartido oviedo contrato, alquiler habitacion particular asturias, alquiler habitacion estudiantes oviedo',
-      ogTitle: 'Contrato Alquiler Habitación Asturias — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Asturias — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Oviedo, Gijón y Asturias. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Oviedo, Gijón y Asturias. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 santander: {
@@ -507,12 +507,12 @@ santander: {
     ],
     enlaceContratoLau: '/santander/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitaci├│n Santander desde 120Ôé¼',
+      title: 'Contrato alquiler habitaci├│n Santander desde 145€',
       description:
-        '┬┐Alquilas una habitaci├│n en Santander? Contrato profesional para particulares. 120Ôé¼ IVA incluido.',
+        '┬┐Alquilas una habitaci├│n en Santander? Contrato profesional para particulares. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion santander, alquilar habitacion santander, piso compartido santander contrato',
-      ogTitle: 'Contrato Alquiler Habitaci├│n Santander ÔÇö 120Ôé¼',
+      ogTitle: 'Contrato Alquiler Habitaci├│n Santander ÔÇö 145€',
       ogDescription: 'Particulares que alquilan habitaciones en Santander. Entrega en 48h.',
     },
   },
@@ -546,12 +546,12 @@ santander: {
     ],
     enlaceContratoLau: '/vitoria/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitaci├│n Vitoria-Gasteiz desde 120Ôé¼',
+      title: 'Contrato alquiler habitaci├│n Vitoria-Gasteiz desde 145€',
       description:
-        '┬┐Alquilas una habitaci├│n en Vitoria-Gasteiz? Contrato profesional para particulares. 120Ôé¼ IVA incluido.',
+        '┬┐Alquilas una habitaci├│n en Vitoria-Gasteiz? Contrato profesional para particulares. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion vitoria, alquilar habitacion vitoria, piso compartido vitoria contrato',
-      ogTitle: 'Contrato Alquiler Habitaci├│n Vitoria-Gasteiz ÔÇö 120Ôé¼',
+      ogTitle: 'Contrato Alquiler Habitaci├│n Vitoria-Gasteiz ÔÇö 145€',
       ogDescription: 'Particulares que alquilan habitaciones en Vitoria-Gasteiz. Entrega en 48h.',
     },
   },
@@ -585,12 +585,12 @@ santander: {
     ],
     enlaceContratoLau: '/san-sebastian/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitaci├│n San Sebasti├ín desde 120Ôé¼',
+      title: 'Contrato alquiler habitaci├│n San Sebasti├ín desde 145€',
       description:
-        '┬┐Alquilas una habitaci├│n en San Sebasti├ín? Contrato profesional para particulares. 120Ôé¼ IVA incluido.',
+        '┬┐Alquilas una habitaci├│n en San Sebasti├ín? Contrato profesional para particulares. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion san-sebastian, alquilar habitacion san-sebastian, piso compartido san-sebastian contrato',
-      ogTitle: 'Contrato Alquiler Habitaci├│n San Sebasti├ín ÔÇö 120Ôé¼',
+      ogTitle: 'Contrato Alquiler Habitaci├│n San Sebasti├ín ÔÇö 145€',
       ogDescription: 'Particulares que alquilan habitaciones en San Sebasti├ín. Entrega en 48h.',
     },
   },
@@ -631,14 +631,14 @@ santander: {
     ],
     enlaceContratoLau: '/alicante/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Alicante desde 120€',
+      title: 'Contrato alquiler habitación Alicante desde 145€',
       description:
-        '¿Alquilas una habitación en Alicante? Contrato profesional para particulares. Código Civil, normas de convivencia y coliving. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Alicante? Contrato profesional para particulares. Código Civil, normas de convivencia y coliving. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion alicante, alquilar habitacion alicante, piso compartido alicante contrato, coliving alicante, alquiler habitacion san vicente, gestoria alquiler habitacion alicante',
-      ogTitle: 'Contrato Alquiler Habitación Alicante — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Alicante — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Alicante. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Alicante. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -669,7 +669,7 @@ santander: {
     faqExtra: [
       {
         q: '¿Sirve para alquilar habitaciones a estudiantes en Granada?',
-        a: 'Sí. Es uno de los casos más frecuentes. El contrato regula renta, fianza, duración del curso, normas de convivencia y salida anticipada con validez jurídica por 120€ IVA incluido.',
+        a: 'Sí. Es uno de los casos más frecuentes. El contrato regula renta, fianza, duración del curso, normas de convivencia y salida anticipada con validez jurídica por 145€ IVA incluido.',
       },
       {
         q: '¿Es lo mismo que un contrato LAU en Granada?',
@@ -678,14 +678,14 @@ santander: {
     ],
     enlaceContratoLau: '/granada/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Granada desde 120€',
+      title: 'Contrato alquiler habitación Granada desde 145€',
       description:
-        '¿Alquilas una habitación en Granada? Contrato profesional para particulares en Realejo, Cartuja y Zaidín. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Granada? Contrato profesional para particulares en Realejo, Cartuja y Zaidín. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion granada, alquilar habitacion granada, piso compartido granada contrato, alquiler habitacion cartuja, coliving granada, gestoria alquiler habitacion granada',
-      ogTitle: 'Contrato Alquiler Habitación Granada — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Granada — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Granada. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Granada. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -725,14 +725,14 @@ santander: {
     ],
     enlaceContratoLau: '/salamanca/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Salamanca desde 120€',
+      title: 'Contrato alquiler habitación Salamanca desde 145€',
       description:
-        '¿Alquilas una habitación en Salamanca? Contrato profesional para particulares y estudiantes. Casco, Garrido, convivencia. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Salamanca? Contrato profesional para particulares y estudiantes. Casco, Garrido, convivencia. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion salamanca, alquilar habitacion salamanca, piso compartido salamanca contrato, alquiler habitacion universidad salamanca, coliving salamanca, gestoria alquiler habitacion salamanca',
-      ogTitle: 'Contrato Alquiler Habitación Salamanca — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Salamanca — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Salamanca. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Salamanca. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -772,14 +772,14 @@ santander: {
     ],
     enlaceContratoLau: '/coruna/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación A Coruña desde 120€',
+      title: 'Contrato alquiler habitación A Coruña desde 145€',
       description:
-        '¿Alquilas una habitación en A Coruña? Contrato profesional para particulares en Ensanche, Elviña y Ferrol. 120€ IVA incluido.',
+        '¿Alquilas una habitación en A Coruña? Contrato profesional para particulares en Ensanche, Elviña y Ferrol. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion coruña, alquilar habitacion a coruña, piso compartido coruña contrato, alquiler habitacion elviña, coliving coruña, gestoria alquiler habitacion galicia',
-      ogTitle: 'Contrato Alquiler Habitación A Coruña — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación A Coruña — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en A Coruña y Galicia. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en A Coruña y Galicia. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -819,14 +819,14 @@ santander: {
     ],
     enlaceContratoLau: '/pamplona/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Pamplona desde 120€',
+      title: 'Contrato alquiler habitación Pamplona desde 145€',
       description:
-        '¿Alquilas una habitación en Pamplona? Contrato profesional para particulares en Iturrama, Ensanche y casco. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Pamplona? Contrato profesional para particulares en Iturrama, Ensanche y casco. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion pamplona, alquilar habitacion pamplona, piso compartido pamplona contrato, alquiler habitacion iturrama, coliving pamplona, gestoria alquiler habitacion navarra',
-      ogTitle: 'Contrato Alquiler Habitación Pamplona — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Pamplona — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Pamplona. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Pamplona. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -857,7 +857,7 @@ santander: {
     faqExtra: [
       {
         q: '¿El contrato de habitación es válido en Mallorca y Baleares?',
-        a: 'Sí. El alquiler por habitación se rige por el Código Civil en Palma y resto de Baleares. Tu gestor adapta cláusulas de renta, fianza y convivencia por 120€ IVA incluido.',
+        a: 'Sí. El alquiler por habitación se rige por el Código Civil en Palma y resto de Baleares. Tu gestor adapta cláusulas de renta, fianza y convivencia por 145€ IVA incluido.',
       },
       {
         q: '¿Es lo mismo que un contrato LAU en Palma?',
@@ -866,14 +866,14 @@ santander: {
     ],
     enlaceContratoLau: '/mallorca/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Mallorca desde 120€',
+      title: 'Contrato alquiler habitación Mallorca desde 145€',
       description:
-        '¿Alquilas una habitación en Mallorca o Palma? Contrato profesional para particulares. Código Civil y normas de convivencia. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Mallorca o Palma? Contrato profesional para particulares. Código Civil y normas de convivencia. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion mallorca, alquilar habitacion palma, piso compartido mallorca contrato, coliving palma, gestoria alquiler habitacion baleares',
-      ogTitle: 'Contrato Alquiler Habitación Mallorca — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Mallorca — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Mallorca. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Mallorca. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -904,7 +904,7 @@ santander: {
     faqExtra: [
       {
         q: '¿El contrato de habitación es válido en Murcia?',
-        a: 'Sí. Válido en Murcia capital y provincia. Tu gestor adapta renta, fianza, duración y normas de convivencia por 120€ IVA incluido.',
+        a: 'Sí. Válido en Murcia capital y provincia. Tu gestor adapta renta, fianza, duración y normas de convivencia por 145€ IVA incluido.',
       },
       {
         q: '¿Puedo alquilar habitaciones a estudiantes con este contrato?',
@@ -913,14 +913,14 @@ santander: {
     ],
     enlaceContratoLau: '/murcia/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Murcia desde 120€',
+      title: 'Contrato alquiler habitación Murcia desde 145€',
       description:
-        '¿Alquilas una habitación en Murcia? Contrato profesional para particulares en Espinardo y centro. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Murcia? Contrato profesional para particulares en Espinardo y centro. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion murcia, alquilar habitacion murcia, piso compartido murcia contrato, alquiler habitacion espinardo, coliving murcia, gestoria alquiler habitacion murcia',
-      ogTitle: 'Contrato Alquiler Habitación Murcia — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Murcia — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Murcia. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Murcia. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 
@@ -951,7 +951,7 @@ santander: {
     faqExtra: [
       {
         q: '¿El contrato de habitación es válido en Valladolid?',
-        a: 'Sí. Válido en Valladolid capital y provincia. Tu gestor adapta cláusulas de renta, fianza y convivencia por 120€ IVA incluido.',
+        a: 'Sí. Válido en Valladolid capital y provincia. Tu gestor adapta cláusulas de renta, fianza y convivencia por 145€ IVA incluido.',
       },
       {
         q: '¿Es lo mismo que un contrato LAU en Valladolid?',
@@ -960,14 +960,14 @@ santander: {
     ],
     enlaceContratoLau: '/valladolid/contrato-alquiler',
     meta: {
-      title: 'Contrato alquiler habitación Valladolid desde 120€',
+      title: 'Contrato alquiler habitación Valladolid desde 145€',
       description:
-        '¿Alquilas una habitación en Valladolid? Contrato profesional para particulares en Delicias y campus. 120€ IVA incluido.',
+        '¿Alquilas una habitación en Valladolid? Contrato profesional para particulares en Delicias y campus. 145€ IVA incluido.',
       keywords:
         'contrato alquiler habitacion valladolid, alquilar habitacion valladolid, piso compartido valladolid contrato, alquiler habitacion universidad valladolid, coliving valladolid, gestoria alquiler habitacion valladolid',
-      ogTitle: 'Contrato Alquiler Habitación Valladolid — 120€ con asesor experto',
+      ogTitle: 'Contrato Alquiler Habitación Valladolid — 145€ con asesor experto',
       ogDescription:
-        'Particulares que alquilan habitaciones en Valladolid. Contrato profesional, asesoramiento legal y entrega en 48h. 120€ IVA incluido.',
+        'Particulares que alquilan habitaciones en Valladolid. Contrato profesional, asesoramiento legal y entrega en 48h. 145€ IVA incluido.',
     },
   },
 

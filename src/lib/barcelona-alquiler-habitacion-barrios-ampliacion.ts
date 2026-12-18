@@ -39,9 +39,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA: Record<
     nombre: 'Sants',
     distrito: 'Sants-Montjuïc',
     meta: {
-      title: 'Contrato habitación Sants — estación y pisos compartidos · 120€',
+      title: 'Contrato habitación Sants — estación y pisos compartidos · 145€',
       description:
-        'Habitación en Sants (Estació, Badal, Hostafrancs frontera): contrato Código Civil, convivencia y un arrendamiento por inquilino. 120 € · 48 h.',
+        'Habitación en Sants (Estació, Badal, Hostafrancs frontera): contrato Código Civil, convivencia y un arrendamiento por inquilino. 145 € · 48 h.',
       keywords: ['contrato habitacion sants', 'alquiler habitacion sants barcelona', 'piso compartido sants'],
       ogTitle: 'Sants: habitación cerca de la estación (no LAU genérico)',
       ogDescription: 'Pisos de 4 habitaciones y rotación de inquilinos — contrato por habitación.',
@@ -82,7 +82,7 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA: Record<
       puntos: [
         { titulo: 'Habitación identificada', texto: 'Planta, metros y mobiliario.' },
         { titulo: 'Gastos', texto: 'Cuota fija mensual de suministros.' },
-        { titulo: '120 €', texto: 'Redacción Inmonest.' },
+        { titulo: '145 €', texto: 'Redacción Inmonest.' },
       ],
     },
     paraPropietario: {
@@ -108,9 +108,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA: Record<
     nombre: 'Poble-sec / Montjuïc',
     distrito: 'Sants-Montjuïc',
     meta: {
-      title: 'Contrato habitación Poble-sec — Carrer Blai y ocio · 120€',
+      title: 'Contrato habitación Poble-sec — Carrer Blai y ocio · 145€',
       description:
-        'Alquiler de habitación en Poble-sec y Montjuïc: contrato con normas de ruido, terrazas y convivencia. Distinto del LAU de piso entero. 120 € IVA incl.',
+        'Alquiler de habitación en Poble-sec y Montjuïc: contrato con normas de ruido, terrazas y convivencia. Distinto del LAU de piso entero. 145 € IVA incl.',
       keywords: ['contrato habitacion poble sec', 'alquiler habitacion montjuic', 'piso compartido carrer blai'],
       ogTitle: 'Poble-sec: habitación con cláusulas de entorno (SEO barrio)',
       ogDescription: 'Pisos compartidos junto a ocio nocturno — convivencia pactada.',
@@ -178,9 +178,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA: Record<
     nombre: 'Sarrià-Sant Gervasi',
     distrito: 'Sarrià-Sant Gervasi',
     meta: {
-      title: 'Contrato habitación Sarrià — piso compartido alto standing · 120€',
+      title: 'Contrato habitación Sarrià — piso compartido alto standing · 145€',
       description:
-        'Habitación en Sarrià-Sant Gervasi: contrato por inquilino, fianza clara y convivencia en pisos amplios. No es LAU de vivienda entera. 120 €.',
+        'Habitación en Sarrià-Sant Gervasi: contrato por inquilino, fianza clara y convivencia en pisos amplios. No es LAU de vivienda entera. 145 €.',
       keywords: ['contrato habitacion sarria', 'alquiler habitacion sant gervasi', 'coliving sarria barcelona'],
       ogTitle: 'Sarrià: habitación en finca señorial compartida',
       ogDescription: 'Rentas altas por habitación — documentación precisa.',
@@ -221,7 +221,7 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA: Record<
       puntos: [
         { titulo: 'Inventario detallado', texto: 'Calidades y electrodomésticos.' },
         { titulo: 'Fianza proporcional', texto: 'Devolución con plazo fijo.' },
-        { titulo: '120 €', texto: 'Asesor Inmonest.' },
+        { titulo: '145 €', texto: 'Asesor Inmonest.' },
       ],
     },
     paraPropietario: {
@@ -247,9 +247,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA: Record<
     nombre: 'La Barceloneta',
     distrito: 'Ciutat Vella',
     meta: {
-      title: 'Contrato habitación La Barceloneta — playa y pisos estrechos · 120€',
+      title: 'Contrato habitación La Barceloneta — playa y pisos estrechos · 145€',
       description:
-        'Habitación en La Barceloneta: contrato para pisos compartidos pequeños, humedad y rotación estacional. Código Civil · 120 € · gestoría 48 h.',
+        'Habitación en La Barceloneta: contrato para pisos compartidos pequeños, humedad y rotación estacional. Código Civil · 145 € · gestoría 48 h.',
       keywords: ['contrato habitacion barceloneta', 'alquiler habitacion playa barcelona', 'piso compartido barceloneta'],
       ogTitle: 'Barceloneta: habitación (no confundir con piso turístico)',
       ogDescription: 'Pisos estrechos compartidos cerca del mar — uso residencial pactado.',
@@ -290,7 +290,7 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA: Record<
       puntos: [
         { titulo: 'Estado e humedad', texto: 'Fotos en anexo.' },
         { titulo: 'Cocina común', texto: 'Turnos y limpieza.' },
-        { titulo: '120 €', texto: 'Contrato profesional.' },
+        { titulo: '145 €', texto: 'Contrato profesional.' },
       ],
     },
     paraPropietario: {
@@ -316,9 +316,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA: Record<
     nombre: 'Les Corts',
     distrito: 'Les Corts',
     meta: {
-      title: 'Contrato habitación Les Corts — Zona Universitària · 120€',
+      title: 'Contrato habitación Les Corts — Zona Universitària · 145€',
       description:
-        'Habitación en Les Corts y Zona Universitària: contrato para pisos compartidos de estudiantes y familias. Código Civil, 120 € IVA incluido.',
+        'Habitación en Les Corts y Zona Universitària: contrato para pisos compartidos de estudiantes y familias. Código Civil, 145 € IVA incluido.',
       keywords: ['contrato habitacion les corts', 'alquiler habitacion zona universitaria', 'piso compartido les corts'],
       ogTitle: 'Les Corts: habitación para estudiantes y familias (SEO local)',
       ogDescription: 'Pisos de 4-5 habitaciones cerca del campus — un contrato por inquilino.',
@@ -360,7 +360,7 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA: Record<
       puntos: [
         { titulo: 'Calendario curso', texto: 'Duración alineada al curso opcional.' },
         { titulo: 'Internet', texto: 'Fibra compartida en cuota fija.' },
-        { titulo: '120 €', texto: 'Inmonest online.' },
+        { titulo: '145 €', texto: 'Inmonest online.' },
       ],
     },
     paraPropietario: {

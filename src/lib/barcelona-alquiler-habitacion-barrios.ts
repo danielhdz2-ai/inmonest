@@ -122,9 +122,9 @@ const BARCELONA_HABITACION_BARRIOS_BASE: Record<
     nombre: 'Gràcia',
     distrito: 'Gràcia',
     meta: {
-      title: 'Contrato habitación Gràcia Barcelona — piso compartido · 120€',
+      title: 'Contrato habitación Gràcia Barcelona — piso compartido · 145€',
       description:
-        'Alquiler de habitación en Gràcia: contrato Código Civil, normas de convivencia y un contrato por inquilino. Plazas, terrazas y pisos de 4-5 habitaciones. 120 € · 48 h.',
+        'Alquiler de habitación en Gràcia: contrato Código Civil, normas de convivencia y un contrato por inquilino. Plazas, terrazas y pisos de 4-5 habitaciones. 145 € · 48 h.',
       keywords: [
         'contrato alquiler habitacion gracia',
         'alquilar habitacion gracia barcelona',
@@ -211,9 +211,9 @@ const BARCELONA_HABITACION_BARRIOS_BASE: Record<
     nombre: 'El Raval',
     distrito: 'Ciutat Vella',
     meta: {
-      title: 'Contrato habitación El Raval — convivencia y rotación · 120€',
+      title: 'Contrato habitación El Raval — convivencia y rotación · 145€',
       description:
-        'Habitación en El Raval: contrato profesional para pisos compartidos multiculturales, fianza clara e impagos. Distinto del LAU de piso entero. 120 € IVA incl.',
+        'Habitación en El Raval: contrato profesional para pisos compartidos multiculturales, fianza clara e impagos. Distinto del LAU de piso entero. 145 € IVA incl.',
       keywords: ['contrato habitacion el raval', 'alquiler habitacion raval', 'piso compartido raval barcelona'],
       ogTitle: 'El Raval: habitación con contrato (no plantilla genérica)',
       ogDescription: 'Rotación alta, perfiles internacionales — convivencia por escrito.',
@@ -255,7 +255,7 @@ const BARCELONA_HABITACION_BARRIOS_BASE: Record<
       puntos: [
         { titulo: 'Inventario con fotos', texto: 'Estado de habitación y electrodomésticos comunes.' },
         { titulo: 'Impago', texto: 'Procedimiento y preaviso antes de desalojo.' },
-        { titulo: '120 € cerrados', texto: 'Redacción + asesor Inmonest.' },
+        { titulo: '145 € cerrados', texto: 'Redacción + asesor Inmonest.' },
       ],
     },
     paraPropietario: {
@@ -281,9 +281,9 @@ const BARCELONA_HABITACION_BARRIOS_BASE: Record<
     nombre: 'Poblenou',
     distrito: 'Sant Martí',
     meta: {
-      title: 'Contrato habitación Poblenou — coliving 22@ · 120€',
+      title: 'Contrato habitación Poblenou — coliving 22@ · 145€',
       description:
-        'Habitación en Poblenou y 22@: contrato para pisos compartidos de tech, playa y Rambla del Poblenou. Normas de convivencia y fianza. 120 € · gestor 48 h.',
+        'Habitación en Poblenou y 22@: contrato para pisos compartidos de tech, playa y Rambla del Poblenou. Normas de convivencia y fianza. 145 € · gestor 48 h.',
       keywords: ['contrato habitacion poblenou', 'coliving 22 barcelona', 'alquiler habitacion poblenou'],
       ogTitle: 'Poblenou: habitación para perfiles tech (no LAU genérico)',
       ogDescription: 'Pisos compartidos cerca de 22@ y la playa — un contrato por inquilino.',
@@ -350,9 +350,9 @@ const BARCELONA_HABITACION_BARRIOS_BASE: Record<
     nombre: "L'Eixample",
     distrito: 'Eixample',
     meta: {
-      title: "Contrato habitación Eixample — renta por dormitorio · 120€",
+      title: "Contrato habitación Eixample — renta por dormitorio · 145€",
       description:
-        "Alquiler de habitación en l'Eixample (Esquerra/Dreta): contrato Código Civil, fianza y convivencia en pisos modernistas compartidos. 120 € IVA incluido.",
+        "Alquiler de habitación en l'Eixample (Esquerra/Dreta): contrato Código Civil, fianza y convivencia en pisos modernistas compartidos. 145 € IVA incluido.",
       keywords: ['contrato habitacion eixample', 'alquiler habitacion eixample barcelona', 'piso compartido eixample'],
       ogTitle: "Eixample: habitación en piso modernista (título SEO distinto de LAU)",
       ogDescription: 'Renta alta por habitación — documentación clara para propietario e inquilino.',
@@ -419,9 +419,9 @@ const BARCELONA_HABITACION_BARRIOS_BASE: Record<
     nombre: 'Sant Antoni',
     distrito: 'Eixample / frontera Raval',
     meta: {
-      title: 'Contrato habitación Sant Antoni — mercado y convivencia · 120€',
+      title: 'Contrato habitación Sant Antoni — mercado y convivencia · 145€',
       description:
-        'Habitación en Sant Antoni (mercado, Comte Borrell): contrato para pisos compartidos entre jóvenes profesionales. Código Civil, 120 €, entrega 48 h.',
+        'Habitación en Sant Antoni (mercado, Comte Borrell): contrato para pisos compartidos entre jóvenes profesionales. Código Civil, 145 €, entrega 48 h.',
       keywords: ['contrato habitacion sant antoni', 'alquiler habitacion comte borrell', 'piso compartido sant antoni'],
       ogTitle: 'Sant Antoni: habitación cerca del mercado (SEO barrio)',
       ogDescription: 'Pisos compartidos en zona en transformación — convivencia escrita.',
@@ -463,7 +463,7 @@ const BARCELONA_HABITACION_BARRIOS_BASE: Record<
       puntos: [
         { titulo: 'Tipo de habitación', texto: 'Interior/exterior descrita en anexo.' },
         { titulo: 'Mercado y ruido', texto: 'Horarios domingo opcionales.' },
-        { titulo: '120 €', texto: 'Tarifa plana Inmonest.' },
+        { titulo: '145 €', texto: 'Tarifa plana Inmonest.' },
       ],
     },
     paraPropietario: {

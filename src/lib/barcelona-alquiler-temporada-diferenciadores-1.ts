@@ -178,7 +178,7 @@ export const TEMPORADA_DIFERENCIADORES_1: Record<
       bullets: ['Confirmar piso entero vs habitación', 'Internet y comunidad incluidos', 'Fin de contrato vs renovación LAU', 'Inventario de calderas antiguas'],
     },
     faqs: [
-      { q: '¿Temporada o habitación en Gràcia?', a: 'Piso entero por meses = temporada. Habitación suelta = contrato de habitación (120 €). Te orientamos según anuncio.' },
+      { q: '¿Temporada o habitación en Gràcia?', a: 'Piso entero por meses = temporada. Habitación suelta = contrato de habitación (145 €). Te orientamos según anuncio.' },
       { q: '¿6 meses post-Festa Major?', a: 'Sí, si la causa es real y el calendario consta en contrato.' },
       { q: '¿Precio?', a: '165 € IVA incluido en Inmonest.' },
     ],

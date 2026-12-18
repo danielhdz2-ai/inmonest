@@ -45,11 +45,11 @@ const FAQ = [
   },
   {
     q: '¿Qué incluye un contrato de habitación “blindado” con gestoría?',
-    a: 'Identificación de las partes, habitación y zonas comunes, renta y gastos, fianza y devolución, normas de convivencia, duración y preaviso, obras, mascotas, subarrendamiento prohibido si procede, inventario del mobiliario compartido y vías de resolución por impago. Inmonest lo redacta personalizado (desde 120€ IVA incluido) con gestor asignado y entrega en un plazo orientativo de 48 horas.',
+    a: 'Identificación de las partes, habitación y zonas comunes, renta y gastos, fianza y devolución, normas de convivencia, duración y preaviso, obras, mascotas, subarrendamiento prohibido si procede, inventario del mobiliario compartido y vías de resolución por impago. Inmonest lo redacta personalizado (desde 145€ IVA incluido) con gestor asignado y entrega en un plazo orientativo de 48 horas.',
   },
   {
     q: '¿Puedo contratar online el contrato LAU y el de habitación a la vez?',
-    a: 'Sí, son servicios distintos: vivienda completa (LAU, desde 145€) y habitación (Código Civil, desde 120€). Si alquilas varias habitaciones a inquilinos distintos, conviene un contrato por cada inquilino. Desde el panel de Inmonest contratas, subes datos y un gestor inmobiliario revisa el caso antes de entregarte el PDF firmable.',
+    a: 'Sí, son servicios distintos: vivienda completa (LAU, desde 145€) y habitación (Código Civil, desde 145€). Si alquilas varias habitaciones a inquilinos distintos, conviene un contrato por cada inquilino. Desde el panel de Inmonest contratas, subes datos y un gestor inmobiliario revisa el caso antes de entregarte el PDF firmable.',
   },
 ] as const
 

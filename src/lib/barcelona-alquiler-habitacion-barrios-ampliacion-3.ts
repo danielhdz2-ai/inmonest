@@ -35,9 +35,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_3: Record<
     nombre: 'Ciutat Vella',
     distrito: 'Ciutat Vella',
     meta: {
-      title: 'Contrato habitación Ciutat Vella — Gòtic, Born, Raval · 120€',
+      title: 'Contrato habitación Ciutat Vella — Gòtic, Born, Raval · 145€',
       description:
-        'Habitación en Ciutat Vella: contrato Código Civil para pisos compartidos en casco antiguo (no turismo). Gòtic, Born y frontera Raval. 120 € · 48 h.',
+        'Habitación en Ciutat Vella: contrato Código Civil para pisos compartidos en casco antiguo (no turismo). Gòtic, Born y frontera Raval. 145 € · 48 h.',
       keywords: ['contrato habitacion ciutat vella', 'alquiler habitacion gothic quarter', 'piso compartido born'],
       ogTitle: 'Ciutat Vella: habitación residencial (no apartamento turístico)',
       ogDescription: 'Pisos compartidos en fincas estrechas — convivencia y fianza claras.',
@@ -79,7 +79,7 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_3: Record<
       puntos: [
         { titulo: 'Ventilación', texto: 'Patios y huecos en anexo.' },
         { titulo: 'Fianza', texto: 'Devolución con plazo.' },
-        { titulo: '120 €', texto: 'Redacción Inmonest.' },
+        { titulo: '145 €', texto: 'Redacción Inmonest.' },
       ],
     },
     paraPropietario: {
@@ -122,9 +122,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_3: Record<
     nombre: 'Diagonal Mar',
     distrito: 'Sant Martí',
     meta: {
-      title: 'Contrato habitación Diagonal Mar — torres y Front Marítim · 120€',
+      title: 'Contrato habitación Diagonal Mar — torres y Front Marítim · 145€',
       description:
-        'Habitación en Diagonal Mar: contrato en pisos compartidos de gran finca, piscina comunitaria y perfiles expatriados. 120 € IVA incl.',
+        'Habitación en Diagonal Mar: contrato en pisos compartidos de gran finca, piscina comunitaria y perfiles expatriados. 145 € IVA incl.',
       keywords: ['contrato habitacion diagonal mar', 'alquiler habitacion front maritim barcelona'],
       ogTitle: 'Diagonal Mar: habitación en gran bloque (no LAU genérico)',
       ogDescription: 'Coliving junto al mar — plaza, trastero y normas de piscina en anexo.',
@@ -165,7 +165,7 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_3: Record<
       puntos: [
         { titulo: 'Anexo parking', texto: 'Plaza fija o no.' },
         { titulo: 'Comunidad', texto: 'Gastos en renta o aparte.' },
-        { titulo: '120 €', texto: 'Gestor asignado.' },
+        { titulo: '145 €', texto: 'Gestor asignado.' },
       ],
     },
     paraPropietario: {
@@ -208,9 +208,9 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_3: Record<
     nombre: 'Vila Olímpica',
     distrito: 'Sant Martí',
     meta: {
-      title: 'Contrato habitación Vila Olímpica — Port Olímpic · 120€',
+      title: 'Contrato habitación Vila Olímpica — Port Olímpic · 145€',
       description:
-        'Habitación en Vila Olímpica: contrato para pisos compartidos cerca del Port Olímpic, playa y zona de ocio. Código Civil · 120 €.',
+        'Habitación en Vila Olímpica: contrato para pisos compartidos cerca del Port Olímpic, playa y zona de ocio. Código Civil · 145 €.',
       keywords: ['contrato habitacion vila olimpica', 'alquiler habitacion port olimpic barcelona'],
       ogTitle: 'Vila Olímpica: habitación residencial junto al puerto',
       ogDescription: 'Pisos de los 90 compartidos — convivencia y entorno de ocio.',
@@ -251,7 +251,7 @@ export const BARCELONA_HABITACION_BARRIOS_EXTRA_3: Record<
       puntos: [
         { titulo: 'Inventario', texto: 'Salitre y ventanas.' },
         { titulo: 'Verano', texto: 'Normas de visitas.' },
-        { titulo: '120 €', texto: 'PDF en 48 h.' },
+        { titulo: '145 €', texto: 'PDF en 48 h.' },
       ],
     },
     paraPropietario: {

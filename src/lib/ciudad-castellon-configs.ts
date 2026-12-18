@@ -77,11 +77,11 @@ export const CASTELLON_HABITACION: AlquilerHabitacionCiudadConfig = {
   ],
   enlaceContratoLau: '/castellon/contrato-alquiler',
   meta: {
-    title: 'Contrato habitación Castellón — UJI y piso compartido (120€)',
+    title: 'Contrato habitación Castellón — UJI y piso compartido (145€)',
     description:
-      'Contrato de alquiler de habitación en Castellón desde 120€. Código Civil, convivencia y fianza. Entrega 48h, gestor online.',
+      'Contrato de alquiler de habitación en Castellón desde 145€. Código Civil, convivencia y fianza. Entrega 48h, gestor online.',
     keywords: 'contrato alquiler habitacion castellon, alquiler habitacion castellon',
-    ogTitle: 'Contrato habitación Castellón — 120€',
+    ogTitle: 'Contrato habitación Castellón — 145€',
     ogDescription: 'Alquiler de habitación en Castellón con gestoría Inmonest.',
   },
 }

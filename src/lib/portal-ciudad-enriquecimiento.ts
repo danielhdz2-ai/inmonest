@@ -64,7 +64,7 @@ export const PORTAL_CIUDAD_ENRIQUECIMIENTO: Partial<
     faq: [
       {
         q: '¿Alquiler para estudiantes UGR?',
-        a: 'Muchos particulares alquilan curso completo; también contrato habitación desde 120€.',
+        a: 'Muchos particulares alquilan curso completo; también contrato habitación desde 145€.',
       },
       {
         q: '¿Albaicín y normativa?',
