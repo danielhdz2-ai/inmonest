@@ -18,6 +18,10 @@ import { getBarcelonaCompletaEditorial } from '@/lib/barcelona-completa-editoria
 import BarcelonaCompletaEditorialSection from '@/components/BarcelonaCompletaEditorialSection'
 import BarcelonaCompletaRecursosSection from '@/components/BarcelonaCompletaRecursosSection'
 import GestoriaBarcelonaHubMiniStrip from '@/components/GestoriaBarcelonaHubMiniStrip'
+import {
+  gestoriaLandingHeroH1,
+  gestoriaLandingHeroLead,
+} from '@/lib/gestoria-alquiler-landing-copy'
 
 const SITE = 'https://inmonest.com'
 import { VENTA_COMPLETA_PRECIO, VENTA_COMPLETA_CIUDADES_LIST } from '@/lib/venta-completa-ciudad-data'
@@ -130,8 +134,15 @@ export default function BarcelonaCompletaBarrioLanding({ modo, config, otrosBarr
           { label: config.nombre },
         ]}
         badge={`${servicioNombre} · ${config.distrito} · ${PRECO} € IVA incl.`}
-        title={config.hero.h1}
-        lead={config.hero.lead}
+        title={gestoriaLandingHeroH1(
+          isVenta ? 'venta-completa' : 'compra-completa',
+          config.nombre,
+          `${modo}-${config.slug}`,
+        )}
+        lead={gestoriaLandingHeroLead(
+          isVenta ? 'venta-completa' : 'compra-completa',
+          `${modo}-${config.slug}`,
+        )}
         precio={PRECO}
         imageSrc={config.heroImage}
         imageAlt={`${servicioNombre} en ${config.nombre}, Barcelona`}

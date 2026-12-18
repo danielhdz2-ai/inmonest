@@ -13,6 +13,10 @@ import GestoriaCiudadServiciosYPanel from '@/components/GestoriaCiudadServiciosY
 import type { AlquilerTemporadaCiudadConfig } from '@/lib/alquiler-temporada-ciudad-data'
 import { getAlquilerTemporadaPrecio } from '@/lib/alquiler-temporada-ciudad-data'
 import { precioLabel } from '@/lib/gestoria-precios-ui'
+import {
+  alquilerTemporadaHeroH1,
+  gestoriaLandingHeroLead,
+} from '@/lib/gestoria-alquiler-landing-copy'
 
 const SOLICITAR_URL = '/gestoria/solicitar/alquiler-temporada'
 
@@ -24,8 +28,8 @@ export default function AlquilerTemporadaCiudadLanding({ config }: { config: Alq
     <>
       <GestoriaLandingSeo
         pagePath={`/${slug}/alquiler-temporada`}
-        pageTitle={hero.h1}
-        description={hero.lead}
+        pageTitle={alquilerTemporadaHeroH1(nombre, slug)}
+        description={gestoriaLandingHeroLead('temporada', slug)}
         servicioNombre="Contrato de alquiler de temporada"
         ciudadNombre={nombre}
         precioEuros={precio}
@@ -45,8 +49,10 @@ export default function AlquilerTemporadaCiudadLanding({ config }: { config: Alq
           <p className="text-gold-400 font-semibold text-sm uppercase tracking-wide mb-3">
             {hero.badge ?? `Alquiler temporada · ${nombre}`}
           </p>
-          <h1 className="text-3xl md:text-5xl font-bold mb-6 max-w-3xl">{hero.h1}</h1>
-          <p className="text-lg text-slate-200 max-w-2xl mb-8">{hero.lead}</p>
+          <h1 className="text-3xl md:text-5xl font-bold mb-6 max-w-3xl">
+            {alquilerTemporadaHeroH1(nombre, slug)}
+          </h1>
+          <p className="text-lg text-slate-200 max-w-2xl mb-8">{gestoriaLandingHeroLead('temporada', slug)}</p>
           <div className="flex flex-wrap gap-4">
             <Link
               href={SOLICITAR_URL}

@@ -26,6 +26,10 @@ import GestoriaPackArrasVendedorModulosCompletos from '@/components/GestoriaPack
 import GestoriaBarcelonaHubMiniStrip from '@/components/GestoriaBarcelonaHubMiniStrip'
 import GestoriaBarrioBarcelonaFaqAboveFold from '@/components/GestoriaBarrioBarcelonaFaqAboveFold'
 import type { ReactNode } from 'react'
+import {
+  gestoriaLandingHeroH1,
+  gestoriaLandingHeroLead,
+} from '@/lib/gestoria-alquiler-landing-copy'
 
 const SOLICITAR_URL = '/gestoria/solicitar/pack-arras-plus-vendedor'
 const PANEL_PACK_VENDEDOR_ANCHOR = 'panel-gestoria-pack-arras-vendedor'
@@ -97,8 +101,8 @@ export default function PackArrasVendedorCiudadLanding({
           { label: nombre },
         ]}
         badge={`Gestoría inmobiliaria · Vendedor particular · ${region}`}
-        title={config.hero.h1}
-        lead={config.hero.lead}
+        title={gestoriaLandingHeroH1('pack-arras-vendedor', nombre, barrioSlug ?? slug)}
+        lead={gestoriaLandingHeroLead('pack-arras-vendedor', barrioSlug ?? slug)}
         precio={PACK_ARRAS_VENDEDOR_PRECIO}
         imageSrc={config.heroImage}
         imageAlt={`Pack arras vendedor ${nombre}`}

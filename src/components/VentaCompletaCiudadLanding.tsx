@@ -33,6 +33,10 @@ import CompletaServiciosDetalle from '@/components/CompletaServiciosDetalle'
 import GestoriaCompletaModalidadSections from '@/components/GestoriaCompletaModalidadSections'
 import { getVentaCompletaEnriquecimiento } from '@/lib/venta-completa-ciudad-enriquecimiento'
 import InmonestOficinaBarcelonaSection from '@/components/InmonestOficinaBarcelonaSection'
+import {
+  gestoriaLandingHeroH1,
+  gestoriaLandingHeroLead,
+} from '@/lib/gestoria-alquiler-landing-copy'
 
 const SOLICITAR_URL = '/gestoria/solicitar/venta-completa-reserva-escritura'
 const SERVICIO_SLUG = 'venta-completa-reserva-escritura'
@@ -58,7 +62,7 @@ export default function VentaCompletaCiudadLanding({ config }: VentaCompletaCiud
       <GestoriaLandingSeo
         pagePath={`/gestoria/venta-completa-reserva-escritura/${slug}`}
         pageTitle={`Venta completa hasta escritura en ${nombre}`}
-        description={config.hero.lead}
+        description={gestoriaLandingHeroLead('venta-completa', slug)}
         servicioNombre="Venta completa hasta escritura"
         ciudadNombre={nombre}
         precioEuros={VENTA_COMPLETA_PRECIO}
@@ -81,8 +85,8 @@ export default function VentaCompletaCiudadLanding({ config }: VentaCompletaCiud
           { label: nombre },
         ]}
         badge={`Gestoría inmobiliaria · Vendedor particular · ${region}`}
-        title={config.hero.h1}
-        lead={config.hero.lead}
+        title={gestoriaLandingHeroH1('venta-completa', nombre, slug)}
+        lead={gestoriaLandingHeroLead('venta-completa', slug)}
         precio={VENTA_COMPLETA_PRECIO}
         imageSrc={config.heroImage}
         imageAlt={`Venta piso particular ${nombre}`}

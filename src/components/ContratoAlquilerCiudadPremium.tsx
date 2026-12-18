@@ -22,7 +22,7 @@ import {
 import GestoriaLandingSeo from '@/components/GestoriaLandingSeo'
 import GestoriaContratarCtaPair from '@/components/GestoriaContratarCtaPair'
 import { gestoriaLandingBreadcrumbs } from '@/lib/gestoria-ciudad-schema'
-import { alquilerLauHeroH1, alquilerLandingHeroSubtitulo } from '@/lib/gestoria-alquiler-landing-copy'
+import { alquilerLauHeroH1, gestoriaLandingHeroLead } from '@/lib/gestoria-alquiler-landing-copy'
 
 const GESTORIA_HUB_POR_CIUDAD: Record<string, string> = {
   malaga: '/gestoria/malaga',
@@ -84,7 +84,7 @@ export default function ContratoAlquilerCiudadPremium({ config }: { config: Cont
             {alquilerLauHeroH1(config.nombre, config.slug)}
           </h1>
           <p className="text-white/90 text-lg sm:text-xl max-w-xl mb-3 font-medium">
-            {alquilerLandingHeroSubtitulo(config.slug)}
+            {gestoriaLandingHeroLead('lau', config.slug)}
           </p>
           <GestoriaTramiteOnlineNote variant="hero-dark" className="mb-5 max-w-xl" />
           <div className="flex flex-wrap items-center gap-3 mb-4">

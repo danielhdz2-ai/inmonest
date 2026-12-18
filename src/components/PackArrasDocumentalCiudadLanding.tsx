@@ -28,6 +28,10 @@ import GestoriaBarrioBarcelonaFaqAboveFold from '@/components/GestoriaBarrioBarc
 import GestoriaBarcelonaHubMiniStrip from '@/components/GestoriaBarcelonaHubMiniStrip'
 import GestoriaPackArrasDocumentalModulosCompletos from '@/components/GestoriaPackArrasDocumentalModulosCompletos'
 import type { ReactNode } from 'react'
+import {
+  gestoriaLandingHeroH1,
+  gestoriaLandingHeroLead,
+} from '@/lib/gestoria-alquiler-landing-copy'
 
 const SOLICITAR_URL = '/gestoria/solicitar/pack-arras-revision-documental'
 const PANEL_PACK_ARRAS_ANCHOR = 'panel-gestoria-pack-arras'
@@ -136,9 +140,11 @@ export default function PackArrasDocumentalCiudadLanding({
             {config.hero.badge}
           </span>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-3 leading-snug max-w-2xl">
-            {config.hero.h1}
+            {gestoriaLandingHeroH1('pack-arras-comprador', nombre, barrioSlug ?? slug)}
           </h1>
-          <p className="text-white/75 text-base sm:text-lg max-w-xl mb-5 leading-relaxed">{config.hero.lead}</p>
+          <p className="text-white/75 text-base sm:text-lg max-w-xl mb-5 leading-relaxed">
+            {gestoriaLandingHeroLead('pack-arras-comprador', barrioSlug ?? slug)}
+          </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
             <span className="text-3xl font-bold text-gold-400">{PACK_ARRAS_DOCUMENTAL_PRECIO}€</span>
             <span className="text-white/50 text-xs">IVA incluido · arras + documentación</span>

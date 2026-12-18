@@ -21,6 +21,10 @@ import {
 } from '@/lib/contrato-arras-premium-config'
 import GestoriaLandingSeo from '@/components/GestoriaLandingSeo'
 import { gestoriaLandingBreadcrumbs } from '@/lib/gestoria-ciudad-schema'
+import {
+  gestoriaLandingHeroH1,
+  gestoriaLandingHeroLead,
+} from '@/lib/gestoria-alquiler-landing-copy'
 
 export default function ContratoArrasCiudadPremium({ config }: { config: ContratoArrasPremiumConfig }) {
   const precio = CONTRATO_ARRAS_PREMIUM_PRECIO
@@ -68,11 +72,10 @@ export default function ContratoArrasCiudadPremium({ config }: { config: Contrat
             {config.badgeLine}
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3 max-w-2xl leading-tight">
-            Contrato de arras en {config.nombre} desde {precio}€
+            {gestoriaLandingHeroH1('arras', config.nombre, config.slug)}
           </h1>
           <p className="text-white/90 text-lg sm:text-xl max-w-xl mb-3 font-medium">
-            Arras penitenciales personalizadas, entrega en <strong className="text-gold-500">48 h</strong>. Precio
-            cerrado <strong className="text-gold-500">{precio} €</strong> IVA incluido. Habla primero con un gestor.
+            {gestoriaLandingHeroLead('arras', config.slug)}
           </p>
           <GestoriaTramiteOnlineNote variant="hero-dark" className="mb-5 max-w-xl" />
           <div className="flex flex-wrap items-center gap-3 mb-4">

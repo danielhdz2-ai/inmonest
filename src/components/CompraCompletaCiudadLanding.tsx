@@ -16,6 +16,10 @@ import { COMPRA_COMPLETA_PRECIO } from '@/lib/compra-completa-ciudad-data'
 import { getCompraCompletaFaq } from '@/lib/compra-completa-ciudad-faq'
 import { COMPRA_COMPLETA_SERVICIO_BLOQUES } from '@/lib/completa-reserva-escritura-pasos-content'
 import { COMPRA_COMPLETA_DOCUMENTOS_CHECKLIST } from '@/lib/venta-completa-servicio-content'
+import {
+  gestoriaLandingHeroH1,
+  gestoriaLandingHeroLead,
+} from '@/lib/gestoria-alquiler-landing-copy'
 
 const SOLICITAR_URL = '/gestoria/solicitar/compra-completa-reserva-escritura'
 const SERVICIO_SLUG = 'compra-completa-reserva-escritura'
@@ -47,7 +51,7 @@ export default function CompraCompletaCiudadLanding({ config }: Props) {
       <GestoriaLandingSeo
         pagePath={pagePath}
         pageTitle={`Compra completa hasta escritura en ${nombre}`}
-        description={config.hero.lead}
+        description={gestoriaLandingHeroLead('compra-completa', slug)}
         servicioNombre="Compra completa hasta escritura"
         ciudadNombre={nombre}
         precioEuros={COMPRA_COMPLETA_PRECIO}
@@ -70,8 +74,8 @@ export default function CompraCompletaCiudadLanding({ config }: Props) {
           { label: nombre },
         ]}
         badge={`Gestoría inmobiliaria · Comprador · ${region}`}
-        title={config.hero.h1}
-        lead={config.hero.lead}
+        title={gestoriaLandingHeroH1('compra-completa', nombre, slug)}
+        lead={gestoriaLandingHeroLead('compra-completa', slug)}
         precio={COMPRA_COMPLETA_PRECIO}
         imageSrc={config.heroImage}
         imageAlt={`Compra piso particular ${nombre}`}

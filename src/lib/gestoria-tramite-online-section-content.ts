@@ -98,7 +98,7 @@ export function getTramiteOnlineSectionContent(
 
     case 'temporada':
       return {
-        titulo: `Tu alquiler por temporada en ${ciudad} sin ir a ninguna oficina`,
+        titulo: `Inmonest tramita tu contrato de temporada en ${ciudad} — particulares`,
         hero: GESTORIA_TRAMITE_ONLINE_HERO,
         desc: 'Causa de temporalidad, duración y documentación en el panel. Tu gestor redacta el contrato válido fuera del LAU habitual con el mismo flujo online.',
         puntos: PUNTOS_BASE,

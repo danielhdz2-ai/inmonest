@@ -13,6 +13,10 @@ import {
   REVISION_ARRAS_PRECIO,
 } from '@/lib/revision-correccion-arras-ciudad-data'
 import { precioLabel } from '@/lib/gestoria-precios-ui'
+import {
+  gestoriaLandingHeroH1,
+  gestoriaLandingHeroLead,
+} from '@/lib/gestoria-alquiler-landing-copy'
 
 const SOLICITAR_URL = '/gestoria/solicitar/revision-correccion-arras'
 
@@ -36,8 +40,8 @@ export default function RevisionCorreccionArrasCiudadLanding({
     <>
       <GestoriaLandingSeo
         pagePath={`/gestoria/revision-correccion-arras/${slug}`}
-        pageTitle={hero.h1}
-        description={hero.lead}
+        pageTitle={gestoriaLandingHeroH1('revision-arras', nombre, slug)}
+        description={gestoriaLandingHeroLead('revision-arras', slug)}
         servicioNombre="Revisión y corrección de contrato de arras"
         ciudadNombre={nombre}
         precioEuros={REVISION_ARRAS_PRECIO}
@@ -57,8 +61,12 @@ export default function RevisionCorreccionArrasCiudadLanding({
           <p className="text-gold-400 font-semibold text-sm uppercase tracking-wide mb-3">
             {hero.badge ?? `Revisión arras · ${region}`}
           </p>
-          <h1 className="text-3xl md:text-5xl font-bold mb-6 max-w-3xl">{hero.h1}</h1>
-          <p className="text-lg text-slate-200 max-w-2xl mb-8">{hero.lead}</p>
+          <h1 className="text-3xl md:text-5xl font-bold mb-6 max-w-3xl">
+            {gestoriaLandingHeroH1('revision-arras', nombre, slug)}
+          </h1>
+          <p className="text-lg text-slate-200 max-w-2xl mb-8">
+            {gestoriaLandingHeroLead('revision-arras', slug)}
+          </p>
           <Link
             href={SOLICITAR_URL}
             className="inline-flex items-center justify-center px-8 py-3 rounded-lg bg-gold-500 text-gray-900 font-semibold hover:bg-gold-400 transition"

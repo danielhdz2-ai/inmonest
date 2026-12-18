@@ -21,10 +21,10 @@ import { listBarcelonaHabitacionBarrios } from '@/lib/barcelona-alquiler-habitac
 import { RELACIONADOS_HABITACION } from '@/lib/gestoria-relacionados'
 import {
   barcelonaHabitacionBarrioHeroH1,
-  barcelonaHabitacionBarrioHeroSubtitulo,
   barcelonaHabitacionBarrioMetaDescription,
   barcelonaHabitacionBarrioOgTitle,
 } from '@/lib/barcelona-alquiler-habitacion-barrios'
+import { gestoriaLandingHeroLead } from '@/lib/gestoria-alquiler-landing-copy'
 import {
   resolveBloqueCompradores,
   resolveBloqueVendedores,
@@ -326,7 +326,7 @@ export default function AlquilerHabitacionBarrioBarcelonaLanding({ config }: Pro
             {barcelonaHabitacionBarrioHeroH1(config.nombre, config.slug)}
           </h1>
           <p className="text-white/90 text-lg max-w-2xl mb-3 font-medium">
-            {barcelonaHabitacionBarrioHeroSubtitulo(config.slug)}
+            {gestoriaLandingHeroLead('habitacion', config.slug)}
           </p>
           <GestoriaTramiteOnlineNote variant="hero-dark" className="mb-5 max-w-xl" />
           <div className="flex flex-wrap items-center gap-3 mb-4">

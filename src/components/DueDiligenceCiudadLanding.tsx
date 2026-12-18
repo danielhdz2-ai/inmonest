@@ -6,6 +6,10 @@ import CiudadHubServiciosGrid from '@/components/CiudadHubServiciosGrid'
 import GestoriaLandingSeo from '@/components/GestoriaLandingSeo'
 import { gestoriaLandingBreadcrumbs } from '@/lib/gestoria-ciudad-schema'
 import GestoriaLandingExtras from '@/components/GestoriaLandingExtras'
+import {
+  gestoriaLandingHeroH1,
+  gestoriaLandingHeroLead,
+} from '@/lib/gestoria-alquiler-landing-copy'
 import { RELACIONADOS_DUE_DILIGENCE } from '@/lib/gestoria-relacionados'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import StickyMobileContratoCta from '@/components/StickyMobileContratoCta'
@@ -118,17 +122,10 @@ export default function DueDiligenceCiudadLanding({ config }: DueDiligenceCiudad
             {config.hero?.badge ?? `Compra entre particulares · ${region}`}
           </span>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-3 leading-snug max-w-2xl">
-            {config.hero?.h1 ?? (
-              <>¿Compras piso de particular en {nombre}?</>
-            )}
+            {gestoriaLandingHeroH1('due-diligence', nombre, slug)}
           </h1>
           <p className="text-white/75 text-base sm:text-lg max-w-xl mb-5 leading-relaxed">
-            {config.hero?.lead ?? (
-              <>
-                Un gestor inmobiliario asignado revisa toda la documentación antes de la escritura:
-                cargas registrales, deudas de comunidad, hipotecas e informes técnicos.
-              </>
-            )}
+            {gestoriaLandingHeroLead('due-diligence', slug)}
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
             <span className="text-3xl font-bold text-gold-400">{DUE_DILIGENCE_PRECIO}€</span>

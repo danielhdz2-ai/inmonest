@@ -31,6 +31,10 @@ import { GestoriaCtaBanner } from '@/components/ui/GestoriaImageBanner'
 import { getCiudadCtaImage } from '@/lib/gestoria-images'
 import { precioLabel } from '@/lib/gestoria-precios-ui'
 import { getAlquilerLocalEnriquecimiento } from '@/lib/alquiler-local-comercial-ciudad-enriquecimiento'
+import {
+  gestoriaLandingHeroH1,
+  gestoriaLandingHeroLead,
+} from '@/lib/gestoria-alquiler-landing-copy'
 
 const SOLICITAR_URL = '/gestoria/solicitar/alquiler-local-comercial'
 const SERVICIO_SLUG = 'alquiler-local-comercial'
@@ -107,23 +111,11 @@ export default function AlquilerLocalComercialCiudadLanding({ config }: Props) {
                 Particulares · LAU empresarial · {region}
               </span>
               <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-                {local?.heroH1 ?? (
-                  <>
-                    Contrato alquiler local comercial en <span className="text-gold-500">{nombre}</span>
-                  </>
-                )}
+                {gestoriaLandingHeroH1('local-comercial', nombre, slug)}
               </h1>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                {local?.heroLead ?? (
-                  <>
-                    ¿Alquilas o arriendas un local en {nombre}? Inmonest está diseñado para{' '}
-                    <strong className="text-gray-900">particulares</strong> que quieren formalizar su operación
-                    con la mayor garantía y seriedad — sin pagar comisión de agencia. Un{' '}
-                    <strong>gestor inmobiliario experto</strong> redacta tu contrato LAU empresarial: tanteo, obras,
-                    traspaso y renta.{' '}
-                    <strong className="text-gray-900">{ALQUILER_LOCAL_COMERCIAL_PRECIO}€ IVA incluido.</strong>
-                  </>
-                )}
+                {gestoriaLandingHeroLead('local-comercial', slug)}{' '}
+                <strong className="text-gray-900">{ALQUILER_LOCAL_COMERCIAL_PRECIO}€ IVA incluido · 48 h.</strong>
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <Link
