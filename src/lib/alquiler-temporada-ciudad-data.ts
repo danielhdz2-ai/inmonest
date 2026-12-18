@@ -63,7 +63,7 @@ export function getAlquilerTemporadaCiudad(slug: string): AlquilerTemporadaCiuda
 }
 
 export function getAlquilerTemporadaPrecio(): number {
-  return getPrecioServicio('alquiler-temporada') ?? 145
+  return getPrecioServicio('alquiler-temporada') ?? 165
 }
 
 export function buildAlquilerTemporadaCiudadMetadata(config: AlquilerTemporadaCiudadConfig): Metadata {

@@ -3,9 +3,10 @@ import { GESTOR_DANIEL_HERNANDEZ } from './gestores-inmonest'
 import { getCiudadImage } from './gestoria-images'
 import { withGestoriaIndexRobots } from './gestoria-indexacion-tier'
 import { CASTELLON_HABITACION } from './ciudad-castellon-configs'
+import { getPrecioServicio } from './gestoria-catalogo'
 
 const BASE_URL = 'https://inmonest.com'
-export const ALQUILER_HABITACION_PRECIO = 145
+export const ALQUILER_HABITACION_PRECIO = getPrecioServicio('alquiler-habitaciones') ?? 145
 
 export type AlquilerHabitacionGestor = {
   nombre: string

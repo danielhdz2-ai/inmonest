@@ -135,7 +135,7 @@ export const PORTAL_CIUDAD_ENRIQUECIMIENTO: Partial<
       },
       {
         q: '¿Contrato habitación?',
-        a: 'Desde 120€ en /gestoria/contrato-alquiler-habitacion/salamanca.',
+        a: 'Desde 145€ en /gestoria/contrato-alquiler-habitacion/salamanca.',
       },
     ],
   },

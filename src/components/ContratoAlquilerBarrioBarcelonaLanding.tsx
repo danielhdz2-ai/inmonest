@@ -478,7 +478,7 @@ export default function ContratoAlquilerBarrioBarcelonaLanding({ config }: Props
             {
               href: '/gestoria/contrato-alquiler-habitacion/barcelona',
               label: 'Contrato habitación Barcelona',
-              desc: 'Piso compartido · 120€',
+              desc: 'Piso compartido · 145€',
             },
             {
               href: '/calculadora-gastos-alquiler',
