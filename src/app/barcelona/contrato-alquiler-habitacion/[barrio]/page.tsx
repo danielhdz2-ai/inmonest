@@ -3,6 +3,9 @@ import { notFound } from 'next/navigation'
 import AlquilerHabitacionBarrioBarcelonaLanding from '@/components/AlquilerHabitacionBarrioBarcelonaLanding'
 import {
   BARCELONA_HABITACION_BARRIO_SLUGS,
+  barcelonaHabitacionBarrioMetaDescription,
+  barcelonaHabitacionBarrioMetaTitle,
+  barcelonaHabitacionBarrioOgTitle,
   getBarcelonaHabitacionBarrio,
 } from '@/lib/barcelona-alquiler-habitacion-barrios'
 import { getCiudadImage } from '@/lib/gestoria-images'
@@ -28,14 +31,16 @@ export async function generateMetadata({
 
   const path = `/barcelona/contrato-alquiler-habitacion/${barrio}`
 
+  const metaDescription = barcelonaHabitacionBarrioMetaDescription(cfg.nombre)
+
   return withGestoriaIndexRobots(path, {
-    title: cfg.meta.title,
-    description: cfg.meta.description,
+    title: barcelonaHabitacionBarrioMetaTitle(cfg.nombre),
+    description: metaDescription,
     keywords: cfg.meta.keywords,
     alternates: { canonical: `${BASE_URL}${path}` },
     openGraph: {
-      title: cfg.meta.ogTitle,
-      description: cfg.meta.ogDescription,
+      title: barcelonaHabitacionBarrioOgTitle(cfg.nombre),
+      description: metaDescription,
       url: `${BASE_URL}${path}`,
       type: 'website',
       siteName: 'Inmonest',

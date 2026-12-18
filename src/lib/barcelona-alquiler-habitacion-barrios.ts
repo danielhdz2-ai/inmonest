@@ -14,6 +14,7 @@ import {
   BARCELONA_HABITACION_BARRIO_SLUGS_EXTRA_3,
   BARCELONA_HABITACION_BARRIOS_EXTRA_3,
 } from '@/lib/barcelona-alquiler-habitacion-barrios-ampliacion-3'
+import { ALQUILER_HABITACION_PRECIO } from '@/lib/alquiler-habitacion-ciudad-data'
 
 export type BarcelonaHabitacionBarrioConfig = {
   slug: string
@@ -503,4 +504,25 @@ export function getBarcelonaHabitacionBarrioPaths(): string[] {
 
 export function listBarcelonaHabitacionBarrios(): BarcelonaHabitacionBarrioConfig[] {
   return BARCELONA_HABITACION_BARRIO_SLUGS.map((s) => BARCELONA_HABITACION_BARRIOS[s])
+}
+
+/** Copy claro en hero y meta (mismo mensaje en todos los barrios BCN). */
+export function barcelonaHabitacionBarrioHeroH1(nombre: string): string {
+  return `Contrato de alquiler de habitación en ${nombre} con garantías jurídicas`
+}
+
+export function barcelonaHabitacionBarrioHeroSubtitulo(): string {
+  return '¿Necesitas un contrato de habitación con todas las garantías jurídicas? Inmonest lo tramita según la normativa vigente, con protección clara para propietario e inquilino.'
+}
+
+export function barcelonaHabitacionBarrioMetaTitle(nombre: string): string {
+  return `Contrato alquiler habitación ${nombre} · ${ALQUILER_HABITACION_PRECIO}€ | Inmonest`
+}
+
+export function barcelonaHabitacionBarrioMetaDescription(nombre: string): string {
+  return `Contrato de alquiler de habitación en ${nombre} (Barcelona). Inmonest redacta y tramita con garantías jurídicas para las dos partes. ${ALQUILER_HABITACION_PRECIO}€ IVA incl. · 48 h.`
+}
+
+export function barcelonaHabitacionBarrioOgTitle(nombre: string): string {
+  return `Contrato de habitación en ${nombre} — garantías jurídicas`
 }

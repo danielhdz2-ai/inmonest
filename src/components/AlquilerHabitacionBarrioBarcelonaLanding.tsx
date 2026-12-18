@@ -20,6 +20,12 @@ import type { BarcelonaHabitacionBarrioConfig } from '@/lib/barcelona-alquiler-h
 import { listBarcelonaHabitacionBarrios } from '@/lib/barcelona-alquiler-habitacion-barrios'
 import { RELACIONADOS_HABITACION } from '@/lib/gestoria-relacionados'
 import {
+  barcelonaHabitacionBarrioHeroH1,
+  barcelonaHabitacionBarrioHeroSubtitulo,
+  barcelonaHabitacionBarrioMetaDescription,
+  barcelonaHabitacionBarrioOgTitle,
+} from '@/lib/barcelona-alquiler-habitacion-barrios'
+import {
   resolveBloqueCompradores,
   resolveBloqueVendedores,
 } from '@/lib/barcelona-habitacion-bloques-comprador-vendedor'
@@ -269,8 +275,8 @@ export default function AlquilerHabitacionBarrioBarcelonaLanding({ config }: Pro
     <>
       <GestoriaLandingSeo
         pagePath={pagePath}
-        pageTitle={config.meta.ogTitle}
-        description={config.meta.description}
+        pageTitle={barcelonaHabitacionBarrioOgTitle(config.nombre)}
+        description={barcelonaHabitacionBarrioMetaDescription(config.nombre)}
         servicioNombre="Contrato alquiler de habitación"
         ciudadNombre={ciudadLabel}
         precioEuros={ALQUILER_HABITACION_PRECIO}
@@ -317,9 +323,11 @@ export default function AlquilerHabitacionBarrioBarcelonaLanding({ config }: Pro
             {config.hero.badge}
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3 max-w-3xl leading-tight">
-            {config.hero.h1}
+            {barcelonaHabitacionBarrioHeroH1(config.nombre)}
           </h1>
-          <p className="text-white/90 text-lg max-w-2xl mb-3 font-medium">{config.hero.subtitulo}</p>
+          <p className="text-white/90 text-lg max-w-2xl mb-3 font-medium">
+            {barcelonaHabitacionBarrioHeroSubtitulo()}
+          </p>
           <GestoriaTramiteOnlineNote variant="hero-dark" className="mb-5 max-w-xl" />
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <span className="text-3xl font-bold text-gold-500">{ALQUILER_HABITACION_PRECIO} €</span>
