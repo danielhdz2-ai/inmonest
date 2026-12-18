@@ -512,7 +512,7 @@ export function barcelonaHabitacionBarrioHeroH1(nombre: string): string {
 }
 
 export function barcelonaHabitacionBarrioHeroSubtitulo(): string {
-  return '¿Necesitas un contrato de habitación con todas las garantías jurídicas? Inmonest lo tramita según la normativa vigente, con protección clara para propietario e inquilino.'
+  return 'Nos encargamos de la redacción, el asesoramiento y el análisis del inquilino. Redactamos el contrato con la normativa vigente y te acompañamos en todo el proceso, con garantías jurídicas para propietario e inquilino.'
 }
 
 export function barcelonaHabitacionBarrioMetaTitle(nombre: string): string {
@@ -520,7 +520,7 @@ export function barcelonaHabitacionBarrioMetaTitle(nombre: string): string {
 }
 
 export function barcelonaHabitacionBarrioMetaDescription(nombre: string): string {
-  return `Contrato de alquiler de habitación en ${nombre} (Barcelona). Inmonest redacta y tramita con garantías jurídicas para las dos partes. ${ALQUILER_HABITACION_PRECIO}€ IVA incl. · 48 h.`
+  return `Contrato de habitación en ${nombre} (Barcelona): redacción, asesoramiento y análisis del inquilino según normativa vigente. Acompañamiento completo. ${ALQUILER_HABITACION_PRECIO}€ IVA incl. · 48 h.`
 }
 
 export function barcelonaHabitacionBarrioOgTitle(nombre: string): string {
