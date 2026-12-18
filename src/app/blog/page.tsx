@@ -34,6 +34,17 @@ const RECURSOS = [
 
 const ARTICULOS = [
   {
+    slug: 'actualidad-vivienda-espana-diciembre-2026-guia-completa',
+    href: '/blog/actualidad-vivienda-espana-diciembre-2026-guia-completa',
+    titulo: 'Actualidad vivienda España diciembre 2026: BCE, precios y alquiler — guía completa',
+    resumen:
+      'El BCE sube tipos al 2,75 %, las compraventas caen un 22,4 %, los precios suben un 11,9 % y el alquiler llega a 15,2 €/m² con un 10 % menos de oferta. Indicadores, previsiones 2027, banners de contacto y módulos de servicios.',
+    fecha: '18 de diciembre de 2026',
+    categoria: 'Actualidad',
+    lectura: '22 min',
+    etiqueta: 'Nuevo',
+  },
+  {
     slug: 'contratar-gestoria-inmobiliaria-online-inmonest-2026',
     href: '/blog/contratar-gestoria-inmobiliaria-online-inmonest-2026',
     titulo: 'Contratar gestoría inmobiliaria online — guía Inmonest 2026',
