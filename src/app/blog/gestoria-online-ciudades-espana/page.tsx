@@ -139,7 +139,7 @@ export default function GestoriaOnlineCiudadesEspanaPage() {
           </li>
           <li>
             <Link href="/gestoria/revision-correccion-arras" className="text-gold-700 font-medium hover:underline">
-              Revisión de contrato de arras (120 €)
+              Revisión de contrato de arras (145 €)
             </Link>{' '}
             — antes de entregar la señal.
           </li>

@@ -183,7 +183,7 @@ const schemaJson = JSON.stringify({
           },
           offers: {
             '@type': 'Offer',
-            price: schemaPrice('rescision-alquiler', 120),
+            price: schemaPrice('rescision-alquiler', 145),
             priceCurrency: 'EUR',
             availability: 'https://schema.org/InStock',
             priceValidUntil: '2026-12-31',

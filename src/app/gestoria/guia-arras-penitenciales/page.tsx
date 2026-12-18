@@ -70,7 +70,7 @@ export default function GuiaArrasPenitencialesPage() {
       breadcrumbLabel="Guía Arras Penitenciales"
       heroActions={[
         { href: '/gestoria/solicitar/arras-penitenciales', label: 'Contratar arras — 145€' },
-        { href: '/gestoria/solicitar/revision-correccion-arras', label: 'Revisar contrato — 120€', variant: 'secondary' },
+        { href: '/gestoria/solicitar/revision-correccion-arras', label: 'Revisar contrato — 145€', variant: 'secondary' },
       ]}
       servicio="arras-penitenciales"
       servicioNombre="Contrato de Arras Penitenciales"

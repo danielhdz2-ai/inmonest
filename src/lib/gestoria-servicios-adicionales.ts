@@ -21,7 +21,7 @@ const p = (slug: string, fallback: number) => getPrecioServicio(slug) ?? fallbac
 export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandingData> = {
   'reserva-compra': {
     nombre: 'Contrato de Reserva de Compra',
-    precio: p('reserva-compra', 120),
+    precio: p('reserva-compra', 145),
     categoria: 'Compraventa',
     tagline: 'Bloquea el inmueble 48–72h mientras preparas las arras definitivas',
     descripcion:
@@ -67,7 +67,7 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
     relacionados: [
       { slug: 'arras-penitenciales', nombre: 'Arras Penitenciales', precio: 145 },
       { slug: 'acompanamiento-reserva-arras', nombre: 'Acompañamiento Reserva-Arras', precio: 424 },
-      { slug: 'revision-correccion-arras', nombre: 'Revisión Arras', precio: 120 },
+      { slug: 'revision-correccion-arras', nombre: 'Revisión Arras', precio: 145 },
     ],
   },
 
@@ -171,13 +171,13 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
     relacionados: [
       { slug: 'contrato-alquiler', nombre: 'Contrato Alquiler LAU', precio: 145 },
       { slug: 'pack-revision-reserva-alquiler', nombre: 'Pack Reserva + Alquiler', precio: 169 },
-      { slug: 'revision-alquiler', nombre: 'Revisión Alquiler', precio: 120 },
+      { slug: 'revision-alquiler', nombre: 'Revisión Alquiler', precio: 145 },
     ],
   },
 
   'liquidacion-fianza': {
     nombre: 'Liquidación de Fianza',
-    precio: p('liquidacion-fianza', 120),
+    precio: p('liquidacion-fianza', 145),
     categoria: 'Rescisión y fianzas',
     tagline: 'Documento claro para devolver la fianza sin conflictos entre propietario e inquilino',
     descripcion:
@@ -221,9 +221,9 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
       },
     ],
     relacionados: [
-      { slug: 'rescision-alquiler', nombre: 'Rescisión de Alquiler', precio: 120 },
+      { slug: 'rescision-alquiler', nombre: 'Rescisión de Alquiler', precio: 145 },
       { slug: 'contrato-alquiler', nombre: 'Contrato Alquiler LAU', precio: 145 },
-      { slug: 'revision-alquiler', nombre: 'Revisión Alquiler', precio: 120 },
+      { slug: 'revision-alquiler', nombre: 'Revisión Alquiler', precio: 145 },
     ],
   },
 
@@ -276,13 +276,13 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
     relacionados: [
       { slug: 'asesoramiento-arras-venta', nombre: 'Asesoramiento Arras-Venta', precio: 350 },
       { slug: 'arras-penitenciales', nombre: 'Arras Penitenciales', precio: 145 },
-      { slug: 'reserva-compra', nombre: 'Reserva de Compra', precio: 120 },
+      { slug: 'reserva-compra', nombre: 'Reserva de Compra', precio: 145 },
     ],
   },
 
   'revision-correccion': {
     nombre: 'Revisión + Corrección de Contrato',
-    precio: p('revision-correccion', 120),
+    precio: p('revision-correccion', 145),
     categoria: 'Revisiones',
     tagline: 'Análisis del borrador y versión corregida lista para negociar',
     descripcion:
@@ -326,15 +326,15 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
       },
     ],
     relacionados: [
-      { slug: 'revision-correccion-arras', nombre: 'Revisión Arras', precio: 120 },
-      { slug: 'revision-alquiler', nombre: 'Revisión Alquiler', precio: 120 },
-      { slug: 'revision-correccion-arras', nombre: 'Corrección Arras', precio: 120 },
+      { slug: 'revision-correccion-arras', nombre: 'Revisión Arras', precio: 145 },
+      { slug: 'revision-alquiler', nombre: 'Revisión Alquiler', precio: 145 },
+      { slug: 'revision-correccion-arras', nombre: 'Corrección Arras', precio: 145 },
     ],
   },
 
   'revision-correccion-arras': {
     nombre: 'Revisión + Corrección de Contrato de Arras',
-    precio: p('revision-correccion-arras', 120),
+    precio: p('revision-correccion-arras', 145),
     categoria: 'Revisiones',
     tagline: 'Revisión especializada de arras con versión corregida antes de entregar la señal',
     descripcion:
@@ -378,7 +378,7 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
       },
     ],
     relacionados: [
-      { slug: 'revision-correccion-arras', nombre: 'Revisión Arras', precio: 120 },
+      { slug: 'revision-correccion-arras', nombre: 'Revisión Arras', precio: 145 },
       { slug: 'arras-penitenciales', nombre: 'Arras Penitenciales', precio: 145 },
       { slug: 'pack-due-diligence-precompra', nombre: 'Due Diligence', precio: 350 },
     ],
@@ -433,7 +433,7 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
       },
     ],
     relacionados: [
-      { slug: 'revision-correccion-arras', nombre: 'Revisión Arras', precio: 120 },
+      { slug: 'revision-correccion-arras', nombre: 'Revisión Arras', precio: 145 },
       { slug: 'pack-arras-revision-documental', nombre: 'Pack Arras Plus', precio: 450 },
       { slug: 'compra-completa-reserva-escritura', nombre: 'Compra Completa', precio: 687 },
     ],
@@ -594,8 +594,8 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
     ],
     relacionados: [
       { slug: 'arras-penitenciales', nombre: 'Arras Penitenciales', precio: 145 },
-      { slug: 'reserva-compra', nombre: 'Reserva de Compra', precio: 120 },
-      { slug: 'revision-correccion-arras', nombre: 'Revisión Arras', precio: 120 },
+      { slug: 'reserva-compra', nombre: 'Reserva de Compra', precio: 145 },
+      { slug: 'revision-correccion-arras', nombre: 'Revisión Arras', precio: 145 },
     ],
   },
 
@@ -645,8 +645,8 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
       },
     ],
     relacionados: [
-      { slug: 'revision-correccion-arras', nombre: 'Revisión Arras', precio: 120 },
-      { slug: 'revision-alquiler', nombre: 'Revisión Alquiler', precio: 120 },
+      { slug: 'revision-correccion-arras', nombre: 'Revisión Arras', precio: 145 },
+      { slug: 'revision-alquiler', nombre: 'Revisión Alquiler', precio: 145 },
       { slug: 'pack-due-diligence-precompra', nombre: 'Due Diligence', precio: 350 },
     ],
   },
@@ -700,7 +700,7 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
     relacionados: [
       { slug: 'venta-completa-reserva-escritura', nombre: 'Venta Completa', precio: 687 },
       { slug: 'arras-penitenciales', nombre: 'Arras Penitenciales', precio: 145 },
-      { slug: 'reserva-compra', nombre: 'Reserva de Compra', precio: 120 },
+      { slug: 'reserva-compra', nombre: 'Reserva de Compra', precio: 145 },
     ],
   },
 }

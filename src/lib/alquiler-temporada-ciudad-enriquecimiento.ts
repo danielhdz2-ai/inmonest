@@ -965,7 +965,7 @@ export const ALQUILER_TEMPORADA_ENRIQUECIMIENTO: Record<
       },
       {
         q: '¿Revisión arras si compro?',
-        a: 'Sí, servicio revisión arras 120€ en Donostia.',
+        a: 'Sí, servicio revisión arras 145€ en Donostia.',
       },
     ],
   },

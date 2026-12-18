@@ -104,7 +104,7 @@ export default function QueEsGestoriaInmobiliariaPage() {
           <ul className="list-disc list-inside text-gray-700 space-y-2 mb-6">
             <li><strong>Contrato de arras penitenciales</strong> — 145€ (el más común)</li>
             <li><strong>Contrato de arras confirmatorias</strong> — 145€</li>
-            <li><strong>Contrato de reserva de compra</strong> — 120€ (bloqueo 48-72h)</li>
+            <li><strong>Contrato de reserva de compra</strong> — 145€ (bloqueo 48-72h)</li>
             <li><strong>Contrato de compraventa</strong> — 80€</li>
             <li><strong>Pack Due Diligence pre-compra</strong> — 350€ (revisión completa antes de escriturar)</li>
           </ul>
@@ -126,7 +126,7 @@ export default function QueEsGestoriaInmobiliariaPage() {
           <ul className="list-disc list-inside text-gray-700 space-y-2 mb-6">
             <li><strong>Revisión de contrato de arras</strong> — {PRECIO_REVISION_ARRAS}</li>
             <li><strong>Revisión de contrato de alquiler</strong> — {PRECIO_REVISION_ALQUILER}</li>
-            <li><strong>Revisión + corrección (versión corregida incluida)</strong> — 120€</li>
+            <li><strong>Revisión + corrección (versión corregida incluida)</strong> — 145€</li>
             <li><strong>Análisis de fraude inmobiliario</strong> — 145€ (urgente en 12h)</li>
           </ul>
 

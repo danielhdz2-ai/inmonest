@@ -61,7 +61,7 @@ export const CONTRATOS_DESTACADOS: ContratoDestacado[] = [
     nombre: 'Contrato de Reserva de Compra',
     categoria: 'Compraventa',
     descripcion: 'Bloquea el inmueble 48-72 h mientras revisáis documentación antes de las arras.',
-    precio: getPrecioServicio('reserva-compra') ?? 120,
+    precio: getPrecioServicio('reserva-compra') ?? 145,
     imagen: '/gestoria4.jpg',
   },
   {
