@@ -15,6 +15,10 @@ import {
   BARCELONA_HABITACION_BARRIOS_EXTRA_3,
 } from '@/lib/barcelona-alquiler-habitacion-barrios-ampliacion-3'
 import { ALQUILER_HABITACION_PRECIO } from '@/lib/alquiler-habitacion-ciudad-data'
+import {
+  barcelonaHabitacionBarrioHeroH1,
+  barcelonaHabitacionBarrioHeroSubtitulo,
+} from '@/lib/gestoria-alquiler-landing-copy'
 
 export type BarcelonaHabitacionBarrioConfig = {
   slug: string
@@ -506,23 +510,19 @@ export function listBarcelonaHabitacionBarrios(): BarcelonaHabitacionBarrioConfi
   return BARCELONA_HABITACION_BARRIO_SLUGS.map((s) => BARCELONA_HABITACION_BARRIOS[s])
 }
 
-/** Copy claro en hero y meta (mismo mensaje en todos los barrios BCN). */
-export function barcelonaHabitacionBarrioHeroH1(nombre: string): string {
-  return `Contrato de alquiler de habitación en ${nombre} con garantías jurídicas`
-}
-
-export function barcelonaHabitacionBarrioHeroSubtitulo(): string {
-  return 'Nos encargamos de la redacción, el asesoramiento y el análisis del inquilino. Redactamos el contrato con la normativa vigente y te acompañamos en todo el proceso, con garantías jurídicas para propietario e inquilino.'
-}
+export {
+  barcelonaHabitacionBarrioHeroH1,
+  barcelonaHabitacionBarrioHeroSubtitulo,
+} from '@/lib/gestoria-alquiler-landing-copy'
 
 export function barcelonaHabitacionBarrioMetaTitle(nombre: string): string {
   return `Contrato alquiler habitación ${nombre} · ${ALQUILER_HABITACION_PRECIO}€ | Inmonest`
 }
 
 export function barcelonaHabitacionBarrioMetaDescription(nombre: string): string {
-  return `Contrato de habitación en ${nombre} (Barcelona): redacción, asesoramiento y análisis del inquilino según normativa vigente. Acompañamiento completo. ${ALQUILER_HABITACION_PRECIO}€ IVA incl. · 48 h.`
+  return `Redacción y revisión de contrato de habitación en ${nombre} (Barcelona) para particulares — propietarios e inquilinos. Trámite online con Inmonest. ${ALQUILER_HABITACION_PRECIO}€ IVA incl. · 48 h.`
 }
 
-export function barcelonaHabitacionBarrioOgTitle(nombre: string): string {
-  return `Contrato de habitación en ${nombre} — garantías jurídicas`
+export function barcelonaHabitacionBarrioOgTitle(nombre: string, slug: string): string {
+  return barcelonaHabitacionBarrioHeroH1(nombre, slug)
 }

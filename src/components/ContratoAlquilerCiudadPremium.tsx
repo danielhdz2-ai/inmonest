@@ -22,6 +22,7 @@ import {
 import GestoriaLandingSeo from '@/components/GestoriaLandingSeo'
 import GestoriaContratarCtaPair from '@/components/GestoriaContratarCtaPair'
 import { gestoriaLandingBreadcrumbs } from '@/lib/gestoria-ciudad-schema'
+import { alquilerLauHeroH1, alquilerLandingHeroSubtitulo } from '@/lib/gestoria-alquiler-landing-copy'
 
 const GESTORIA_HUB_POR_CIUDAD: Record<string, string> = {
   malaga: '/gestoria/malaga',
@@ -80,12 +81,10 @@ export default function ContratoAlquilerCiudadPremium({ config }: { config: Cont
 
           <span className="inline-block bg-gold-500 text-[#3d2a05] text-xs font-bold px-3 py-1 rounded-full mb-3 w-fit">{config.badgeLine}</span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3 max-w-2xl leading-tight">
-            Contrato de alquiler en {config.nombre} desde {precio}€
+            {alquilerLauHeroH1(config.nombre, config.slug)}
           </h1>
           <p className="text-white/90 text-lg sm:text-xl max-w-xl mb-3 font-medium">
-            LAU + Ley de Vivienda 2026, personalizado, entrega en{' '}
-            <strong className="text-gold-500">48 h</strong>. Precio cerrado{' '}
-            <strong className="text-gold-500">{precio} €</strong> IVA incluido.
+            {alquilerLandingHeroSubtitulo(config.slug)}
           </p>
           <GestoriaTramiteOnlineNote variant="hero-dark" className="mb-5 max-w-xl" />
           <div className="flex flex-wrap items-center gap-3 mb-4">

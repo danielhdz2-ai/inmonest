@@ -23,6 +23,10 @@ import {
 import { gestoriaLandingBreadcrumbs } from '@/lib/gestoria-ciudad-schema'
 import type { BarcelonaAlquilerBarrioConfig } from '@/lib/barcelona-contrato-alquiler-barrios'
 import { listBarcelonaAlquilerBarrios } from '@/lib/barcelona-contrato-alquiler-barrios'
+import {
+  barcelonaLauBarrioHeroH1,
+  barcelonaLauBarrioHeroSubtitulo,
+} from '@/lib/gestoria-alquiler-landing-copy'
 import GestoriaBarcelonaHubMiniStrip from '@/components/GestoriaBarcelonaHubMiniStrip'
 import GestoriaBarrioBarcelonaFaqAboveFold from '@/components/GestoriaBarrioBarcelonaFaqAboveFold'
 
@@ -236,9 +240,11 @@ export default function ContratoAlquilerBarrioBarcelonaLanding({ config }: Props
             {config.hero.badge}
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3 max-w-3xl leading-tight">
-            {config.hero.h1}
+            {barcelonaLauBarrioHeroH1(config.nombre, config.slug)}
           </h1>
-          <p className="text-white/90 text-lg max-w-2xl mb-3 font-medium">{config.hero.subtitulo}</p>
+          <p className="text-white/90 text-lg max-w-2xl mb-3 font-medium">
+            {barcelonaLauBarrioHeroSubtitulo(config.slug)}
+          </p>
           <GestoriaTramiteOnlineNote variant="hero-dark" className="mb-5 max-w-xl" />
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <span className="text-3xl font-bold text-gold-500">{precio} €</span>

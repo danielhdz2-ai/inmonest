@@ -39,7 +39,7 @@ export async function generateMetadata({
     keywords: cfg.meta.keywords,
     alternates: { canonical: `${BASE_URL}${path}` },
     openGraph: {
-      title: barcelonaHabitacionBarrioOgTitle(cfg.nombre),
+      title: barcelonaHabitacionBarrioOgTitle(cfg.nombre, barrio),
       description: metaDescription,
       url: `${BASE_URL}${path}`,
       type: 'website',

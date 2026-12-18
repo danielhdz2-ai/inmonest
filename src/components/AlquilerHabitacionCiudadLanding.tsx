@@ -5,6 +5,7 @@ import GestoriaLandingSeo from '@/components/GestoriaLandingSeo'
 import { gestoriaLandingBreadcrumbs } from '@/lib/gestoria-ciudad-schema'
 import GestoriaLandingExtras from '@/components/GestoriaLandingExtras'
 import { RELACIONADOS_HABITACION } from '@/lib/gestoria-relacionados'
+import { alquilerHabitacionHeroH1, alquilerLandingHeroSubtitulo } from '@/lib/gestoria-alquiler-landing-copy'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import type { AlquilerHabitacionCiudadConfig } from '@/lib/alquiler-habitacion-ciudad-data'
 import {
@@ -188,12 +189,11 @@ export default function AlquilerHabitacionCiudadLanding({ config }: Props) {
                 Particulares · {region}
               </span>
               <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-                Contrato de alquiler de habitación en <span className="text-gold-500">{nombre}</span>
+                {alquilerHabitacionHeroH1(nombre, slug)}
               </h1>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                ¿Alquilas una habitación en {nombre}? Un <strong>asesor experto en derecho inmobiliario</strong> redacta
-                tu contrato conforme al Código Civil, regula la convivencia y te protege ante impagos, conflictos
-                y problemas de desalojo. <strong className="text-gray-900">{ALQUILER_HABITACION_PRECIO}€ IVA incluido.</strong>
+                {alquilerLandingHeroSubtitulo(slug)}{' '}
+                <strong className="text-gray-900">{ALQUILER_HABITACION_PRECIO}€ IVA incluido · 48 h.</strong>
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <Link

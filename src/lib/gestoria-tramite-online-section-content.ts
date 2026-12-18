@@ -108,7 +108,7 @@ export function getTramiteOnlineSectionContent(
 
     case 'habitacion':
       return {
-        titulo: `Tu contrato de habitación en ${ciudad} sin ir a ninguna oficina`,
+        titulo: `Inmonest tramita tu contrato de habitación en ${ciudad} — particulares`,
         hero: GESTORIA_TRAMITE_ONLINE_HERO,
         desc: GESTORIA_TRAMITE_ONLINE_DESC,
         puntos: PUNTOS_BASE,
@@ -259,7 +259,7 @@ export function getTramiteOnlineSectionContent(
     case 'lau':
     default:
       return {
-        titulo: `Tu alquiler LAU en ${ciudad} sin ir a ninguna oficina`,
+        titulo: `Inmonest tramita tu contrato de alquiler en ${ciudad} — particulares`,
         hero: GESTORIA_TRAMITE_ONLINE_HERO,
         desc: GESTORIA_TRAMITE_ONLINE_DESC,
         puntos: PUNTOS_BASE,

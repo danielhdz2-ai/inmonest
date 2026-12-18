@@ -9,10 +9,7 @@ type Props = {
 export default function GestoriaTramiteOnlineNote({ variant = 'section', className }: Props) {
   if (variant === 'hero-dark') {
     return (
-      <p className={cn('text-sm text-white/70 leading-relaxed', className)}>
-        <strong className="font-semibold text-white/90">Trámite 100% online</strong> — panel, gestor y firma digital
-        desde casa. <strong className="font-semibold text-white/90">Sin desplazamientos</strong> a ninguna oficina.
-      </p>
+      <p className={cn('text-sm text-white/70 leading-relaxed', className)}>{GESTORIA_TRAMITE_ONLINE_HERO}</p>
     )
   }
 

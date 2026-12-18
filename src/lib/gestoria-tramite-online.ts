@@ -1,8 +1,9 @@
 /** Copy compartido: gestoría 100 % online, sin visitas a oficina */
-export const GESTORIA_TRAMITE_ONLINE_SHORT = 'Trámite 100% online · sin desplazamientos'
+export const GESTORIA_TRAMITE_ONLINE_SHORT =
+  'Inmonest tramita tu contrato de alquiler · particulares · 100% online'
 
 export const GESTORIA_TRAMITE_ONLINE_HERO =
-  'Trámite 100% online: panel, gestor y documentación desde casa. Sin desplazamientos a ninguna oficina.'
+  'Inmonest realiza los trámites de redacción y revisión de tu contrato de alquiler para particulares: panel online, gestor asignado y firma digital desde casa.'
 
 export const GESTORIA_TRAMITE_ONLINE_DESC =
-  'Todo el procedimiento es 100% online: subes la documentación al panel, hablas con tu gestor por videollamada o WhatsApp y firmas digitalmente. Sin desplazamientos.'
+  'Tramitamos el contrato de alquiler de principio a fin — redacción, revisión y asesoramiento — solo para particulares. Subes la documentación al panel, tu gestor te guía por WhatsApp o videollamada y firmas digitalmente, sin ir a una oficina.'

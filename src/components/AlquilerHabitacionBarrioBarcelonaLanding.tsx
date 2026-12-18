@@ -275,7 +275,7 @@ export default function AlquilerHabitacionBarrioBarcelonaLanding({ config }: Pro
     <>
       <GestoriaLandingSeo
         pagePath={pagePath}
-        pageTitle={barcelonaHabitacionBarrioOgTitle(config.nombre)}
+        pageTitle={barcelonaHabitacionBarrioOgTitle(config.nombre, config.slug)}
         description={barcelonaHabitacionBarrioMetaDescription(config.nombre)}
         servicioNombre="Contrato alquiler de habitación"
         ciudadNombre={ciudadLabel}
@@ -323,10 +323,10 @@ export default function AlquilerHabitacionBarrioBarcelonaLanding({ config }: Pro
             {config.hero.badge}
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3 max-w-3xl leading-tight">
-            {barcelonaHabitacionBarrioHeroH1(config.nombre)}
+            {barcelonaHabitacionBarrioHeroH1(config.nombre, config.slug)}
           </h1>
           <p className="text-white/90 text-lg max-w-2xl mb-3 font-medium">
-            {barcelonaHabitacionBarrioHeroSubtitulo()}
+            {barcelonaHabitacionBarrioHeroSubtitulo(config.slug)}
           </p>
           <GestoriaTramiteOnlineNote variant="hero-dark" className="mb-5 max-w-xl" />
           <div className="flex flex-wrap items-center gap-3 mb-4">
