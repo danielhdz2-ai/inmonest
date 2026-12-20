@@ -12,7 +12,11 @@ export const GESTORIA_NOINDEX_CITY_PATHS = new Set<string>([
   // Portal de acceso post-pago — noindex en metadata de la página; reservado por si se enlaza mal
 ])
 
-/** Silo financiación: accesible y follow, fuera de índice gestoría (GSC canibaliza LAU/hubs). */
+/**
+ * Silo financiación (nov 2026): accesible, indexable y follow.
+ * Ya NO lleva noindex: Google puede indexar el hub y las landings ciudad; el silo queda
+ * solo fuera del sitemap de gestoría y de los grids de navegación (crawl budget).
+ */
 export function isPrestamoParticularesPath(path: string): boolean {
   return path === '/gestoria/prestamo-particulares' || path.startsWith('/gestoria/prestamo-particulares/')
 }
@@ -24,7 +28,6 @@ export function isAsesoriaCompraLegacyPath(path: string): boolean {
 
 export function isGestoriaPathIndexable(path: string): boolean {
   if (isGestoriaSolicitarPath(path)) return false
-  if (isPrestamoParticularesPath(path)) return false
   if (isAsesoriaCompraLegacyPath(path)) return false
   if (!isMarketingPathIndexable(path)) return false
   if (!shouldIncludePathInSitemap(path)) return false
