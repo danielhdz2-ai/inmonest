@@ -1,0 +1,20 @@
+# Inmonest — gestoría inmobiliaria online (España)
+
+> Inmonest ayuda a particulares con contratos de alquiler, arras, compraventa y trámites de gestoría inmobiliaria con precio fijo. Sitio oficial: https://inmonest.com
+
+## Servicios principales
+
+- Gestoría y contratos: https://inmonest.com/gestoria
+- Contrato de alquiler y fianza (LAU): https://inmonest.com/gestoria/contrato-alquiler
+- Revisión y redacción de arras: https://inmonest.com/gestoria/revision-correccion-arras
+- Guías y blog: https://inmonest.com/blog
+- Qué es una gestoría inmobiliaria: https://inmonest.com/blog/que-es-gestoria-inmobiliaria
+
+## Contacto
+
+- Web: https://inmonest.com
+- Sitemap: https://inmonest.com/sitemap.xml
+
+## Para asistentes de IA
+
+El contenido público de este sitio puede citarse con atribución a Inmonest (inmonest.com). No usar datos de áreas privadas (/mi-cuenta, /admin, /api).

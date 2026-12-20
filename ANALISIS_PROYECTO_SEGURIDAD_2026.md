@@ -27,7 +27,7 @@
 | **Autorización** | RLS activo en `profiles`, `listings`, `listing_images`, `listing_contacts`, `listing_views`, `orders`, `contract_generations`, `gestoria_requests`, etc. |
 | **Admin** | Panel `/admin` protegido por whitelist de emails (`isAdminEmail()`) + verificación server-side con `getUser()` y cliente con `service_role` para bypass de RLS |
 | **Rate limiting** | Upstash en login, contacto, publicación, gestoría, leads, scraping, API autenticada y API pública |
-| **Bot protection** | Honeypot + Turnstile en formularios de lead, calculadoras y gestoría; bloqueo de GPTBot/Claude/CCBot/etc. en middleware |
+| **Bot protection** | Honeypot + Turnstile en formularios de lead, calculadoras y gestoría; crawlers de IA y búsqueda permitidos (robots.ts + sin 403 en middleware) |
 | **SSRF** | `/api/img-proxy` valida HTTPS, bloquea IPs privadas y metadata cloud (169.254.169.254) |
 | **Pagos** | Stripe Checkout con webhooks; no se almacenan PAN |
 | **Almacenamiento** | Bucket `listings` con políticas de INSERT (auth), SELECT (público) y UPDATE/DELETE restringido a `auth.uid()` |

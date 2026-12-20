@@ -2,43 +2,60 @@ import { MetadataRoute } from 'next'
 
 const BASE_URL = 'https://inmonest.com'
 
+/** Rutas privadas o sin valor SEO: no rastrear. El resto del sitio público queda abierto. */
+const PUBLIC_DISALLOW = [
+  '/api/img-proxy',
+  '/pisos',
+  '/publicar-anuncio',
+  '/publicar',
+  '/api/',
+  '/mi-cuenta/',
+  '/mis-documentos',
+  '/login',
+  '/registro',
+  '/auth/',
+  '/admin/',
+  '/gestoria/ciudades',
+  '/gestoria/gracias',
+  '/gestoria/error',
+  '/gestoria/carga-documentos',
+  '/publicar/',
+  '/debug/',
+  '/gestoria-indexacion-report.json',
+  '/urls-prioritarias.txt',
+  '/urls-prioritarias.csv',
+]
+
+/** Crawlers de búsqueda e IA: acceso explícito al contenido de marketing/gestoría. */
+const AI_AND_SEARCH_AGENTS = [
+  'GPTBot',
+  'ChatGPT-User',
+  'OAI-SearchBot',
+  'ClaudeBot',
+  'Claude-Web',
+  'anthropic-ai',
+  'PerplexityBot',
+  'Google-Extended',
+  'Applebot-Extended',
+  'cohere-ai',
+  'meta-externalagent',
+  'Amazonbot',
+  'FacebookBot',
+  'Bytespider',
+] as const
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
+      ...AI_AND_SEARCH_AGENTS.map((userAgent) => ({
+        userAgent,
+        allow: '/' as const,
+        disallow: PUBLIC_DISALLOW,
+      })),
       {
         userAgent: '*',
         allow: ['/'],
-        disallow: [
-          '/api/img-proxy',
-          '/pisos',
-          '/publicar-anuncio',
-          '/publicar',
-          // API routes (img-proxy allowed so Google can fetch images without GSC "blocked" noise)
-          '/api/',
-          // Auth & private flows
-          '/mi-cuenta/',
-          '/mis-documentos',
-          '/login',
-          '/registro',
-          '/auth/',
-          // Admin
-          '/admin/',
-          '/gestoria/ciudades',
-          // Post-payment confirmation pages (no SEO value, require session)
-          '/gestoria/gracias',
-          '/gestoria/error',
-          '/gestoria/carga-documentos',
-          // Turbo post-payment pages (noindex handled via metadata in each page)
-          // Note: NOT disallowed here so Google can read the noindex meta tag
-          // Wizard / multi-step forms (no bloquear /publicar-anuncio — está en sitemap)
-          '/publicar/',
-          // Debug
-          '/debug/',
-          // Informes SEO internos (no indexar)
-          '/gestoria-indexacion-report.json',
-          '/urls-prioritarias.txt',
-          '/urls-prioritarias.csv',
-        ],
+        disallow: PUBLIC_DISALLOW,
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,

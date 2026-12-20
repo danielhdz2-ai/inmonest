@@ -47,25 +47,6 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl
 
-  const userAgent = request.headers.get('user-agent') || ''
-  const blockedBots = [
-    'GPTBot', 'ChatGPT-User', 'CCBot', 'anthropic-ai', 'Claude-Web', 'ClaudeBot',
-    'cohere-ai', 'Omgilibot', 'Omgili', 'FacebookBot', 'Bytespider',
-    'PetalBot', 'SemrushBot', 'AhrefsBot', 'DotBot', 'MJ12bot',
-    'BLEXBot', 'DataForSeoBot', 'Google-Extended', 'Applebot-Extended',
-    'meta-externalagent', 'ImagesiftBot', 'Timpibot', 'Scrapy',
-    'AwarioBot', 'SeekportBot', 'ZoominfoBot', 'serpstatbot',
-    'YandexBot', 'Baiduspider', 'Amazonbot', 'Diffbot', 'YouBot',
-    'FriendlyCrawler', 'MauiBot', 'PerplexityBot', 'Quora-Bot',
-    'SiteAuditBot', 'VelenPublicWebCrawler', 'YisouSpider',
-    'Sogou', 'Exabot', 'MegaIndex', 'rogerbot', 'ltx71', 'Pinterestbot',
-    'archive.org_bot', 'ia_archiver', 'BUbiNG', 'linkdexbot', 'SeznamBot',
-  ]
-
-  if (blockedBots.some((bot) => userAgent.includes(bot))) {
-    return new NextResponse('Bot not allowed', { status: 403 })
-  }
-
   if (isPortalListingApi(pathname)) {
     return NextResponse.json({ error: 'Portal de anuncios desactivado' }, { status: 410 })
   }
