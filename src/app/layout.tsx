@@ -122,6 +122,9 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
   },
+  other: {
+    'msvalidate.01': '3EC1597BD2AC5F8A6CB4819DE8D48AAD',
+  },
 };
 
 export default function RootLayout({
