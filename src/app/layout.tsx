@@ -137,6 +137,9 @@ export default function RootLayout({
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <meta name="msvalidate.01" content="3EC1597BD2AC5F8A6CB4819DE8D48AAD" />
+      </head>
       <body className="min-h-full flex flex-col overflow-x-hidden" data-app-shell="5">
         <Script id="sw-legacy-cleanup" strategy="beforeInteractive">
           {`if(typeof navigator!=='undefined'&&'serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){});}`}
