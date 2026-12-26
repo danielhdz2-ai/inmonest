@@ -1,4 +1,4 @@
-import { getSitemapGroups } from '@/app/sitemap-uris'
+import { buildSitemapIndex, getSitemapGroups } from '@/app/sitemap-uris'
 
 export type SitemapGroup = 'gestoria' | 'ciudades' | 'blog' | 'estaticas'
 
@@ -37,4 +37,23 @@ export function buildSitemapXml(group: SitemapGroup): string {
     .join('\n')
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+}
+
+/** Sitemap index /sitemap.xml apuntando a los 4 sub-sitemaps por tipo. */
+export function buildSitemapIndexXml(): string {
+  const entries = buildSitemapIndex()
+  const body = entries
+    .map((entry) => {
+      const lastMod = entry.lastModified ? new Date(entry.lastModified).toISOString() : undefined
+      const lines = [
+        '  <sitemap>',
+        `    <loc>${escapeXml(entry.url)}</loc>`,
+        lastMod ? `    <lastmod>${lastMod}</lastmod>` : '',
+        '  </sitemap>',
+      ].filter(Boolean)
+      return lines.join('\n')
+    })
+    .join('\n')
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>\n`
 }

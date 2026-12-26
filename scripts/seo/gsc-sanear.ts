@@ -13,14 +13,9 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { config as loadDotenv } from 'dotenv'
 import { spawnSync } from 'child_process'
-import {
-  DEFAULT_GSC_SITE,
-  getAuthenticatedClient,
-  getSearchConsole,
-  resolveSiteUrl,
-  siteFromEnv,
-} from './gsc-client'
-import { SITE_URL } from '../../src/lib/gestoria-indexar-urls'
+import { getAuthenticatedClient, getSearchConsole, resolveSiteUrl, siteFromEnv } from './gsc-client'
+
+const SITE_URL = 'https://inmonest.com'
 
 const dir = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(dir, '../..')
@@ -46,8 +41,7 @@ function runNpm(script: string): { ok: boolean; output: string } {
   return { ok: r.status === 0, output: (r.stdout ?? '') + (r.stderr ?? '') }
 }
 
-async function submitSitemaps(siteUrl: string) {
-  const auth = await getAuthenticatedClient()
+async function submitSitemaps(siteUrl: string, auth: Awaited<ReturnType<typeof getAuthenticatedClient>>) {
   const sc = getSearchConsole(auth)
   const submitted: { feedpath: string; ok: boolean; error?: string }[] = []
 
@@ -114,7 +108,9 @@ async function main() {
   const skipFetch = process.argv.includes('--skip-fetch')
   console.log('\n🧹 GSC — Saneamiento inmonest.com\n')
 
-  const sitemap = await submitSitemaps(await resolveSiteUrl(await getAuthenticatedClient(), siteFromEnv() ?? DEFAULT_GSC_SITE))
+  const auth = await getAuthenticatedClient()
+  const siteUrl = await resolveSiteUrl(auth, siteFromEnv())
+  const sitemap = await submitSitemaps(siteUrl, auth)
 
   const steps: { step: string; ok: boolean }[] = []
 
@@ -135,7 +131,7 @@ async function main() {
 
   const report = {
     generadoEn: new Date().toISOString(),
-    siteUrl: await resolveSiteUrl(await getAuthenticatedClient(), siteFromEnv() ?? DEFAULT_GSC_SITE),
+    siteUrl,
     sitemaps: sitemap,
     steps,
     indexNow,

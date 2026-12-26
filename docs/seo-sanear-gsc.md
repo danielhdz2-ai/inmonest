@@ -80,6 +80,8 @@ El gráfico **Indexadas / Sin indexar** de la portada de Indexación **bajará s
 1. En cada fila de motivos con volumen (**robots.txt**, **redirección**, **sin indexar**, **404**), abrir el drilldown y **Exportar**.
 2. Unir CSV en `scripts/gsc-coverage-urls.csv` (o pasar varios archivos al script).
 3. Ejecutar `npm run gsc:resumen-cobertura` y anotar % `portal_fichas_pisos` vs `gestoria`.
+4. **Automático (cuenta OAuth del repo):** `npm run gsc:sanear` envía los 5 sitemaps a GSC, refresca
+   rendimiento, cruza inventario y escribe `scripts/seo/output/gsc-sanear-report.json`.
 4. Para filas `gestoria` con 404 → `npm run gsc:audit` y corregir redirects en código.
 
 ### Paso 3 — Validaciones GSC (cuando el código ya está desplegado)
