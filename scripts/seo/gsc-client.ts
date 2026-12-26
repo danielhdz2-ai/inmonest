@@ -12,7 +12,11 @@ import { config as loadDotenv } from 'dotenv'
 import { google } from 'googleapis'
 import type { OAuth2Client } from 'google-auth-library'
 
-const SCOPES = ['https://www.googleapis.com/auth/webmasters.readonly']
+/** Lectura + envío de sitemaps (saneamiento GSC). Reautoriza con npm run gsc:auth si falla submit. */
+const SCOPES = [
+  'https://www.googleapis.com/auth/webmasters.readonly',
+  'https://www.googleapis.com/auth/webmasters',
+]
 
 const dir = path.dirname(fileURLToPath(import.meta.url))
 loadDotenv({ path: path.join(dir, '../../.env.local') })

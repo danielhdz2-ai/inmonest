@@ -26,15 +26,16 @@ import GestoriaCiudadKeywordSection from '@/components/GestoriaCiudadKeywordSect
 import GestoriaCiudadRankingSection from '@/components/GestoriaCiudadRankingSection'
 import GestoriaCiudadHubAboveFold from '@/components/GestoriaCiudadHubAboveFold'
 import { gestoriaHubWhatsAppMessage } from '@/lib/gestoria-contact'
+import { CITY_HUB_SEO_OVERRIDES } from '@/lib/seo-city-hub-overrides'
 
 const BASE_URL = 'https://inmonest.com'
 const ciudadImage = getCiudadImage('madrid')
 
 const META_DESCRIPTION =
-  'Gestoría inmobiliaria Madrid: contratos LAU y arras 145 €, venta/compra completa 687 €. ITE, plusvalía y notaría. Particulares sin comisión de agencia.'
+  CITY_HUB_SEO_OVERRIDES['/gestoria/madrid'].description
 
 export const metadata: Metadata = {
-  title: 'Gestoría inmobiliaria Madrid | particulares',
+  title: CITY_HUB_SEO_OVERRIDES['/gestoria/madrid'].title,
   description: META_DESCRIPTION,
   keywords: 'gestoría inmobiliaria madrid, gestoría para particulares madrid, comprar piso madrid sin agencia, vender piso madrid, contrato arras madrid, asesoría compra vivienda madrid',
   alternates: { canonical: `${BASE_URL}/gestoria/madrid` },

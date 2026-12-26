@@ -1,87 +1,24 @@
 import type { MetadataRoute } from 'next'
-import { AGENCIAS_GESTORIA_CIUDAD_SLUGS } from '@/lib/agencias-gestoria-ciudades'
-import { isGestoriaPathIndexable } from '@/lib/gestoria-indexacion-tier'
-import { buildInventarioSitemapEntries, dedupeSitemapByUrl } from '@/lib/sitemap-inventario'
-/** 7 días — ver src/lib/vercel-isr-config.ts */
-export const revalidate = 604_800
+import { revalidate } from './sitemap-uris'
+import { SITEMAP_GROUP_FILES, type SitemapGroup } from '@/lib/sitemap-xml'
 
-const BASE_URL = 'https://inmonest.com'
-const today = new Date()
+/** Revalidación — ver src/lib/vercel-isr-config.ts */
+export { revalidate }
 
-const STATIC_PAGES: MetadataRoute.Sitemap = [
-  { url: BASE_URL, lastModified: today, changeFrequency: 'monthly', priority: 1.0 },
-  { url: `${BASE_URL}/gestoria`, lastModified: today, changeFrequency: 'weekly', priority: 0.9 },
-  { url: `${BASE_URL}/opiniones`, lastModified: today, changeFrequency: 'weekly', priority: 0.88 },
-  { url: `${BASE_URL}/gestoria/contrato-alquiler`, lastModified: today, changeFrequency: 'weekly', priority: 0.95 },
-  { url: `${BASE_URL}/servicios`, lastModified: today, changeFrequency: 'weekly', priority: 0.92 },
-  { url: `${BASE_URL}/gestoria/acompanamiento-reserva-arras`, lastModified: today, changeFrequency: 'monthly', priority: 0.9 },
-  { url: `${BASE_URL}/gestoria/contrato-compraventa`, lastModified: today, changeFrequency: 'monthly', priority: 0.88 },
-  { url: `${BASE_URL}/gestoria/rescision-alquiler`, lastModified: today, changeFrequency: 'monthly', priority: 0.86 },
-  { url: `${BASE_URL}/gestoria/alquiler-garaje-trastero`, lastModified: today, changeFrequency: 'monthly', priority: 0.84 },
-  { url: `${BASE_URL}/gestoria/asesoramiento-arras-venta`, lastModified: today, changeFrequency: 'monthly', priority: 0.87 },
-  { url: `${BASE_URL}/hipoteca`, lastModified: today, changeFrequency: 'weekly', priority: 0.9 },
-  { url: `${BASE_URL}/calculadora-gastos-compra`, lastModified: today, changeFrequency: 'monthly', priority: 0.9 },
-  { url: `${BASE_URL}/calculadora-gastos-alquiler`, lastModified: today, changeFrequency: 'monthly', priority: 0.9 },
-  { url: `${BASE_URL}/calculadora-ahorro-comisiones`, lastModified: today, changeFrequency: 'monthly', priority: 0.92 },
-  { url: `${BASE_URL}/vender-casa`, lastModified: today, changeFrequency: 'monthly', priority: 0.85 },
-  { url: `${BASE_URL}/vender-piso-sin-agencia`, lastModified: today, changeFrequency: 'weekly', priority: 0.92 },
-  { url: `${BASE_URL}/agencias`, lastModified: today, changeFrequency: 'weekly', priority: 0.8 },
-  { url: `${BASE_URL}/agencias/gestoria`, lastModified: today, changeFrequency: 'weekly', priority: 0.85 },
-  ...AGENCIAS_GESTORIA_CIUDAD_SLUGS.map((ciudad) => ({
-    url: `${BASE_URL}/gestoria/${ciudad}/agencias`,
+/**
+ * Sitemap index /sitemap.xml → sub-sitemaps por tipo:
+ *   /sitemap-estaticas.xml   home, calculadoras, corporativas, agencias
+ *   /sitemap-gestoria.xml    servicios /gestoria, hubs ciudad, landings ciudad×servicio (sin checkout)
+ *   /sitemap-ciudades.xml    hubs /{ciudad} y /contratos-inmobiliarios/*
+ *   /sitemap-blog.xml        artículos del blog
+ *
+ * Regla (docs/seo-indexacion.md): solo URLs 200, canónicas e indexables. Sin redirecciones,
+ * sin noindex, sin parámetros/filtros y sin fichas /pisos.
+ */
+export default function sitemap(): MetadataRoute.Sitemap {
+  const today = new Date()
+  return (Object.keys(SITEMAP_GROUP_FILES) as SitemapGroup[]).map((group) => ({
+    url: `https://inmonest.com/${SITEMAP_GROUP_FILES[group]}`,
     lastModified: today,
-    changeFrequency: 'weekly' as const,
-    priority: 0.84,
-  })),
-  { url: `${BASE_URL}/sobre-nosotros`, lastModified: today, changeFrequency: 'monthly', priority: 0.7 },
-  { url: `${BASE_URL}/contacto`, lastModified: today, changeFrequency: 'monthly', priority: 0.5 },
-  { url: `${BASE_URL}/aviso-legal`, lastModified: today, changeFrequency: 'yearly', priority: 0.2 },
-  { url: `${BASE_URL}/privacidad`, lastModified: today, changeFrequency: 'yearly', priority: 0.2 },
-  { url: `${BASE_URL}/cookies`, lastModified: today, changeFrequency: 'yearly', priority: 0.2 },
-  { url: `${BASE_URL}/seguridad`, lastModified: today, changeFrequency: 'yearly', priority: 0.2 },
-
-  { url: `${BASE_URL}/oportunidades-bancarias`, lastModified: today, changeFrequency: 'weekly', priority: 0.92 },
-
-  { url: `${BASE_URL}/blog`, lastModified: today, changeFrequency: 'weekly', priority: 0.8 },
-  { url: `${BASE_URL}/blog/contrato-arrendamiento-lau`, lastModified: today, changeFrequency: 'monthly', priority: 0.85 },
-  { url: `${BASE_URL}/blog/contrato-alquiler-vivienda-guia`, lastModified: today, changeFrequency: 'monthly', priority: 0.85 },
-  { url: `${BASE_URL}/blog/contrato-arras-diferencias`, lastModified: today, changeFrequency: 'monthly', priority: 0.85 },
-  { url: `${BASE_URL}/blog/vender-piso-sin-comisiones`, lastModified: today, changeFrequency: 'monthly', priority: 0.85 },
-  { url: `${BASE_URL}/blog/como-alquilar-piso-sin-agencia`, lastModified: today, changeFrequency: 'monthly', priority: 0.82 },
-  { url: `${BASE_URL}/blog/alquiler-con-opcion-a-compra`, lastModified: today, changeFrequency: 'monthly', priority: 0.82 },
-  { url: `${BASE_URL}/blog/alquiler-habitacion-coliving`, lastModified: today, changeFrequency: 'monthly', priority: 0.8 },
-  { url: `${BASE_URL}/blog/pisos-fondo-bancario-baratos`, lastModified: today, changeFrequency: 'monthly', priority: 0.8 },
-  { url: `${BASE_URL}/blog/prestamo-entre-particulares-hacienda`, lastModified: today, changeFrequency: 'monthly', priority: 0.8 },
-  { url: `${BASE_URL}/blog/asesoria-juridica-compra-vivienda`, lastModified: today, changeFrequency: 'monthly', priority: 0.86 },
-  { url: `${BASE_URL}/blog/clausulas-abusivas-contrato-alquiler`, lastModified: today, changeFrequency: 'monthly', priority: 0.84 },
-  { url: `${BASE_URL}/blog/detectar-contrato-arras-fraudulento`, lastModified: today, changeFrequency: 'monthly', priority: 0.87 },
-  { url: `${BASE_URL}/blog/gestoria-barcelona-valencia-madrid`, lastModified: today, changeFrequency: 'monthly', priority: 0.85 },
-  { url: `${BASE_URL}/blog/servicio-completo-compra-vivienda`, lastModified: today, changeFrequency: 'monthly', priority: 0.86 },
-  { url: `${BASE_URL}/blog/due-diligence-compra-vivienda`, lastModified: today, changeFrequency: 'monthly', priority: 0.86 },
-  { url: `${BASE_URL}/blog/que-es-gestoria-inmobiliaria`, lastModified: today, changeFrequency: 'monthly', priority: 0.85 },
-  { url: `${BASE_URL}/blog/cuanto-cuesta-contrato-arras`, lastModified: today, changeFrequency: 'monthly', priority: 0.85 },
-  { url: `${BASE_URL}/blog/revision-contrato-arras-antes-firmar`, lastModified: today, changeFrequency: 'monthly', priority: 0.87 },
-  { url: `${BASE_URL}/blog/lau-actualizacion-renta-irav-2026`, lastModified: today, changeFrequency: 'monthly', priority: 0.88 },
-  { url: `${BASE_URL}/blog/decretos-vivienda-alquiler-septiembre-2026`, lastModified: today, changeFrequency: 'weekly', priority: 0.92 },
-  { url: `${BASE_URL}/blog/regulacion-alquiler-temporada-habitaciones-2026`, lastModified: today, changeFrequency: 'weekly', priority: 0.92 },
-  { url: `${BASE_URL}/blog/gestoria-online-ciudades-espana`, lastModified: today, changeFrequency: 'monthly', priority: 0.87 },
-  { url: `${BASE_URL}/blog/inmonest-gestoria-inmobiliaria-particulares-sin-agencia`, lastModified: today, changeFrequency: 'monthly', priority: 0.91 },
-  { url: `${BASE_URL}/blog/errores-comprar-piso-entre-particulares-2026`, lastModified: today, changeFrequency: 'monthly', priority: 0.9 },
-  { url: `${BASE_URL}/blog/actualidad-vivienda-espana-octubre-2026`, lastModified: today, changeFrequency: 'weekly', priority: 0.91 },
-  { url: `${BASE_URL}/blog/actualidad-vivienda-espana-diciembre-2026`, lastModified: today, changeFrequency: 'weekly', priority: 0.92 },
-  { url: `${BASE_URL}/blog/actualidad-vivienda-espana-diciembre-2026-guia-completa`, lastModified: today, changeFrequency: 'weekly', priority: 0.93 },
-  { url: `${BASE_URL}/blog/contratar-gestoria-inmobiliaria-online-inmonest-2026`, lastModified: today, changeFrequency: 'monthly', priority: 0.93 },
-]
-
-function excludeGestoriaNoindex(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
-  return entries.filter((entry) => {
-    const path = entry.url.replace(BASE_URL, '') || '/'
-    return isGestoriaPathIndexable(path)
-  })
-}
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const inventarioEntries = buildInventarioSitemapEntries(BASE_URL, today)
-
-  return dedupeSitemapByUrl(excludeGestoriaNoindex([...STATIC_PAGES, ...inventarioEntries]))
+  }))
 }

@@ -1,3 +1,4 @@
+import SeoLandingEnhanceBlock from '@/components/SeoLandingEnhanceBlock'
 import PackArrasDocumentalCiudadLanding from '@/components/PackArrasDocumentalCiudadLanding'
 import BarcelonaPackArrasCompradorBarriosHub from '@/components/BarcelonaPackArrasCompradorBarriosHub'
 import {
@@ -16,6 +17,7 @@ export default function PackArrasDocumentalBarcelonaPage() {
     <>
       <PackArrasDocumentalCiudadLanding config={config} showModulosIlustrados />
       <BarcelonaPackArrasCompradorBarriosHub />
+      <SeoLandingEnhanceBlock path="/gestoria/pack-arras-revision-documental/barcelona" />
     </>
   )
 }

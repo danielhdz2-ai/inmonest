@@ -1,3 +1,4 @@
+import SeoLandingEnhanceBlock from '@/components/SeoLandingEnhanceBlock'
 import DueDiligenceCiudadLanding from '@/components/DueDiligenceCiudadLanding'
 import { DUE_DILIGENCE_CIUDADES, buildDueDiligenceMetadata } from '@/lib/due-diligence-ciudad-data'
 
@@ -8,5 +9,10 @@ export const metadata = buildDueDiligenceMetadata(config)
 export const revalidate = 2592000
 
 export default function DueDiligenceMalagaPage() {
-  return <DueDiligenceCiudadLanding config={config} />
+  return (
+    <>
+      <DueDiligenceCiudadLanding config={config} />
+      <SeoLandingEnhanceBlock path="/gestoria/due-diligence-precompra/malaga" />
+    </>
+  )
 }

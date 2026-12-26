@@ -18,7 +18,11 @@ const SITE = 'https://inmonest.com'
 const { collectIndexableMarketingPaths } = await import('../../src/lib/sitemap-inventario.ts')
 const {
   GESTORIA_INDEXAR_PRIORIDAD_ALTA,
+  GESTORIA_INDEXAR_PRIORIDAD_MEDIA,
 } = await import('../../src/lib/gestoria-indexar-urls.ts')
+
+const PRIORIDAD_ALTA = new Set(GESTORIA_INDEXAR_PRIORIDAD_ALTA)
+const PRIORIDAD_MEDIA = new Set(GESTORIA_INDEXAR_PRIORIDAD_MEDIA)
 
 function pathKey(url) {
   try {
@@ -28,17 +32,35 @@ function pathKey(url) {
   }
 }
 
+/** Menor = más ingreso / más urgente indexar (evitar alquiler-temporada al final). */
 function scorePath(p) {
-  if (p === '/') return 0
+  if (p.includes('/alquiler-temporada')) return 95
   if (p === '/gestoria') return 1
-  if (GESTORIA_INDEXAR_PRIORIDAD_ALTA.includes(p)) return 2
-  if (p.endsWith('/contrato-alquiler') || p === '/gestoria/contrato-alquiler') return 3
-  if (p.endsWith('/contrato-arras')) return 4
+  if (PRIORIDAD_MEDIA.has(p)) return 3
+  if (PRIORIDAD_ALTA.has(p)) {
+    if (p.startsWith('/contratos-inmobiliarios')) return 12
+    return 2
+  }
+  if (p.includes('pack-arras')) return 5
   if (p.includes('compra-completa') || p.includes('venta-completa')) return 5
-  if (p.startsWith('/contratos-inmobiliarios')) return 6
-  if (p.startsWith('/gestoria/') && p.split('/').length === 3) return 7
-  if (p.includes('/barcelona/')) return 8
-  return 9
+  if (p.includes('/contrato-arras')) return 6
+  if (p.includes('/contrato-alquiler')) return 6
+  if (p.startsWith('/gestoria/') && p.split('/').filter(Boolean).length === 2) return 8
+  if (p.startsWith('/contratos-inmobiliarios')) return 12
+  if (/^\/[a-z0-9-]+$/.test(p) && !p.startsWith('/gestoria')) return 15
+  if (p.includes('/barcelona/')) return 10
+  return 20
+}
+
+function lotesGsc(paths, per = 10, maxLotes = 6) {
+  const lines = []
+  const cap = Math.min(paths.length, per * maxLotes)
+  for (let i = 0; i < cap; i += per) {
+    const n = i / per + 1
+    const chunk = paths.slice(i, i + per)
+    lines.push(`## Lote ${n} — GSC manual (máx. ${per}/día)`, ...chunk.map((p) => `${SITE}${p}`), '')
+  }
+  return lines
 }
 
 function loadGscPerf() {
@@ -117,8 +139,10 @@ const body = [
   `# Sin impresiones (90d): ${sinImp.length} ← usar cuota aquí`,
   `# Con impresiones: ${conImp.length} ← no pedir reindexar salvo cambio grande`,
   drillMatch.length ? `# Coinciden drilldown GSC + sitemap: ${drillMatch.length}` : '# Drilldown: npm run gsc:export-prioridad -- --drilldown <xlsx>',
+  '# Orden: landings de gestoría (ingreso) antes que hubs SEO y alquiler temporada.',
   '',
-  '## 1. PRIORIDAD — Sin impresiones en sitemap (10/día en GSC)',
+  ...lotesGsc(sinImp),
+  '## 1. PRIORIDAD — Sin impresiones en sitemap (completa)',
   ...sinImp.map((p) => `${SITE}${p}`),
   '',
   '## 2. Reforzar — Pocas impresiones (<10 en 90d)',

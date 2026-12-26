@@ -3,6 +3,7 @@ import type { PackArrasDocumentalFaqItem } from './pack-arras-documental-ciudad-
 import { GESTOR_DANIEL_HERNANDEZ } from './gestores-inmonest'
 import { getCiudadImage } from './gestoria-images'
 import { PACK_ARRAS_DOCUMENTAL_ENRIQUECIMIENTO } from './pack-arras-documental-enriquecimiento'
+import { SEO_ENHANCE_TITLE } from './seo-landing-enhancement'
 
 const BASE_URL = 'https://inmonest.com'
 export const PACK_ARRAS_DOCUMENTAL_PRECIO = 450
@@ -2069,9 +2070,10 @@ export const PACK_ARRAS_DOCUMENTAL_CIUDADES: Record<string, PackArrasDocumentalC
   ) as Record<string, PackArrasDocumentalCiudadConfig>
 
 export function buildPackArrasDocumentalMetadata(config: PackArrasDocumentalCiudadConfig): Metadata {
+  const enhance = SEO_ENHANCE_TITLE[`/gestoria/pack-arras-revision-documental/${config.slug}`]
   return {
-    title: config.meta.title,
-    description: config.meta.description,
+    title: enhance?.title ?? config.meta.title,
+    description: enhance?.description ?? config.meta.description,
     keywords: config.meta.keywords,
     alternates: {
       canonical: `${BASE_URL}/gestoria/pack-arras-revision-documental/${config.slug}`,

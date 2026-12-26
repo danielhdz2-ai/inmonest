@@ -9,10 +9,10 @@ import { gestoriaServicioWhatsAppMessage } from '@/lib/gestoria-contact'
 const BASE_URL = 'https://inmonest.com'
 
 export const metadata: Metadata = {
-  // ≤48 chars: layout añade " | Inmonest" → precio visible en SERP
-  title: 'Cuánto cuesta contrato alquiler en gestoría — 145€',
+  // Precio en posiciones iniciales del title (CTR en SERP) + cifra en description
+  title: 'Contrato de alquiler: precio 145 € en gestoría vs notario 300–500 €',
   description:
-    'Precio contrato alquiler en gestoría: 145 € IVA incl. (48 h) vs notario 300–500 €. Comparativa LAU 2026, qué incluye y contratar online.',
+    '¿Cuánto cuesta un contrato de alquiler en 2026? Gestoría online 145 € IVA incluido en 48 h, notario 300–500 € o plantilla gratis con riesgos. Comparativa LAU y qué incluye cada opción.',
   alternates: {
     canonical: `${BASE_URL}/gestoria/cuanto-cuesta-contrato-alquiler`,
   },

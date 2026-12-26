@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import SeoLandingEnhanceBlock from '@/components/SeoLandingEnhanceBlock'
+import { SEO_ENHANCE_TITLE } from '@/lib/seo-landing-enhancement'
 import Link from 'next/link'
 import Navbar from '@/components/NavbarServer'
 import WhatsAppButton from '@/components/WhatsAppButton'
@@ -928,12 +930,15 @@ export async function generateMetadata({
       ? `${data.precio} € · Informe en 3–5 días · 100 % online`
       : `${data.precio} € · Entrega en 48h.`
 
+  // Overrides SEO (Bloque 2): title/description únicos por servicio thin o canibalizado
+  const enhance = SEO_ENHANCE_TITLE[`/gestoria/${servicio}`]
+
   return withGestoriaIndexRobots(`/gestoria/${servicio}`, {
-    title: seoTitle,
-    description: seoDescription,
+    title: enhance?.title ?? seoTitle,
+    description: enhance?.description ?? seoDescription,
     alternates: { canonical: `${BASE_URL}/gestoria/${servicio}` },
     openGraph: {
-      title: `${data.nombre}`,
+      title: enhance ? data.nombre : `${data.nombre}`,
       description: `${data.tagline}. ${ogDeliveryLine}`,
       url: `${BASE_URL}/gestoria/${servicio}`,
       type: 'website',
@@ -1014,6 +1019,7 @@ export default async function ServicioGestoriaPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaJson }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqSchemaJson }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJson }} />
+      <SeoLandingEnhanceBlock path={`/gestoria/${servicio}`} />
 
       <Navbar />
       <WhatsAppButton />

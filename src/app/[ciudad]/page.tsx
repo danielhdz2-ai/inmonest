@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ParticularesGestoriaCiudadLanding from '@/components/ParticularesGestoriaCiudadLanding'
 import { getAlquilerParticularesCiudadDatos } from '@/lib/alquiler-particulares-ciudad-datos'
@@ -67,8 +68,8 @@ export async function generateMetadata({
   if (!data) return {}
   const { nombre, descripcion, precio } = data
   return {
-    title: `Gestoría inmobiliaria en ${nombre} — contrato LAU y arras`,
-    description: `${descripcion} Renta orientativa: ${precio}.`,
+    title: `Gestoría inmobiliaria ${nombre} | contrato LAU y arras 145 €`,
+    description: `${nombre}: contrato de alquiler LAU y arras entre particulares desde 145 € IVA incl., entrega en 48 h. Gestor asignado y sin comisión de agencia.`,
     keywords: `gestoría ${nombre.toLowerCase()}, contrato alquiler ${nombre.toLowerCase()}, LAU ${nombre.toLowerCase()}`,
     alternates: { canonical: `${BASE_URL}/${ciudad}` },
     openGraph: {
@@ -95,14 +96,37 @@ export default async function CiudadPage({
   const datos = getAlquilerParticularesCiudadDatos(ciudad)
 
   return (
-    <ParticularesGestoriaCiudadLanding
-      ciudad={ciudad}
-      nombre={nombre}
-      precioMedio={precio}
-      barrios={datos.barrios}
-      intro={descripcion}
-      faqs={datos.faq}
-      variant="hub"
-    />
+    <>
+      <ParticularesGestoriaCiudadLanding
+        ciudad={ciudad}
+        nombre={nombre}
+        precioMedio={precio}
+        barrios={datos.barrios}
+        intro={descripcion}
+        faqs={datos.faq}
+        variant="hub"
+      />
+      <section className="bg-white border-t border-gray-200 py-10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <h2 className="text-xl font-bold text-gray-900 mb-4">
+            ¿Buscas gestoría inmobiliaria en {nombre}? Empieza por tu servicio
+          </h2>
+          <div className="flex flex-wrap justify-center gap-3 text-sm">
+            <Link href={`/gestoria/${ciudad}`} className="text-gold-700 font-semibold hover:underline">
+              Hub de gestoría en {nombre} →
+            </Link>
+            <Link href={`/${ciudad}/contrato-alquiler`} className="text-gold-700 font-semibold hover:underline">
+              Contrato de alquiler en {nombre} →
+            </Link>
+            <Link href={`/gestoria/compra-completa-reserva-escritura/${ciudad}`} className="text-gold-700 font-semibold hover:underline">
+              Comprar piso en {nombre} →
+            </Link>
+            <Link href="/gestoria" className="text-gold-700 font-semibold hover:underline">
+              Todos los servicios →
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

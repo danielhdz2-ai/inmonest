@@ -9,15 +9,15 @@ import WhatsAppButton from '@/components/WhatsAppButton'
 const BASE_URL = 'https://inmonest.com'
 
 export const metadata: Metadata = {
-  // Intent = herramienta gratis; el CTA comercial va en la description (no satura el title)
-  title: 'Calculadora de gastos de alquiler gratis',
+  // Intent = herramienta gratis; cifra en el title (CTR) y CTA comercial en la description
+  title: 'Calculadora gastos de alquiler 2026: coste real mensual gratis',
   description:
-    'Calcula gratis el coste mensual real del alquiler: renta, luz, agua, gas, internet y comunidad. Sin registro. Si vas a firmar, contrato LAU desde 145€ en 48h.',
+    'Calcula en 10 segundos el coste real mensual del alquiler: renta, luz, agua, gas, internet, comunidad y seguro. Gratis y sin registro. ¿Vas a firmar? Contrato LAU desde 145 € en 48 h.',
   alternates: { canonical: `${BASE_URL}/calculadora-gastos-alquiler` },
   openGraph: {
-    title: 'Calculadora de gastos de alquiler gratis',
+    title: 'Calculadora de gastos de alquiler 2026: cuánto cuesta de verdad',
     description:
-      'Coste mensual real del alquiler (renta + suministros + comunidad). Gratis, sin registro.',
+      'Coste mensual real del alquiler (renta + suministros + comunidad + seguro). Gratis, sin registro.',
     url: `${BASE_URL}/calculadora-gastos-alquiler`,
     type: 'website',
     siteName: 'Inmonest',
@@ -103,11 +103,12 @@ export default function CalculadoraGastosAlquilerPage() {
               🧮 Calculadora gratuita
             </div>
             <h1 className="text-4xl md:text-5xl font-black text-gray-900 mb-4 leading-tight">
-              ¿Cuánto cuesta <span className="text-gold-600">realmente</span><br />alquilar un piso?
+              Calculadora de gastos de alquiler: <span className="text-gold-600">coste real mensual</span>
             </h1>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Calcula todos los gastos mensuales: renta + luz + agua + gas + internet + comunidad.<br />
-              <strong className="text-gray-900">Descubre el coste real antes de alquilar.</strong>
+              Suma renta, luz, agua, gas, internet, comunidad y seguro con nuestros valores orientativos 2026.
+              <br />
+              <strong className="text-gray-900">Gratis, sin registro y en 10 segundos.</strong>
             </p>
           </div>
 
@@ -211,10 +212,17 @@ export default function CalculadoraGastosAlquilerPage() {
 
               {/* CTA Final */}
               <div className="bg-gradient-to-r from-gold-600 to-teal-600 rounded-xl p-8 text-center text-white">
-                <h3 className="text-2xl font-bold mb-3">¿Vas a firmar el alquiler?</h3>
+                <h3 className="text-2xl font-bold mb-3">¿Cuánto cuesta un contrato de alquiler LAU?</h3>
                 <p className="text-cream-100 mb-5">
-                  Redactamos tu contrato LAU por 145 € IVA incl. · gestor en 24 h · entrega en 48 h.
+                  145 € IVA incluido, gestor asignado en 24 h y entrega en 48 h. Sin comisión de agencia. Más abajo
+                  tienes la comparativa: gestoría online, notario y plantilla gratuita.
                 </p>
+                <Link
+                  href="/gestoria/cuanto-cuesta-contrato-alquiler"
+                  className="inline-block bg-amber-950/40 border border-white/50 text-white hover:bg-white/10 font-semibold px-6 py-2.5 rounded-full transition-colors text-sm mb-4"
+                >
+                  Ver precio y comparativa completa
+                </Link>
                 <div className="flex flex-wrap justify-center gap-3">
                   <Link
                     href="/gestoria/solicitar/contrato-alquiler"

@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
+import { gtmPush } from '@/components/GTMProvider'
 
 interface Props {
   alquilerMensual: number
@@ -40,6 +41,23 @@ export default function TotalRentalCostCalculator({ alquilerMensual, areaM2, bed
   const totalMensual = alquiler + suministros + internet + comunidad + seguro + otros
   const totalAnual = totalMensual * 12
 
+  // GA4 / GTM: registra uso de la calculadora (una vez por sesión) y movimiento de sliders
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    try {
+      if (sessionStorage.getItem('inmonest_calc_used') === '1') return
+      sessionStorage.setItem('inmonest_calc_used', '1')
+    } catch {
+      // sessionStorage bloqueado: seguimos sin dedupe
+    }
+    gtmPush({ event: 'calculadora_uso', calculadora: 'gastos_alquiler' })
+  }, [])
+
+  const onSliderChange = (setter: (v: number) => void, value: number) => {
+    setter(value)
+    gtmPush({ event: 'calculadora_slider_change', calculadora: 'gastos_alquiler' })
+  }
+
   const fmt = (n: number) => n.toLocaleString('es-ES')
 
   return (
@@ -61,7 +79,7 @@ export default function TotalRentalCostCalculator({ alquilerMensual, areaM2, bed
           max={alquilerMensual * 1.5}
           step={50}
           value={alquiler}
-          onChange={e => setAlquiler(Number(e.target.value))}
+          onChange={e => onSliderChange(setAlquiler, Number(e.target.value))}
           className="w-full accent-gold-600 h-2 rounded-lg"
         />
       </div>
@@ -80,7 +98,7 @@ export default function TotalRentalCostCalculator({ alquilerMensual, areaM2, bed
             max={300}
             step={10}
             value={suministros}
-            onChange={e => setSuministros(Number(e.target.value))}
+            onChange={e => onSliderChange(setSuministros, Number(e.target.value))}
             className="w-full accent-gold-600 h-1.5"
           />
         </div>
@@ -97,7 +115,7 @@ export default function TotalRentalCostCalculator({ alquilerMensual, areaM2, bed
             max={80}
             step={5}
             value={internet}
-            onChange={e => setInternet(Number(e.target.value))}
+            onChange={e => onSliderChange(setInternet, Number(e.target.value))}
             className="w-full accent-gold-600 h-1.5"
           />
         </div>
@@ -114,7 +132,7 @@ export default function TotalRentalCostCalculator({ alquilerMensual, areaM2, bed
             max={150}
             step={10}
             value={comunidad}
-            onChange={e => setComunidad(Number(e.target.value))}
+            onChange={e => onSliderChange(setComunidad, Number(e.target.value))}
             className="w-full accent-gold-600 h-1.5"
           />
         </div>
@@ -131,7 +149,7 @@ export default function TotalRentalCostCalculator({ alquilerMensual, areaM2, bed
             max={50}
             step={5}
             value={seguro}
-            onChange={e => setSeguro(Number(e.target.value))}
+            onChange={e => onSliderChange(setSeguro, Number(e.target.value))}
             className="w-full accent-gold-600 h-1.5"
           />
         </div>
@@ -148,7 +166,7 @@ export default function TotalRentalCostCalculator({ alquilerMensual, areaM2, bed
             max={200}
             step={10}
             value={otros}
-            onChange={e => setOtros(Number(e.target.value))}
+            onChange={e => onSliderChange(setOtros, Number(e.target.value))}
             className="w-full accent-gold-600 h-1.5"
           />
         </div>
@@ -203,3 +221,4 @@ export default function TotalRentalCostCalculator({ alquilerMensual, areaM2, bed
     </div>
   )
 }
+

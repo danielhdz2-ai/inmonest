@@ -13,6 +13,7 @@ import JsonLd from '@/components/JsonLd'
 import GestoriaHubConversionFooter from '@/components/GestoriaHubConversionFooter'
 import GestoriaCiudadAgenciasBanner from '@/components/GestoriaCiudadAgenciasBanner'
 import { GESTORIA_BARCELONA_FAQ, gestoriaBarcelonaFaqSchema } from '@/lib/gestoria-barcelona-faq'
+import { CITY_HUB_SEO_OVERRIDES } from '@/lib/seo-city-hub-overrides'
 import {
   buildLegalServiceSchema,
   buildServiceOfferSchema,
@@ -36,11 +37,10 @@ const BASE_URL = 'https://inmonest.com'
 const CIUDAD = 'barcelona'
 const ciudadImage = getCiudadImage(CIUDAD)
 
-const META_DESCRIPTION =
-  'Gestoría inmobiliaria Barcelona para particulares: LAU, arras y venta/compra completa 687 €. Zona tensionada, cédula Generalitat. Sin comisión de agencia. Entrega 48 h.'
+const META_DESCRIPTION = CITY_HUB_SEO_OVERRIDES['/gestoria/barcelona'].description
 
 export const metadata: Metadata = {
-  title: 'Gestoría inmobiliaria para particulares en Barcelona',
+  title: CITY_HUB_SEO_OVERRIDES['/gestoria/barcelona'].title,
   description: META_DESCRIPTION,
   keywords: 'gestoría inmobiliaria barcelona, gestoría para particulares barcelona, comprar piso barcelona sin agencia, vender piso barcelona, contrato arras barcelona, asesoría compra vivienda barcelona',
   alternates: { canonical: `${BASE_URL}/gestoria/barcelona` },

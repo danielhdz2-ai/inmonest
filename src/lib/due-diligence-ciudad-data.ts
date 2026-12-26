@@ -3,6 +3,7 @@ import type { DueDiligenceFaqItem } from './due-diligence-ciudad-faq'
 import { GESTOR_DANIEL_HERNANDEZ } from './gestores-inmonest'
 import { getCiudadImage } from './gestoria-images'
 import { withGestoriaIndexRobots } from './gestoria-indexacion-tier'
+import { SEO_ENHANCE_TITLE } from './seo-landing-enhancement'
 import { CASTELLON_DUE_DILIGENCE } from './ciudad-castellon-configs'
 import { DUE_DILIGENCE_CIUDAD_EXPANSION } from './due-diligence-ciudad-expansion'
 import { GESTORIA_CIUDADES_EXPANSION_SLUGS } from './gestoria-ciudades-expansion'
@@ -896,9 +897,10 @@ export const DUE_DILIGENCE_CIUDADES: Record<string, DueDiligenceCiudadConfig> = 
 
 export function buildDueDiligenceMetadata(config: DueDiligenceCiudadConfig): Metadata {
   const path = `/gestoria/due-diligence-precompra/${config.slug}`
+  const enhance = SEO_ENHANCE_TITLE[path]
   return withGestoriaIndexRobots(path, {
-    title: config.meta.title,
-    description: config.meta.description,
+    title: enhance?.title ?? config.meta.title,
+    description: enhance?.description ?? config.meta.description,
     keywords: config.meta.keywords,
     alternates: {
       canonical: `${BASE_URL}/gestoria/due-diligence-precompra/${config.slug}`,

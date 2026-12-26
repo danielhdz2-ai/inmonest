@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { GESTOR_CARMEN_GUTIERREZ, GESTOR_DANIEL_HERNANDEZ } from './gestores-inmonest'
 import { getCiudadImage } from './gestoria-images'
 import { CASTELLON_LOCAL_COMERCIAL } from './ciudad-castellon-configs'
+import { SEO_ENHANCE_TITLE } from './seo-landing-enhancement'
 
 const BASE_URL = 'https://inmonest.com'
 
@@ -1050,9 +1051,10 @@ export const ALQUILER_LOCAL_COMERCIAL_CIUDADES: Record<string, AlquilerLocalCome
 export function buildAlquilerLocalComercialMetadata(
   config: AlquilerLocalComercialCiudadConfig,
 ): Metadata {
+  const enhance = SEO_ENHANCE_TITLE[`/gestoria/alquiler-local-comercial/${config.slug}`]
   return {
-    title: config.meta.title,
-    description: config.meta.description,
+    title: enhance?.title ?? config.meta.title,
+    description: enhance?.description ?? config.meta.description,
     keywords: config.meta.keywords,
     alternates: {
       canonical: `${BASE_URL}/gestoria/alquiler-local-comercial/${config.slug}`,

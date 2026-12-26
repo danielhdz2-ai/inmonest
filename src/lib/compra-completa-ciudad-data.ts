@@ -3,6 +3,7 @@ import type { DueDiligenceFaqItem } from './due-diligence-ciudad-faq'
 import { GESTOR_DANIEL_HERNANDEZ } from './gestores-inmonest'
 import { getCiudadImage } from './gestoria-images'
 import { withGestoriaIndexRobots } from './gestoria-indexacion-tier'
+import { SEO_ENHANCE_TITLE } from './seo-landing-enhancement'
 import { getPrecioServicio } from './gestoria-catalogo'
 import {
   VENTA_COMPLETA_CIUDADES,
@@ -207,9 +208,10 @@ export const COMPRA_COMPLETA_CIUDADES: Record<string, CompraCompletaCiudadConfig
 
 export function buildCompraCompletaMetadata(config: CompraCompletaCiudadConfig): Metadata {
   const path = `/gestoria/compra-completa-reserva-escritura/${config.slug}`
+  const enhance = SEO_ENHANCE_TITLE[path]
   return withGestoriaIndexRobots(path, {
-    title: config.meta.title,
-    description: config.meta.description,
+    title: enhance?.title ?? config.meta.title,
+    description: enhance?.description ?? config.meta.description,
     keywords: config.meta.keywords,
     alternates: {
       canonical: `${BASE_URL}${path}`,

@@ -119,6 +119,12 @@ export default function CalculadoraAhorroComisiones() {
       porcentajeAhorro,
     })
     setEmailEnviado(false)
+    gtmPush({
+      event: 'calculadora_ahorro_calculate',
+      calculadora: 'ahorro_comisiones',
+      precio_venta_eur: precioVenta,
+      ahorro_eur: Math.round(ahorroTotal),
+    })
   }
 
   const enviarResultado = async () => {

@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Navbar from '@/components/NavbarServer'
 import JsonLd from '@/components/JsonLd'
+import SeoLandingEnhanceBlock from '@/components/SeoLandingEnhanceBlock'
+import { SEO_ENHANCE_TITLE } from '@/lib/seo-landing-enhancement'
 import AgenciasGestoriaContent from '@/app/agencias/gestoria/AgenciasGestoriaContent'
 import {
   AGENCIAS_GESTORIA_CIUDAD_SLUGS,
@@ -29,10 +31,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!ciudad) return {}
 
   const url = gestoriaAgenciasCiudadUrl(ciudad.slug)
+  const enhance = SEO_ENHANCE_TITLE[`/gestoria/${ciudad.slug}/agencias`]
 
   return {
-    title: ciudad.gestoriaAgenciasTitle,
-    description: ciudad.gestoriaAgenciasDescription,
+    title: enhance?.title ?? ciudad.gestoriaAgenciasTitle,
+    description: enhance?.description ?? ciudad.gestoriaAgenciasDescription,
     alternates: { canonical: url },
     keywords: ciudad.gestoriaAgenciasKeywords.join(', '),
     openGraph: {
@@ -63,6 +66,7 @@ export default async function GestoriaCiudadAgenciasPage({ params }: Props) {
 
   return (
     <>
+      <SeoLandingEnhanceBlock path={`/gestoria/${ciudad.slug}/agencias`} />
       <JsonLd
         schema={{
           '@context': 'https://schema.org',

@@ -1,10 +1,10 @@
 'use client'
 
 import { useEffect } from 'react'
-import { trackMarketingLinkClick } from '@/lib/gtm-marketing-cta'
+import { trackMarketingLinkClick, trackPhoneClick } from '@/lib/gtm-marketing-cta'
 
 /**
- * Registra en GTM clics en enlaces Contratar, Solicitar y WhatsApp (delegación).
+ * Registra en GTM clics en enlaces Contratar, Solicitar, WhatsApp y llamadas (delegación).
  * El botón flotante WA dispara su propio wa_click en onClick; evitamos duplicar.
  */
 export default function MarketingCtaClickListener() {
@@ -16,6 +16,12 @@ export default function MarketingCtaClickListener() {
       if (!anchor || !anchor.href) return
 
       const href = anchor.getAttribute('href') || ''
+
+      if (href.startsWith('tel:')) {
+        trackPhoneClick(anchor)
+        return
+      }
+
       const isFloatingWa = anchor.getAttribute('aria-label') === 'Contactar por WhatsApp'
       if (isFloatingWa && href.includes('wa.me')) return
 

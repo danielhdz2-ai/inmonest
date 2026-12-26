@@ -6,6 +6,7 @@ import { GESTORIA_MALAGA_FAQ } from './gestoria-malaga-faq'
 import { GESTORIA_PALMA_FAQ } from './gestoria-palma-faq'
 import { GESTORIA_ZARAGOZA_FAQ } from './gestoria-zaragoza-faq'
 import { CIUDAD_HUBS_NUCLEO } from './gestoria-ciudad-hub-nucleo'
+import { SEO_ENHANCE_TITLE } from './seo-landing-enhancement'
 
 const BASE_URL = 'https://inmonest.com'
 
@@ -352,11 +353,12 @@ export const GESTORIA_HUB_CIUDAD_SLUGS = [
 ] as const
 
 export function buildCiudadHubMetadata(config: CiudadHubConfig): Metadata {
-  const title = `Gestoría Inmobiliaria ${config.nombre} para Particulares | Contratos desde 145€`
+  const enhance = SEO_ENHANCE_TITLE[`/gestoria/${config.slug}`]
+  const title = enhance?.title ?? `Gestoría Inmobiliaria ${config.nombre} para Particulares | Contratos desde 145€`
   const ciudadImage = getCiudadImage(config.slug)
   return {
     title,
-    description: config.metaDescription,
+    description: enhance?.description ?? config.metaDescription,
     keywords: config.keywords,
     alternates: { canonical: `${BASE_URL}/gestoria/${config.slug}` },
     openGraph: {

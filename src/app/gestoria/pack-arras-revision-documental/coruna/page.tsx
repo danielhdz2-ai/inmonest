@@ -1,3 +1,4 @@
+import SeoLandingEnhanceBlock from '@/components/SeoLandingEnhanceBlock'
 import PackArrasDocumentalCiudadLanding from '@/components/PackArrasDocumentalCiudadLanding'
 import {
   PACK_ARRAS_DOCUMENTAL_CIUDADES,
@@ -11,5 +12,10 @@ export const metadata = buildPackArrasDocumentalMetadata(config)
 export const revalidate = 2592000
 
 export default function PackArrasDocumentalCorunaPage() {
-  return <PackArrasDocumentalCiudadLanding config={config} />
+  return (
+    <>
+      <PackArrasDocumentalCiudadLanding config={config} />
+      <SeoLandingEnhanceBlock path="/gestoria/pack-arras-revision-documental/coruna" />
+    </>
+  )
 }

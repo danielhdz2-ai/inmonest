@@ -40,3 +40,13 @@ export function trackMarketingLinkClick(anchor: HTMLAnchorElement) {
     })
   }
 }
+
+/** Clic en tel: (llamada) — evento GA4 `phone_click`. */
+export function trackPhoneClick(anchor: HTMLAnchorElement) {
+  const href = anchor.getAttribute('href') || ''
+  gtmPush({
+    event: 'phone_click',
+    link_url: href,
+    page_path: typeof window !== 'undefined' ? window.location.pathname : '',
+  })
+}

@@ -3,6 +3,7 @@ import type { DueDiligenceFaqItem } from './due-diligence-ciudad-faq'
 import { GESTOR_DANIEL_HERNANDEZ } from './gestores-inmonest'
 import { getCiudadImage } from './gestoria-images'
 import { withGestoriaIndexRobots } from './gestoria-indexacion-tier'
+import { SEO_ENHANCE_TITLE } from './seo-landing-enhancement'
 
 const BASE_URL = 'https://inmonest.com'
 export const VENTA_COMPLETA_PRECIO = 687
@@ -713,9 +714,10 @@ export const VENTA_COMPLETA_CIUDADES: Record<string, VentaCompletaCiudadConfig> 
 
 export function buildVentaCompletaMetadata(config: VentaCompletaCiudadConfig): Metadata {
   const path = `/gestoria/venta-completa-reserva-escritura/${config.slug}`
+  const enhance = SEO_ENHANCE_TITLE[path]
   return withGestoriaIndexRobots(path, {
-    title: config.meta.title,
-    description: config.meta.description,
+    title: enhance?.title ?? config.meta.title,
+    description: enhance?.description ?? config.meta.description,
     keywords: config.meta.keywords,
     alternates: {
       canonical: `${BASE_URL}/gestoria/venta-completa-reserva-escritura/${config.slug}`,

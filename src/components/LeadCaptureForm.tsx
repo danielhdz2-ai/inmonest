@@ -69,6 +69,16 @@ export default function LeadCaptureForm({ serviceKey, price, label }: Props) {
 
   const set = (k: keyof typeof form, v: string) => setForm(p => ({ ...p, [k]: v }))
 
+  // ── Evento GTM: formulario iniciado (al primer campo rellenado) ──────────
+  const [formStarted, setFormStarted] = useState(false)
+  const handleFieldChange = (k: keyof typeof form, v: string) => {
+    if (!formStarted && v.length > 0) {
+      setFormStarted(true)
+      gtmPush({ event: 'form_start', form_id: 'lead_capture', service_key: serviceKey })
+    }
+    set(k, v)
+  }
+
   // Auto-fill from session on mount
   useEffect(() => {
     let cancelled = false
@@ -226,7 +236,7 @@ export default function LeadCaptureForm({ serviceKey, price, label }: Props) {
                   autoComplete="name"
                   placeholder="María García López"
                   value={form.name}
-                  onChange={e => set('name', e.target.value)}
+                  onChange={e => handleFieldChange('name', e.target.value)}
                   disabled={isSending}
                   className={inp}
                 />
@@ -242,7 +252,7 @@ export default function LeadCaptureForm({ serviceKey, price, label }: Props) {
                   autoComplete="email"
                   placeholder="tu@email.com"
                   value={form.email}
-                  onChange={e => set('email', e.target.value)}
+                  onChange={e => handleFieldChange('email', e.target.value)}
                   disabled={isSending}
                   className={inp}
                 />
@@ -259,7 +269,7 @@ export default function LeadCaptureForm({ serviceKey, price, label }: Props) {
                   autoComplete="tel"
                   placeholder="+34 600 000 000"
                   value={form.phone}
-                  onChange={e => set('phone', e.target.value)}
+                  onChange={e => handleFieldChange('phone', e.target.value)}
                   disabled={isSending}
                   className={inp}
                 />
@@ -308,3 +318,4 @@ export default function LeadCaptureForm({ serviceKey, price, label }: Props) {
     </div>
   )
 }
+

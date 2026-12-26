@@ -17,6 +17,7 @@
     "gsc:fetch:queries": "npx tsx scripts/seo/fetch-gsc-performance.ts -- --dimension query",
     "gsc:indexacion": "npx tsx scripts/seo/comprobar-indexacion-gestoria.ts",
     "gsc:resumen-cobertura": "node scripts/seo/resumen-cobertura-gsc.mjs",
+    "gsc:sanear": "npx tsx scripts/seo/gsc-sanear.mts",
     "gsc:indexar:contratos": "npx tsx scripts/seo/iniciar-indexacion-contratos.ts",
     "gsc:urls": "npx tsx scripts/generar-urls-indexar.ts",
     "gsc:export-prioridad": "npx tsx scripts/seo/export-indexacion-prioridad.mjs",

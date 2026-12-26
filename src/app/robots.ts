@@ -58,6 +58,13 @@ export default function robots(): MetadataRoute.Robots {
         disallow: PUBLIC_DISALLOW,
       },
     ],
-    sitemap: `${BASE_URL}/sitemap.xml`,
+    // Sitemap index + 4 sub-sitemaps por tipo (ver docs/seo-indexacion.md)
+    sitemap: [
+      `${BASE_URL}/sitemap.xml`,
+      `${BASE_URL}/sitemap-gestoria.xml`,
+      `${BASE_URL}/sitemap-ciudades.xml`,
+      `${BASE_URL}/sitemap-blog.xml`,
+      `${BASE_URL}/sitemap-estaticas.xml`,
+    ],
   }
 }

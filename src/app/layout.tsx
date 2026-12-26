@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
   // title.template: todas las subpáginas heredan automáticamente "Título | Inmonest"
   title: {
-    default: 'Inmonest | Gestoría inmobiliaria online para particulares',
+    default: 'Inmonest | Gestoría inmobiliaria online desde 145 € en 48 h',
     template: '%s | Inmonest',
   },
   description:
@@ -101,9 +101,9 @@ export const metadata: Metadata = {
 
   // Open Graph — imagen cuando alguien comparte un link
   openGraph: {
-    title: 'Inmonest | Gestoría inmobiliaria online desde 61 € en 48 h',
+    title: 'Inmonest | Gestoría inmobiliaria online para particulares',
     description:
-      'Contrato de alquiler LAU, arras y compraventa entre particulares. Gestores expertos, precio cerrado y panel de cliente.',
+      'Contrato de alquiler LAU, arras y compraventa entre particulares. Gestor asignado, precio cerrado desde 145 € y entrega en 48 h.',
     url: 'https://inmonest.com',
     siteName: 'Inmonest',
     locale: 'es_ES',
