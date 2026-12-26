@@ -2,6 +2,7 @@ import {
   GESTORIA_INDEXAR_PRIORIDAD_ALTA,
   GESTORIA_INDEXAR_PRIORIDAD_MEDIA,
 } from '@/lib/gestoria-indexar-urls'
+import { LANDINGS_POR_CIUDAD } from '@/lib/gestoria-ciudades-inventario'
 
 /**
  * Barrios BCN con landing completa (todas las rutas /barcelona/.../[barrio]).
@@ -51,6 +52,13 @@ export const SITEMAP_LANDING_IDS = new Set([
   'alquiler-temporada',
 ])
 
+/** Rutas /gestoria/servicio/ciudad de landings incluidas en el inventario acotado del sitemap. */
+const SITEMAP_GESTORIA_LANDING_CIUDAD_PATHS = new Set(
+  LANDINGS_POR_CIUDAD.filter((landing) => SITEMAP_LANDING_IDS.has(landing.id)).flatMap((landing) =>
+    landing.ciudades.map((ciudad) => landing.href(ciudad)),
+  ),
+)
+
 const BCN_BARRIO_PREFIX =
   /^\/barcelona\/(contrato-alquiler|contrato-arras|venta-completa|compra-completa|alquiler-temporada|contrato-alquiler-habitacion|pack-arras-comprador|pack-arras-vendedor)\/([^/]+)/
 
@@ -60,12 +68,16 @@ export function shouldIncludeBarcelonaBarrioInSitemap(path: string): boolean {
   return SITEMAP_BCN_BARRIOS.has(match[2])
 }
 
-/** Landings profundas /gestoria/servicio/ciudad solo si están en lista prioridad explícita. */
+/**
+ * Landings profundas /gestoria/servicio/ciudad: lista de prioridad GSC o inventario
+ * explícito (pack-arras, venta/compra completa, etc.). Evita miles de silos no listados.
+ */
 export function shouldIncludeGestoriaDeepPathInSitemap(path: string): boolean {
   if (!path.startsWith('/gestoria/')) return true
   const depth = path.split('/').filter(Boolean).length
   if (depth <= 2) return true
-  return PRIORIDAD_SITEMAP.has(path)
+  if (PRIORIDAD_SITEMAP.has(path)) return true
+  return SITEMAP_GESTORIA_LANDING_CIUDAD_PATHS.has(path)
 }
 
 export function shouldIncludePathInSitemap(path: string): boolean {
