@@ -47,6 +47,18 @@ npm run gsc:audit -- --issue 404
 
 Salida: `scripts/seo/output/gsc-coverage-live-audit.json` y `gsc-coverage-still-broken.csv`.
 
+## Saneamiento cobertura (portal pisos vs gestoría)
+
+Tras cerrar el portal, el informe de **Indexación** sigue listando miles de URLs antiguas. Para ver
+números útiles:
+
+```bash
+# Export desde GSC → guardar scripts/gsc-coverage-urls.csv
+npm run gsc:resumen-cobertura
+```
+
+Guía completa: `docs/seo-sanear-gsc.md`.
+
 ## Indexación gestoría (híbrido)
 
 El informe de cobertura masiva sigue usando export CSV manual de GSC:
