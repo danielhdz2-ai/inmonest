@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import Navbar from '@/components/NavbarServer'
+import SeoLandingEnhanceBlock from '@/components/SeoLandingEnhanceBlock'
+import GestoriaCrossSellServiciosClave from '@/components/GestoriaCrossSellServiciosClave'
 import CiudadHubFaq from '@/components/CiudadHubFaq'
 import GestoriaLandingSeo from '@/components/GestoriaLandingSeo'
 import { gestoriaLandingBreadcrumbs, howToStepsFromCompletaBloques } from '@/lib/gestoria-ciudad-schema'
@@ -226,6 +228,9 @@ export default function CompraCompletaCiudadLanding({ config }: Props) {
           </ul>
         </div>
       </section>
+
+      <SeoLandingEnhanceBlock path={pagePath} />
+      <GestoriaCrossSellServiciosClave exclude={[SERVICIO_SLUG]} />
 
       <CiudadHubFaq
         ciudad={nombre}

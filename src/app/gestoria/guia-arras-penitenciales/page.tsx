@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import GestoriaGuiaPageLayout from '@/components/GestoriaGuiaPageLayout'
+import GestoriaCrossSellServiciosClave from '@/components/GestoriaCrossSellServiciosClave'
 import { RELACIONADOS_ARRAS } from '@/lib/gestoria-relacionados'
 
 const BASE_URL = 'https://inmonest.com'
@@ -452,6 +453,8 @@ export default function GuiaArrasPenitencialesPage() {
               </details>
             </div>
           </section>
+
+          <GestoriaCrossSellServiciosClave exclude={['arras-penitenciales']} />
     </GestoriaGuiaPageLayout>
   )
 }

@@ -21,7 +21,7 @@ export const ALQUILER_TEMPORADA_ENRIQUECIMIENTO: Record<
 > = {
   madrid: {
     meta: {
-      title: 'Contrato alquiler temporal Madrid — meses sin prórroga LAU',
+      title: 'Contrato alquiler temporal Madrid 165 € — meses sin prórroga LAU',
       description:
         'Alquiler por meses en Madrid (mudanza, prácticas, expatriados). Contrato de temporada distinto al LAU habitual. Gestor online, 48h. Evita prórrogas obligatorias mal redactadas.',
       keywords:
@@ -67,7 +67,7 @@ export const ALQUILER_TEMPORADA_ENRIQUECIMIENTO: Record<
 
   barcelona: {
     meta: {
-      title: 'Contrato alquiler temporada Barcelona — estancia acotada sin zona tensionada LAU',
+      title: 'Contrato alquiler temporada Barcelona 165 € — sin LAU largo',
       description:
         'Alquiler temporal en Barcelona (Eixample, Gràcia, periferia). Contrato distinto al LAU de larga duración e índice de referencia. Gestoría Inmonest online.',
       keywords:
@@ -113,7 +113,7 @@ export const ALQUILER_TEMPORADA_ENRIQUECIMIENTO: Record<
 
   valencia: {
     meta: {
-      title: 'Contrato alquiler temporada Valencia — meses en Ruzafa sin prórroga LAU',
+      title: 'Contrato alquiler temporada Valencia 165 € — Ruzafa sin prórroga LAU',
       description:
         'Alquiler por meses en Valencia y litoral. Contrato de temporada para estancias acotadas. AVANT y cédula si luego pasas a LAU. Gestor online 48h.',
       keywords:
@@ -159,7 +159,7 @@ export const ALQUILER_TEMPORADA_ENRIQUECIMIENTO: Record<
 
   sevilla: {
     meta: {
-      title: 'Contrato alquiler temporada Sevilla — estancia acotada en Triana o centro',
+      title: 'Contrato alquiler temporada Sevilla 165 € — Triana o centro',
       description:
         'Alquiler temporal en Sevilla para meses (universidad, feria, mudanza). Contrato distinto al LAU. Precio cerrado, gestor online.',
       keywords: 'contrato alquiler temporada sevilla, alquiler meses sevilla, arrendamiento temporal sevilla',

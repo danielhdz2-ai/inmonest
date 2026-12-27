@@ -7,6 +7,7 @@ import StickyMobileContratoCta from '@/components/StickyMobileContratoCta'
 import { MobileDockSpacer } from '@/components/ui/MobileDockSpacer'
 import { getPrecioServicio } from '@/lib/gestoria-catalogo'
 import GestoriaHomePacks687Section from '@/components/GestoriaHomePacks687Section'
+import GestoriaHomeContratosVentaSection from '@/components/GestoriaHomeContratosVentaSection'
 
 const BASE_URL = 'https://inmonest.com'
 
@@ -280,6 +281,7 @@ export default function GestoriaPage() {
         dangerouslySetInnerHTML={{ __html: breadcrumbSchema }}
       />
       <Navbar />
+      <GestoriaHomeContratosVentaSection />
       <GestoriaHomePacks687Section />
       <GestoriaContent />
       <MobileDockSpacer />

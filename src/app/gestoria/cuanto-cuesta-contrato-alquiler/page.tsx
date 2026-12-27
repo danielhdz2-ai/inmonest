@@ -3,6 +3,7 @@ import Link from 'next/link'
 import GestoriaGuiaPageLayout from '@/components/GestoriaGuiaPageLayout'
 import GestoriaContratoAlquilerStrikeConversion from '@/components/GestoriaContratoAlquilerStrikeConversion'
 import GestoriaServicioFaqAboveFold from '@/components/GestoriaServicioFaqAboveFold'
+import GestoriaCrossSellServiciosClave from '@/components/GestoriaCrossSellServiciosClave'
 import { RELACIONADOS_ALQUILER } from '@/lib/gestoria-relacionados'
 import { gestoriaServicioWhatsAppMessage } from '@/lib/gestoria-contact'
 
@@ -585,6 +586,8 @@ export default function CuantoCuestaContratoAlquilerPage() {
               </details>
             </div>
           </section>
+
+          <GestoriaCrossSellServiciosClave exclude={['contrato-alquiler']} />
 
           {/* Enlaces relacionados */}
           <section className="p-6 bg-gray-50 rounded-xl border border-gray-200">

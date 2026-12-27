@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/NavbarServer'
+import SeoLandingEnhanceBlock from '@/components/SeoLandingEnhanceBlock'
+import GestoriaCrossSellServiciosClave from '@/components/GestoriaCrossSellServiciosClave'
 import CiudadHubFaq from '@/components/CiudadHubFaq'
 import CiudadHubServiciosGrid from '@/components/CiudadHubServiciosGrid'
 import GestoriaLandingSeo from '@/components/GestoriaLandingSeo'
@@ -396,6 +398,9 @@ export default function VentaCompletaCiudadLanding({ config }: VentaCompletaCiud
         phase="contact"
         className="max-w-5xl mx-auto px-4 sm:px-6"
       />
+
+      <SeoLandingEnhanceBlock path={`/gestoria/venta-completa-reserva-escritura/${slug}`} />
+      <GestoriaCrossSellServiciosClave exclude={['venta-completa-reserva-escritura']} />
 
       <CiudadHubFaq
         ciudad={nombre}

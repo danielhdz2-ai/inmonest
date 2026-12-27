@@ -858,4 +858,159 @@ export const SEO_ENHANCE_TITLE: Record<string, SeoEnhanceParams> = {
       },
     ],
   },
+
+  '/gestoria/venta-completa-reserva-escritura/sevilla': {
+    title: 'Vender piso Sevilla sin agencia | 687 € hasta escritura',
+    description:
+      'Ya tienes comprador en Sevilla: arras, documentación andaluza y notaría. 687 € IVA incl., 0 % comisión sobre el precio. Gestor asignado online.',
+    h1: 'Vender en Sevilla entre particulares — 687 € hasta escritura',
+    ciudad: 'Sevilla',
+    intro: [
+      'En Sevilla (Triana, Nervión, Macarena, Los Remedios) la venta entre particulares exige arras bien redactadas, nota simple sin cargas sorpresa y coordinación con notaría.',
+      '687 € precio cerrado: sin comisión del 3-5 % de una agencia sobre el precio del piso.',
+    ],
+    bullets: [
+      { label: 'Precio', text: '687 € IVA incluido frente a miles en comisión de inmobiliaria.' },
+      { label: 'Incluye', text: 'Reserva, arras, revisión documental y acompañamiento hasta escritura.' },
+    ],
+    faqs: [
+      { q: '¿Cuánto cuesta vender sin agencia en Sevilla?', a: '687 € IVA incluido por todo el trámite con gestor, sin % sobre la venta.' },
+      { q: '¿Trabajáis solo si ya tengo comprador?', a: 'Sí. No captamos ni publicamos anuncios; formalizamos la operación que ya tienes cerrada.' },
+    ],
+  },
+
+  '/gestoria/venta-completa-reserva-escritura/santander': {
+    title: 'Vender piso Santander | 687 € sin comisión agencia',
+    description:
+      'Venta entre particulares en Cantabria: contratos, documentación y notaría. 687 € IVA incl. Gestor online en Santander y Cantabria.',
+    h1: 'Vender tu piso en Santander sin comisión de agencia',
+    ciudad: 'Santander',
+    intro: ['687 € hasta escritura cuando ya tienes comprador en Santander o Cantabria.'],
+    bullets: [{ label: 'Precio cerrado', text: '687 € IVA incluido, 0 % sobre el precio de venta.' }],
+    faqs: [
+      { q: '¿Cuánto cuesta?', a: '687 € IVA incluido por el servicio completo hasta escritura.' },
+    ],
+  },
+
+  '/gestoria/compra-completa-reserva-escritura/valencia': {
+    title: 'Comprar piso Valencia sin agencia | 687 € con gestor',
+    description:
+      'Compras de particular en Valencia: due diligence, arras e hipoteca hasta escritura. 687 € IVA incl., sin comisión de captación.',
+    h1: 'Comprar en Valencia entre particulares — gestor hasta escritura',
+    ciudad: 'Valencia',
+    intro: ['Revisión documental, arras con cláusula de hipoteca y coordinación notarial en la Comunitat Valenciana.'],
+    bullets: [{ label: '687 €', text: 'Precio cerrado frente a comisión de agencia al comprador o vendedor.' }],
+    faqs: [
+      { q: '¿Incluye revisión del piso antes de arras?', a: 'Sí. Due diligence y contratos dentro del pack de 687 €.' },
+    ],
+  },
+
+  '/gestoria/compra-completa-reserva-escritura/sevilla': {
+    title: 'Comprar piso Sevilla particular | 687 € hasta escritura',
+    description:
+      'Compraventa entre particulares en Sevilla con gestor: documentación, arras y notaría. 687 € IVA incl.',
+    h1: 'Comprar en Sevilla de particular con gestor inmobiliario',
+    ciudad: 'Sevilla',
+    intro: ['Formalizamos la compra que ya has negociado, con revisión previa a la señal.'],
+    bullets: [],
+    faqs: [{ q: '¿Precio?', a: '687 € IVA incluido, sin comisión sobre el precio del inmueble.' }],
+  },
+
+  '/gestoria/venta-completa-reserva-escritura': {
+    title: 'Vender piso sin agencia 687 € | Hasta escritura',
+    description:
+      'Venta integral entre particulares en España: arras, documentación y notaría. 687 € IVA incl., 0 % comisión. Contrata o WhatsApp.',
+    h1: 'Vender sin comisión de agencia hasta escritura',
+    intro: ['Para vendedores que ya tienen comprador. Gestor asignado, precio cerrado.'],
+    bullets: [{ label: '687 €', text: 'Frente al 3-5 % de comisión inmobiliaria.' }],
+    faqs: [{ q: '¿Publicáis anuncios?', a: 'No. Solo gestoría y contratos de la operación acordada.' }],
+  },
+
+  '/gestoria/compra-completa-reserva-escritura': {
+    title: 'Comprar piso sin agencia 687 € | Gestor hasta escritura',
+    description:
+      'Compra integral de particular: revisión, arras e hipoteca hasta notaría. 687 € IVA incl. Toda España.',
+    h1: 'Comprar de particular con gestor hasta escritura',
+    intro: ['Due diligence, arras y acompañamiento notarial en un solo precio.'],
+    bullets: [],
+    faqs: [{ q: '¿Cuánto cuesta?', a: '687 € IVA incluido, sin comisión de captación.' }],
+  },
+
+  '/gestoria/contrato-alquiler': {
+    title: 'Contrato alquiler LAU 145 € | Ley Vivienda 2026 · 48 h',
+    description:
+      'Contrato de alquiler larga duración redactado por gestor. 145 € IVA incl., inventario, fianza y entrega 48 h. Contratar o WhatsApp.',
+    h1: 'Contrato de alquiler LAU — vivienda habitual',
+    intro: ['Vivienda habitual con prórrogas LAU. Gestor asignado en toda España.'],
+    bullets: [{ label: '145 €', text: 'IVA incluido, sin comisión sobre la renta.' }],
+    faqs: [
+      { q: '¿Cuánto cuesta el contrato LAU?', a: '145 € IVA incluido con entrega orientativa en 48 h.' },
+      { q: '¿Temporada o LAU?', a: 'Este servicio es alquiler de larga duración (LAU). Para meses acotados, alquiler temporada 165 €.' },
+    ],
+  },
+
+  '/gestoria/alquiler-temporada': {
+    title: 'Contrato alquiler temporada 165 € | Sin prórroga LAU',
+    description:
+      'Alquiler temporal con causa acreditada. 165 € IVA incl., gestor en 48 h. Estudiantes, obra o traslado laboral. España.',
+    h1: 'Contrato de alquiler por temporada',
+    intro: ['Fuera del régimen de vivienda habitual cuando la causa es real y documentada.'],
+    bullets: [],
+    faqs: [
+      { q: '¿Precio?', a: '165 € IVA incluido.' },
+      { q: '¿Diferencia con LAU?', a: 'La temporada no genera prórroga de 5 años si está bien redactada.' },
+    ],
+  },
+
+  '/gestoria/pack-arras-revision-documental': {
+    title: 'Pack Arras Plus comprador 450 € | Arras + documentos',
+    description:
+      'Arras penitenciales y revisión documental completa para compradores. 450 € IVA incl. Informe 3-5 días. España.',
+    h1: 'Pack Arras Plus para compradores',
+    intro: ['Señal segura + auditoría de comunidad, ITE, nota simple y cargas.'],
+    bullets: [{ label: '450 €', text: 'Mejor precio que arras + due diligence por separado.' }],
+    faqs: [{ q: '¿Para quién?', a: 'Compradores entre particulares antes de entregar la señal definitiva.' }],
+  },
+
+  '/gestoria/pack-arras-plus-vendedor': {
+    title: 'Pack Arras Plus vendedor 450 € | Arras + papeles escritura',
+    description:
+      'Arras a favor del vendedor y checklist documental hasta notaría. 450 € IVA incl. Gestor online.',
+    h1: 'Pack Arras Plus para vendedores',
+    intro: ['Recopilación y revisión de documentos que el comprador pedirá antes de escriturar.'],
+    bullets: [],
+    faqs: [{ q: '¿Precio?', a: '450 € IVA incluido.' }],
+  },
+
+  '/gestoria/arras-penitenciales': {
+    title: 'Arras penitenciales 145 € | Contrato en 48 h',
+    description:
+      'Contrato de arras entre particulares con nota simple revisada. 145 € IVA incl. Contratar online o WhatsApp.',
+    h1: 'Contrato de arras penitenciales',
+    intro: ['La modalidad más usada en compraventa entre particulares en España.'],
+    bullets: [],
+    faqs: [{ q: '¿Cuánto cuesta?', a: '145 € IVA incluido.' }],
+  },
+
+  '/gestoria/pack-arras-plus-vendedor/madrid': {
+    title: 'Pack Arras vendedor Madrid 450 € | Documentación + arras',
+    description:
+      'Vendes en Madrid de particular: arras y revisión documental para el comprador. 450 € IVA incl.',
+    h1: 'Pack Arras Plus vendedor en Madrid',
+    ciudad: 'Madrid',
+    intro: [],
+    bullets: [],
+    faqs: [{ q: '¿Precio?', a: '450 € IVA incluido.' }],
+  },
+
+  '/gestoria/pack-arras-revision-documental/madrid': {
+    title: 'Pack Arras comprador Madrid 450 € | Arras + informe',
+    description:
+      'Compras en Madrid: arras penitenciales y due diligence en un pack. 450 € IVA incl.',
+    h1: 'Pack Arras Plus comprador en Madrid',
+    ciudad: 'Madrid',
+    intro: [],
+    bullets: [],
+    faqs: [{ q: '¿Precio en Madrid?', a: '450 € IVA incluido, arras + informe documental.' }],
+  },
 }

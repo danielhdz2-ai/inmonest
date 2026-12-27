@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import SeoLandingEnhanceBlock from '@/components/SeoLandingEnhanceBlock'
+import GestoriaCrossSellServiciosClave from '@/components/GestoriaCrossSellServiciosClave'
 import { SEO_ENHANCE_TITLE } from '@/lib/seo-landing-enhancement'
 import Link from 'next/link'
 import Navbar from '@/components/NavbarServer'
 import WhatsAppButton from '@/components/WhatsAppButton'
+import StickyMobileContratoCta from '@/components/StickyMobileContratoCta'
+import { MobileDockSpacer } from '@/components/ui/MobileDockSpacer'
 import GestoriaHeroFullBleed from '@/components/GestoriaHeroFullBleed'
 import { GestoriaImageBanner, GestoriaCtaBanner } from '@/components/ui/GestoriaImageBanner'
 import { getServicioImages } from '@/lib/gestoria-images'
@@ -892,7 +895,11 @@ export async function generateMetadata({
   const seoTitle =
     servicio === 'contrato-alquiler'
       ? `Contrato de Alquiler LAU 【${data.precio}€】 Ley Vivienda 2026 · Entrega 48h`
-      : servicio === 'pack-arras-revision-documental'
+      : servicio === 'arras-penitenciales'
+        ? `Contrato arras penitenciales 【${data.precio}€】 · 48h · Entre particulares`
+        : servicio === 'alquiler-temporada'
+          ? `Contrato alquiler temporada 【${data.precio}€】 · Causa LAU · 48h`
+          : servicio === 'pack-arras-revision-documental'
         ? `Pack Arras Plus Comprador 【${data.precio}€】 Arras + Revisión Documental`
         : servicio === 'pack-arras-plus-vendedor'
           ? `Pack Arras Plus Vendedor 【${data.precio}€】 Arras + Documentación para Escritura`
@@ -909,8 +916,12 @@ export async function generateMetadata({
                     : `${data.nombre} — Gestoría inmobiliaria`
   const seoDescription =
     servicio === 'contrato-alquiler'
-      ? `Contrato alquiler LAU por gestoría inmobiliaria online. ${data.precio}€ IVA incl., Ley Vivienda 2026, entrega 48 h. PDF firmable — toda España.`
-      : servicio === 'pack-arras-revision-documental'
+      ? `Contrato alquiler LAU por gestoría inmobiliaria online. ${data.precio}€ IVA incl., Ley Vivienda 2026, entrega 48 h. Contrata online o WhatsApp — toda España.`
+      : servicio === 'arras-penitenciales'
+        ? `Arras penitenciales redactadas por gestor: ${data.precio}€ IVA incl., nota simple revisada, entrega 48 h. Contrata o escribe por WhatsApp.`
+        : servicio === 'alquiler-temporada'
+          ? `Alquiler por temporada con causa acreditada. ${data.precio}€ IVA incl., sin prórroga LAU automática. Gestor asignado · 48 h · WhatsApp.`
+          : servicio === 'pack-arras-revision-documental'
         ? `Arras penitenciales + revisión documental completa para compradores entre particulares. ${data.precio}€ IVA incl. Informe en 3-5 días.`
         : servicio === 'pack-arras-plus-vendedor'
           ? `Arras penitenciales + recopilación y análisis documental para vendedores particulares. ${data.precio}€ IVA incl. Informe en 3-5 días.`
@@ -1170,8 +1181,16 @@ export default async function ServicioGestoriaPage({
               <GestoriaContratarCtaPair
                 variant="stack"
                 primaryHref={`/gestoria/solicitar/${servicio}`}
-                primaryLabel={`Solicitar ahora — ${data.precio} €`}
+                primaryLabel={`Contratar — ${data.precio} €`}
               />
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full text-center border border-emerald-500/60 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold py-2.5 px-4 rounded-xl transition-colors text-sm"
+              >
+                WhatsApp — gestor en 24 h
+              </a>
               <Link
                 href="#gestor-daniel"
                 className="block w-full text-center border border-gold-500 text-gold-600 hover:bg-cream-100 font-medium py-2.5 px-4 rounded-xl transition-colors text-sm"
@@ -1325,6 +1344,8 @@ export default async function ServicioGestoriaPage({
           </div>
         </section>
 
+        <GestoriaCrossSellServiciosClave exclude={[servicio]} className="my-10 rounded-2xl border border-gold-200" />
+
         <GestoriaLandingExtras
           servicio={servicio}
           servicioNombre={data.nombre}
@@ -1351,6 +1372,21 @@ export default async function ServicioGestoriaPage({
           imagePosition={visuals.imagePosition}
         />
       </div>
+      <MobileDockSpacer />
+      <StickyMobileContratoCta
+        ciudad="España"
+        ciudadSlug="gestoria"
+        servicio={
+          alquilerVariant
+            ? 'alquiler'
+            : arrasVariant
+              ? 'arras'
+              : dueDiligencePack
+                ? 'due-diligence'
+                : 'gestoria'
+        }
+        whatsappMessage={waMessage}
+      />
     </>
   )
 }
