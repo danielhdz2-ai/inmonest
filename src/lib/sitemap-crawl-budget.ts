@@ -1,8 +1,5 @@
-import {
-  GESTORIA_INDEXAR_PRIORIDAD_ALTA,
-  GESTORIA_INDEXAR_PRIORIDAD_MEDIA,
-} from '@/lib/gestoria-indexar-urls'
 import { LANDINGS_POR_CIUDAD } from '@/lib/gestoria-ciudades-inventario'
+import { getGestoriaUrlsParaIndexar } from '@/lib/gestoria-indexar-urls'
 
 /**
  * Barrios BCN con landing completa (todas las rutas /barcelona/.../[barrio]).
@@ -35,29 +32,22 @@ export const SITEMAP_BCN_BARRIOS = new Set([
   'vila-olimpica',
 ])
 
-const PRIORIDAD_SITEMAP = new Set([
-  ...GESTORIA_INDEXAR_PRIORIDAD_ALTA,
-  ...GESTORIA_INDEXAR_PRIORIDAD_MEDIA,
-])
+/** Todas las landings comerciales por ciudad (arras, LAU, temporada, packs, etc.). */
+export const SITEMAP_LANDING_IDS = new Set(LANDINGS_POR_CIUDAD.map((landing) => landing.id))
 
-/** IDs de LANDINGS_POR_CIUDAD que entran en sitemap (sin silos noindex ni cola infinita). */
-export const SITEMAP_LANDING_IDS = new Set([
-  'contrato-arras',
-  'contrato-alquiler',
-  'contratos-inmobiliarios',
-  'gestoria-hub',
-  'venta-completa',
-  'compra-completa',
-  'pack-arras-documental',
-  'alquiler-temporada',
-])
+/**
+ * Rutas de marketing gestoría/contratos que deben indexarse (sitemap + sin noindex).
+ * Fuente única: inventario de landings + lista de URLs gestoría para GSC.
+ */
+function buildIndexableMarketingPaths(): Set<string> {
+  const paths = new Set<string>([
+    ...getGestoriaUrlsParaIndexar(),
+    ...LANDINGS_POR_CIUDAD.flatMap((landing) => landing.ciudades.map((c) => landing.href(c))),
+  ])
+  return paths
+}
 
-/** Rutas /gestoria/servicio/ciudad de landings incluidas en el inventario acotado del sitemap. */
-const SITEMAP_GESTORIA_LANDING_CIUDAD_PATHS = new Set(
-  LANDINGS_POR_CIUDAD.filter((landing) => SITEMAP_LANDING_IDS.has(landing.id)).flatMap((landing) =>
-    landing.ciudades.map((ciudad) => landing.href(ciudad)),
-  ),
-)
+const INDEXABLE_MARKETING_PATHS = buildIndexableMarketingPaths()
 
 const BCN_BARRIO_PREFIX =
   /^\/barcelona\/(contrato-alquiler|contrato-arras|venta-completa|compra-completa|alquiler-temporada|contrato-alquiler-habitacion|pack-arras-comprador|pack-arras-vendedor)\/([^/]+)/
@@ -69,21 +59,27 @@ export function shouldIncludeBarcelonaBarrioInSitemap(path: string): boolean {
 }
 
 /**
- * Landings profundas /gestoria/servicio/ciudad: lista de prioridad GSC o inventario
- * explícito (pack-arras, venta/compra completa, etc.). Evita miles de silos no listados.
+ * Landings /gestoria/servicio/ciudad y rutas del inventario comercial.
  */
 export function shouldIncludeGestoriaDeepPathInSitemap(path: string): boolean {
   if (!path.startsWith('/gestoria/')) return true
   const depth = path.split('/').filter(Boolean).length
   if (depth <= 2) return true
-  if (PRIORIDAD_SITEMAP.has(path)) return true
-  return SITEMAP_GESTORIA_LANDING_CIUDAD_PATHS.has(path)
+  return INDEXABLE_MARKETING_PATHS.has(path)
 }
 
 export function shouldIncludePathInSitemap(path: string): boolean {
   if (!shouldIncludeBarcelonaBarrioInSitemap(path)) return false
-  if (!shouldIncludeGestoriaDeepPathInSitemap(path)) return false
-  return true
+  if (INDEXABLE_MARKETING_PATHS.has(path)) return true
+  if (!path.startsWith('/gestoria/')) return true
+  const depth = path.split('/').filter(Boolean).length
+  if (depth <= 2) return true
+  return false
+}
+
+/** Comprueba que una ruta de landing comercial está en la lista blanca de indexación. */
+export function isGestoriaLandingPathIndexable(path: string): boolean {
+  return INDEXABLE_MARKETING_PATHS.has(path)
 }
 
 /** Pregenera en build todos los barrios con contenido (evita 404 con dynamicParams: false). */

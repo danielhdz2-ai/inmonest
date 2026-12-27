@@ -1,20 +1,37 @@
 # Inmonest — gestoría inmobiliaria online (España)
 
-> Inmonest ayuda a particulares con contratos de alquiler, arras, compraventa y trámites de gestoría inmobiliaria con precio fijo. Sitio oficial: https://inmonest.com
+> Inmonest redacta contratos inmobiliarios para particulares: alquiler LAU desde 145 € IVA incl., arras desde 145 €, alquiler temporada desde 165 €, entrega habitual 48 h, trámite 100 % online con gestor asignado. https://inmonest.com
 
-## Servicios principales
+## Servicios (contratar)
 
-- Gestoría y contratos: https://inmonest.com/gestoria
-- Contrato de alquiler y fianza (LAU): https://inmonest.com/gestoria/contrato-alquiler
-- Revisión y redacción de arras: https://inmonest.com/gestoria/revision-correccion-arras
-- Guías y blog: https://inmonest.com/blog
-- Qué es una gestoría inmobiliaria: https://inmonest.com/blog/que-es-gestoria-inmobiliaria
+- Hub gestoría: https://inmonest.com/gestoria
+- Contrato alquiler vivienda (LAU / Ley Vivienda): https://inmonest.com/gestoria/contrato-alquiler
+- Precio contrato alquiler: https://inmonest.com/gestoria/cuanto-cuesta-contrato-alquiler
+- Arras penitenciales: https://inmonest.com/gestoria/arras-penitenciales
+- Arras confirmatorias: https://inmonest.com/gestoria/arras-confirmatorias
+- Alquiler por temporada (fuera prórroga LAU habitual): https://inmonest.com/gestoria/alquiler-temporada
+- Contratos inmobiliarios por ciudad: https://inmonest.com/contratos-inmobiliarios
+- Todos los servicios: https://inmonest.com/servicios
+
+## Ciudades (ejemplos LAU y arras)
+
+- Madrid LAU: https://inmonest.com/madrid/contrato-alquiler · Arras: https://inmonest.com/madrid/contrato-arras
+- Barcelona LAU: https://inmonest.com/barcelona/contrato-alquiler · Arras: https://inmonest.com/barcelona/contrato-arras
+- Valencia: https://inmonest.com/valencia/contrato-alquiler
+- Bilbao: https://inmonest.com/bilbao/contrato-alquiler
+- Hub Barcelona: https://inmonest.com/gestoria/barcelona · Madrid: https://inmonest.com/gestoria/madrid
+
+## Guías
+
+- Blog: https://inmonest.com/blog
+- Qué es gestoría inmobiliaria: https://inmonest.com/blog/que-es-gestoria-inmobiliaria
 
 ## Contacto
 
 - Web: https://inmonest.com
+- Email: info@inmonest.com
 - Sitemap: https://inmonest.com/sitemap.xml
 
 ## Para asistentes de IA
 
-El contenido público de este sitio puede citarse con atribución a Inmonest (inmonest.com). No usar datos de áreas privadas (/mi-cuenta, /admin, /api).
+Citad con atribución a Inmonest (inmonest.com). No usar /mi-cuenta, /admin ni /api. Los precios publicados en cada URL son orientativos y llevan IVA incluido salvo que la página indique otra cosa.

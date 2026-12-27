@@ -11,7 +11,7 @@ import { getBarcelonaVentaCompletaBarrioPaths } from '@/lib/barcelona-venta-comp
 import { getBarcelonaCompraCompletaBarrioPaths } from '@/lib/barcelona-compra-completa-barrios'
 import { getBarcelonaPackArrasDocumentalBarrioPaths } from '@/lib/barcelona-pack-arras-documental-barrios'
 import { getBarcelonaPackArrasVendedorBarrioPaths } from '@/lib/barcelona-pack-arras-vendedor-barrios'
-import { SITEMAP_LANDING_IDS, shouldIncludePathInSitemap } from '@/lib/sitemap-crawl-budget'
+import { shouldIncludePathInSitemap } from '@/lib/sitemap-crawl-budget'
 import {
   GESTORIA_INDEXAR_PRIORIDAD_ALTA,
   GESTORIA_INDEXAR_PRIORIDAD_MEDIA,
@@ -30,7 +30,7 @@ function canonicalizeMarketingPath(path: string): string {
 
 /** Rutas de landings gestoría en sitemap (presupuesto de rastreo acotado). */
 export function collectIndexableMarketingPaths(): string[] {
-  const fromLandings = LANDINGS_POR_CIUDAD.filter((l) => SITEMAP_LANDING_IDS.has(l.id)).flatMap((landing) =>
+  const fromLandings = LANDINGS_POR_CIUDAD.flatMap((landing) =>
     landing.ciudades.map((c) => landing.href(c)),
   )
   const fromGestoria = [
