@@ -11,7 +11,10 @@ import GestoriaAlquilerModulosCompletos, {
 } from '@/components/GestoriaAlquilerModulosCompletos'
 import GestoriaCiudadServiciosYPanel from '@/components/GestoriaCiudadServiciosYPanel'
 import { getCiudadImage } from '@/lib/gestoria-images'
-import { getContratoAlquilerBarrioHref } from '@/lib/barcelona-barrio-portal-links'
+import {
+  getContratoAlquilerBarrioHref,
+  getContratoArrasBarrioHref,
+} from '@/lib/barcelona-barrio-portal-links'
 import {
   getPortalLandingIntro,
   getPortalLandingLeadConfig,
@@ -54,6 +57,7 @@ const VARIANT_PATH: Partial<Record<PortalLandingVariant, string>> = {
   pisos: 'pisos',
   'alquiler-sin-agencia': 'alquiler-sin-agencia',
   'vender-piso': 'vender-piso',
+  'comprar-piso-sin-agencia': 'comprar-piso-sin-agencia',
   'pisos-sin-comision': 'pisos-particulares-sin-comision',
 }
 
@@ -116,7 +120,9 @@ export default function ParticularesGestoriaCiudadLanding({
           ? `Alquiler sin agencia en ${nombre}`
           : variant === 'vender-piso'
             ? `Vender piso en ${nombre} sin comisión`
-            : variant === 'pisos-sin-comision'
+            : variant === 'comprar-piso-sin-agencia'
+              ? `Comprar piso en ${nombre} sin agencia`
+              : variant === 'pisos-sin-comision'
               ? `Pisos de particulares en ${nombre}`
               : `Alquiler entre particulares en ${nombre}`
 
@@ -126,7 +132,9 @@ export default function ParticularesGestoriaCiudadLanding({
       ? 'sin portal, con gestoría online'
       : variant === 'vender-piso'
         ? 'arras, venta integral y gestoría'
-        : variant === 'alquiler-sin-agencia'
+        : variant === 'comprar-piso-sin-agencia'
+          ? 'due diligence, arras y compra integral'
+          : variant === 'alquiler-sin-agencia'
           ? 'contrato LAU, temporada y habitación'
           : 'con contrato LAU blindado'
 
@@ -232,7 +240,9 @@ export default function ParticularesGestoriaCiudadLanding({
             >
               {variant === 'vender-piso'
                 ? `Solicitar arras — ${precioLabel('arras-penitenciales')}`
-                : `Solicitar contrato alquiler — ${lauPrecio}`}
+                : variant === 'comprar-piso-sin-agencia'
+                  ? `Ayuda en la compra — ${precioLabel('ayuda-en-la-compra')}`
+                  : `Solicitar contrato alquiler — ${lauPrecio}`}
             </Link>
             <a
               href={waHref}
@@ -242,12 +252,28 @@ export default function ParticularesGestoriaCiudadLanding({
             >
               WhatsApp — gestor en 24 h
             </a>
-            <Link
-              href={contratoHref}
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
-            >
-              Guía contrato alquiler · {nombre}
-            </Link>
+            {variant === 'comprar-piso-sin-agencia' ? (
+              <Link
+                href="/gestoria/compra-completa-reserva-escritura"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
+              >
+                Compra integral · {precioLabel('compra-completa-reserva-escritura')}
+              </Link>
+            ) : variant !== 'vender-piso' ? (
+              <Link
+                href={contratoHref}
+                className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
+              >
+                Guía contrato alquiler · {nombre}
+              </Link>
+            ) : (
+              <Link
+                href={`/${ciudad}/contrato-arras`}
+                className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
+              >
+                Contrato arras · {nombre}
+              </Link>
+            )}
             {ciudad === 'barcelona' && (
               <Link
                 href="/gestoria/barcelona"
@@ -295,7 +321,8 @@ export default function ParticularesGestoriaCiudadLanding({
 
       {ciudad === 'barcelona' && <BarcelonaConversionStrip variant="portal" />}
 
-      {mercado && (variant === 'pisos' || variant === 'vender-piso') && (
+      {mercado &&
+        (variant === 'pisos' || variant === 'vender-piso' || variant === 'comprar-piso-sin-agencia') && (
         <section className="max-w-4xl mx-auto px-4 py-10">
           <PageHeroImage
             src={heroImage.src}
@@ -346,14 +373,19 @@ export default function ParticularesGestoriaCiudadLanding({
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-xl font-bold text-gray-900 mb-6">Barrios de referencia en {nombre}</h2>
           <p className="text-sm text-gray-500 mb-4 max-w-2xl">
-            Contexto de mercado para tu contrato (no enlaces a anuncios). En Barcelona también tenemos guías LAU
-            por barrio.
+            {variant === 'comprar-piso-sin-agencia' || variant === 'vender-piso'
+              ? 'Contexto de mercado para tu compraventa (no anuncios). En Barcelona tenemos arras y packs por barrio.'
+              : 'Contexto de mercado para tu contrato (no enlaces a anuncios). En Barcelona también tenemos guías LAU por barrio.'}
           </p>
           <div className="flex flex-wrap gap-3">
             {barrios.map((barrio) => (
               <Link
                 key={barrio}
-                href={getContratoAlquilerBarrioHref(ciudad, barrio)}
+                href={
+                  variant === 'comprar-piso-sin-agencia' || variant === 'vender-piso'
+                    ? getContratoArrasBarrioHref(ciudad, barrio)
+                    : getContratoAlquilerBarrioHref(ciudad, barrio)
+                }
                 className="bg-white border border-gray-200 hover:border-gold-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-gold-700 transition-colors"
               >
                 {barrio}
@@ -365,14 +397,35 @@ export default function ParticularesGestoriaCiudadLanding({
 
       <section className="bg-white py-14">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-gray max-w-none">
-          <h2>Cómo pasar de “particular” a contrato firmado</h2>
+          <h2>
+            {variant === 'comprar-piso-sin-agencia'
+              ? 'Cómo comprar entre particulares con respaldo jurídico'
+              : variant === 'vender-piso'
+                ? 'Cómo vender entre particulares con respaldo jurídico'
+                : 'Cómo pasar de “particular” a contrato firmado'}
+          </h2>
           <ol className="space-y-3 not-prose">
-            {[
-              'Encuentras piso o inquilino por tu cuenta (Idealista, boca a boca, etc.).',
-              'Solicitas el contrato LAU en Inmonest con los datos del inmueble y las partes.',
-              'Un gestor redacta el PDF en 48 h; una ronda de cambios incluida.',
-              'Firmáis con la tranquilidad de un documento adaptado a LAU y Ley de Vivienda.',
-            ].map((step, i) => (
+            {(variant === 'comprar-piso-sin-agencia'
+              ? [
+                  'Encuentras piso y negocias precio sin comisión de agencia.',
+                  'Contratas ayuda en la compra o pack due diligence antes de firmar arras.',
+                  'Revisamos nota simple, cargas y documentación urbanística.',
+                  'Acompañamiento hasta arras y, si lo necesitas, servicio de compra integral hasta escritura.',
+                ]
+              : variant === 'vender-piso'
+                ? [
+                    'Encuentras comprador por tu cuenta y acordáis precio y plazos.',
+                    'Formalizas reserva y arras con contratos redactados por gestoría.',
+                    'Preparamos documentación de vendedor (nota simple, ITE, etc.).',
+                    'Coordinamos camino a escritura con venta integral si lo necesitas.',
+                  ]
+                : [
+                    'Encuentras piso o inquilino por tu cuenta (Idealista, boca a boca, etc.).',
+                    'Solicitas el contrato LAU en Inmonest con los datos del inmueble y las partes.',
+                    'Un gestor redacta el PDF en 48 h; una ronda de cambios incluida.',
+                    'Firmáis con la tranquilidad de un documento adaptado a LAU y Ley de Vivienda.',
+                  ]
+            ).map((step, i) => (
               <li key={step} className="flex gap-3 text-gray-600 text-sm leading-relaxed">
                 <span className="flex-shrink-0 w-7 h-7 rounded-full bg-gold-500 text-white text-xs font-bold flex items-center justify-center">
                   {i + 1}
@@ -417,12 +470,18 @@ export default function ParticularesGestoriaCiudadLanding({
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
-              {variant === 'vender-piso' ? `Arras y venta en ${nombre}` : `Contrato LAU en ${nombre}`}
+              {variant === 'vender-piso'
+                ? `Arras y venta en ${nombre}`
+                : variant === 'comprar-piso-sin-agencia'
+                  ? `Comprar en ${nombre} con gestoría`
+                  : `Contrato LAU en ${nombre}`}
             </h2>
             <p className="text-white/60 text-sm max-w-lg mx-auto">
               {variant === 'vender-piso'
                 ? `${precioLabel('arras-penitenciales')} IVA incl. · Gestor experto · Trámite online`
-                : `${lauPrecio} IVA incluido · Gestor experto · Entrega en 48 h`}
+                : variant === 'comprar-piso-sin-agencia'
+                  ? `${precioLabel('ayuda-en-la-compra')} · Due diligence y compra integral disponibles`
+                  : `${lauPrecio} IVA incluido · Gestor experto · Entrega en 48 h`}
             </p>
           </div>
           <LeadCaptureForm
@@ -446,6 +505,8 @@ export default function ParticularesGestoriaCiudadLanding({
                 : [{ href: '/gestoria/alquiler-temporada', t: 'Alquiler temporada', d: 'Estancia temporal' }]),
               { href: `/${ciudad}/contrato-arras`, t: 'Contrato arras', d: 'Compraventa' },
               { href: `/${ciudad}/vender-piso`, t: 'Vender piso', d: 'Gestoría vendedor' },
+              { href: `/${ciudad}/comprar-piso-sin-agencia`, t: 'Comprar sin agencia', d: 'Ayuda compra y arras' },
+              { href: `/${ciudad}/arras-confirmatorias`, t: 'Arras confirmatorias', d: 'Contrato vinculante' },
             ].map((s) => (
               <Link
                 key={s.href}

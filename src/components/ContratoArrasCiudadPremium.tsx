@@ -26,21 +26,44 @@ import {
   gestoriaLandingHeroLead,
 } from '@/lib/gestoria-alquiler-landing-copy'
 
-export default function ContratoArrasCiudadPremium({ config }: { config: ContratoArrasPremiumConfig }) {
+type ArrasLandingVariant = 'penitenciales' | 'confirmatorias'
+
+export default function ContratoArrasCiudadPremium({
+  config,
+  arrasVariant = 'penitenciales',
+}: {
+  config: ContratoArrasPremiumConfig
+  arrasVariant?: ArrasLandingVariant
+}) {
   const precio = CONTRATO_ARRAS_PREMIUM_PRECIO
-  const solicitarHref = '/gestoria/solicitar/arras-penitenciales'
+  const isConfirmatorias = arrasVariant === 'confirmatorias'
+  const servicioSlug = isConfirmatorias ? 'arras-confirmatorias' : 'arras-penitenciales'
+  const solicitarHref = `/gestoria/solicitar/${servicioSlug}`
+  const pagePath = isConfirmatorias
+    ? `/${config.slug}/arras-confirmatorias`
+    : `/${config.slug}/contrato-arras`
+  const servicioNombre = isConfirmatorias
+    ? 'Contrato de arras confirmatorias'
+    : 'Contrato de arras penitenciales'
+  const breadcrumbLabel = isConfirmatorias
+    ? `Arras confirmatorias ${config.nombre}`
+    : `Arras en ${config.nombre}`
 
   return (
     <>
       <GestoriaLandingSeo
-        pagePath={`/${config.slug}/contrato-arras`}
-        pageTitle={`Contrato de arras en ${config.nombre}`}
+        pagePath={pagePath}
+        pageTitle={
+          isConfirmatorias
+            ? `Arras confirmatorias en ${config.nombre}`
+            : `Contrato de arras en ${config.nombre}`
+        }
         description={config.schema.serviceDescription}
-        servicioNombre="Contrato de arras penitenciales"
+        servicioNombre={servicioNombre}
         ciudadNombre={config.nombre}
         precioEuros={Number(precio)}
         faqs={config.faqs}
-        breadcrumbs={gestoriaLandingBreadcrumbs({ name: `Arras en ${config.nombre}` })}
+        breadcrumbs={gestoriaLandingBreadcrumbs({ name: breadcrumbLabel })}
       />
       <Navbar />
 
@@ -69,7 +92,7 @@ export default function ContratoArrasCiudadPremium({ config }: { config: Contrat
           </nav>
 
           <span className="inline-block bg-gold-500 text-[#3d2a05] text-xs font-bold px-3 py-1 rounded-full mb-3 w-fit">
-            {config.badgeLine}
+            {isConfirmatorias ? 'Arras confirmatorias · compraventa vinculante' : config.badgeLine}
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3 max-w-2xl leading-tight">
             {gestoriaLandingHeroH1('arras', config.nombre, config.slug)}
@@ -200,7 +223,7 @@ export default function ContratoArrasCiudadPremium({ config }: { config: Contrat
       </div>
 
       <GestoriaArrasModulosCompletos
-        variant="penitenciales"
+        variant={arrasVariant}
         ciudadNombre={config.nombre}
         ciudadSlug={config.slug}
         solicitarHref={solicitarHref}
@@ -209,8 +232,8 @@ export default function ContratoArrasCiudadPremium({ config }: { config: Contrat
       />
 
       <GestoriaLandingExtras
-        servicio="arras-penitenciales"
-        servicioNombre={`Contrato de arras en ${config.nombre}`}
+        servicio={servicioSlug}
+        servicioNombre={`${servicioNombre} en ${config.nombre}`}
         ciudad={config.nombre}
         whatsappMessage={`Hola Daniel, tengo dudas sobre el contrato de arras en ${config.nombre}`}
         skipCiudades
@@ -235,8 +258,8 @@ export default function ContratoArrasCiudadPremium({ config }: { config: Contrat
       </div>
 
       <GestoriaLandingExtras
-        servicio="arras-penitenciales"
-        servicioNombre={`Contrato de arras en ${config.nombre}`}
+        servicio={servicioSlug}
+        servicioNombre={`${servicioNombre} en ${config.nombre}`}
         ciudad={config.nombre}
         testimonioLanding="contrato-arras"
         skipCiudades
@@ -253,8 +276,19 @@ export default function ContratoArrasCiudadPremium({ config }: { config: Contrat
         ciudad={config.nombre}
         ciudadSlug={config.slug}
         subtitulo={`Otros contratos y servicios de gestoría disponibles en ${config.nombre}.`}
-        excluirServicios={['arras-penitenciales']}
+        excluirServicios={[servicioSlug]}
       />
+      {isConfirmatorias && (
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-8 text-center text-sm text-gray-600">
+          <Link href={`/${config.slug}/contrato-arras`} className="text-gold-700 font-semibold underline">
+            Ver también arras penitenciales en {config.nombre}
+          </Link>
+          {' · '}
+          <Link href="/gestoria/arras-penitenciales-vs-confirmatorias" className="text-gold-700 font-semibold underline">
+            Penitenciales vs confirmatorias
+          </Link>
+        </div>
+      )}
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
         <section className="bg-forest-900 rounded-2xl p-8 text-center">

@@ -39,6 +39,14 @@ export function collectIndexableMarketingPaths(): string[] {
     ...getGestoriaUrlsParaIndexar().filter((p) => p.startsWith('/contratos-inmobiliarios')),
   ]
   const portalHubs = CIUDADES_PORTAL_SLUGS.map((c) => `/${c}`)
+  const portalCompraVenta = CIUDADES_PORTAL_SLUGS.flatMap((c) => [
+    `/${c}/comprar-piso-sin-agencia`,
+    `/${c}/arras-confirmatorias`,
+    `/${c}/vender-piso`,
+  ])
+  const portalBarcelonaExtra = [
+    '/barcelona/alquiler-temporada-estudiantes',
+  ]
 
   const barcelonaBarrios = [
     ...getBarcelonaAlquilerBarrioPaths(),
@@ -51,7 +59,16 @@ export function collectIndexableMarketingPaths(): string[] {
     ...getBarcelonaPackArrasVendedorBarrioPaths(),
   ]
 
-  const raw = [...new Set([...fromLandings, ...fromGestoria, ...portalHubs, ...barcelonaBarrios])]
+  const raw = [
+    ...new Set([
+      ...fromLandings,
+      ...fromGestoria,
+      ...portalHubs,
+      ...portalCompraVenta,
+      ...portalBarcelonaExtra,
+      ...barcelonaBarrios,
+    ]),
+  ]
     .map(canonicalizeMarketingPath)
     .filter((path) => isGestoriaPathIndexable(path) && shouldIncludePathInSitemap(path))
 

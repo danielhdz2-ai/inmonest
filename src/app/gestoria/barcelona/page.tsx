@@ -488,6 +488,29 @@ export default function GestoriaBarcelonaPage() {
           </div>
         </section>
 
+        <section className="py-10 bg-amber-50/80 border-t border-amber-100">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <h3 className="text-lg font-bold text-gray-900 mb-4">Particulares sin agencia en Barcelona</h3>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+              <Link href="/barcelona/comprar-piso-sin-agencia" className="text-gold-700 hover:underline">
+                Comprar sin agencia
+              </Link>
+              <Link href="/barcelona/arras-confirmatorias" className="text-gold-700 hover:underline">
+                Arras confirmatorias
+              </Link>
+              <Link href="/barcelona/alquiler-temporada-estudiantes" className="text-gold-700 hover:underline">
+                Temporada estudiantes (Poblenou)
+              </Link>
+              <Link href="/gestoria/pack-arras-plus-vendedor/barcelona" className="text-gold-700 hover:underline">
+                Pack arras vendedor
+              </Link>
+              <Link href="/barcelona/pack-arras-vendedor/poblenou" className="text-gold-700 hover:underline">
+                Pack vendedor Poblenou
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* Otras ciudades */}
         <section className="py-12 bg-white border-t border-gray-200">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">

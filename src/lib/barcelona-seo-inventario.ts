@@ -7,6 +7,10 @@ import { listBarcelonaVentaCompletaBarrios } from '@/lib/barcelona-venta-complet
 import { listBarcelonaPackArrasDocumentalBarrios } from '@/lib/barcelona-pack-arras-documental-barrios'
 import { BARCELONA_PACK_ARRAS_COMPRADOR_BASE } from '@/lib/barcelona-pack-arras-documental-barrios'
 import {
+  BARCELONA_PACK_ARRAS_VENDEDOR_BASE,
+  listBarcelonaPackArrasVendedorBarrios,
+} from '@/lib/barcelona-pack-arras-vendedor-barrios'
+import {
   filterCiudadesLandingActiva,
   getLandingPrecioDisplay,
   LANDINGS_POR_CIUDAD,
@@ -68,6 +72,7 @@ export type BarcelonaSeoInventario = {
   barriosVentaCompleta: { slug: string; nombre: string }[]
   barriosHabitacion: { slug: string; nombre: string }[]
   barriosPackArrasDocumental: { slug: string; nombre: string }[]
+  barriosPackArrasVendedor: { slug: string; nombre: string }[]
   todasLasUrls: string[]
 }
 
@@ -86,6 +91,10 @@ export function buildBarcelonaSeoInventario(): BarcelonaSeoInventario {
     nombre: b.nombre,
   }))
   const barriosPackArrasDocumental = listBarcelonaPackArrasDocumentalBarrios().map((b) => ({
+    slug: b.slug,
+    nombre: b.nombre,
+  }))
+  const barriosPackArrasVendedor = listBarcelonaPackArrasVendedorBarrios().map((b) => ({
     slug: b.slug,
     nombre: b.nombre,
   }))
@@ -176,6 +185,23 @@ export function buildBarcelonaSeoInventario(): BarcelonaSeoInventario {
           )
         )
       }
+    } else if (servicio.id === 'pack-arras-vendedor') {
+      enlaces.push(
+        toEnlace(
+          'Barcelona (hub gestoría)',
+          '/gestoria/pack-arras-plus-vendedor/barcelona',
+          'ciudad'
+        )
+      )
+      for (const b of listBarcelonaPackArrasVendedorBarrios()) {
+        enlaces.push(
+          toEnlace(
+            `${b.nombre} (barrio)`,
+            `${BARCELONA_PACK_ARRAS_VENDEDOR_BASE}/${b.slug}`,
+            'barrio'
+          )
+        )
+      }
     } else {
       const path = servicio.href('barcelona')
       enlaces.push(toEnlace('Barcelona', path, 'ciudad'))
@@ -210,6 +236,7 @@ export function buildBarcelonaSeoInventario(): BarcelonaSeoInventario {
     barriosVentaCompleta,
     barriosHabitacion,
     barriosPackArrasDocumental,
+    barriosPackArrasVendedor,
     todasLasUrls,
   }
 }
