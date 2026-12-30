@@ -23,6 +23,7 @@ export const GESTORIA_NAV_SERVICIOS: Array<{ label: string; href: string }> = [
   { label: 'Arras penitenciales', href: '/gestoria/arras-penitenciales' },
   { label: 'Contrato de alquiler LAU', href: '/gestoria/contrato-alquiler' },
   { label: 'Alquiler habitación', href: '/gestoria/alquiler-habitaciones' },
+  { label: 'Ayuda en la compra', href: '/gestoria/ayuda-en-la-compra' },
   { label: 'Compra completa', href: '/gestoria/compra-completa-reserva-escritura' },
   { label: 'Venta completa', href: '/gestoria/venta-completa-reserva-escritura' },
   { label: 'Due diligence', href: '/gestoria/pack-due-diligence-precompra' },
@@ -245,6 +246,19 @@ const SERVICIOS_LANDING_CARDS_RAW: ServicioLandingCard[] = [
     image: '/contratodearras.jpg',
     landingHref: '/gestoria/pack-arras-revision-documental',
     badge: 'Compradores',
+  },
+  {
+    slug: 'ayuda-en-la-compra',
+    nombre: 'Ayuda en la compra',
+    shortName: 'Ayuda en la compra',
+    descripcion:
+      'Gestor online durante tu compra: arras, revisión de papeles y acompañamiento hasta escritura. Particular, agencia o banco.',
+    categoria: 'packs',
+    precio: getPrecioServicio('ayuda-en-la-compra') ?? 495,
+    image: '/gestoria10.jpg',
+    landingHref: '/gestoria/ayuda-en-la-compra',
+    badge: 'Compradores',
+    incluye: GESTORIA_SERVICIOS['ayuda-en-la-compra']?.incluye,
   },
   {
     slug: 'pack-arras-plus-vendedor',

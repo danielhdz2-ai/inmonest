@@ -64,6 +64,10 @@ const CONTRACT_HERO_BY_SLUG: Record<string, { src: string; alt: string }> = {
     alt: 'Pack arras y revisión documental',
   },
   'pack-arras-plus-vendedor': { src: '/sarah-b-BJqzjxwQhK8-unsplash.jpg', alt: 'Pack arras para vendedor' },
+  'ayuda-en-la-compra': {
+    src: '/dallas-penner-Ea9u3lvwcCg-unsplash.jpg',
+    alt: 'Ayuda en la compra — acompañamiento online para compradores',
+  },
   'compra-completa-reserva-escritura': {
     src: '/publicar-deal.jpg',
     alt: 'Compraventa con acompañamiento hasta escritura',
@@ -214,6 +218,12 @@ export const SERVICIO_IMAGES: Record<string, ServicioImageSet> = {
     mid: { src: '/gestoria15.jpg', alt: 'Verificación documental para compradores particulares' },
     cta: { src: '/contratodearras.jpg', alt: 'Arras seguras con informe documental' },
     imagePosition: 'left',
+  },
+  'ayuda-en-la-compra': {
+    hero: { src: '/gestoria10.jpg', alt: 'Ayuda en la compra — gestor online para compradores' },
+    mid: { src: '/gestoria15.jpg', alt: 'Revisión documental durante la compra de vivienda' },
+    cta: { src: '/familia10.jpg', alt: 'Acompañamiento online hasta la escritura' },
+    imagePosition: 'right',
   },
   'pack-arras-plus-vendedor': {
     hero: { src: '/contratodearras.jpg', alt: 'Pack Arras Plus Vendedor — arras y documentación' },

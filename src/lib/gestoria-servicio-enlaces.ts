@@ -48,6 +48,11 @@ const SERVICIO_ENLACE_META: Record<string, ServicioEnlaceMeta> = {
     labelConCiudad: (ciudad) => `Ver compra completa ${ciudad} →`,
     labelGeneral: 'Ver compra completa hasta escritura →',
   },
+  'ayuda-en-la-compra': {
+    generalHref: '/gestoria/ayuda-en-la-compra',
+    labelConCiudad: (ciudad) => `Ayuda en la compra ${ciudad} →`,
+    labelGeneral: 'Ver ayuda en la compra →',
+  },
   'compra-completa-parking-trastero': {
     generalHref: '/gestoria/compra-parking-trastero',
     labelConCiudad: (ciudad) => `Ver compra parking/trastero ${ciudad} →`,

@@ -656,6 +656,7 @@ const SERVICIOS: Record<string, ServiceData> = {
       },
     ],
     relacionados: [
+      { slug: 'ayuda-en-la-compra', nombre: 'Ayuda en la compra', precio: 495 },
       { slug: 'acompanamiento-reserva-arras', nombre: 'Acompañamiento Reserva-Arras', precio: 424 },
       { slug: 'arras-penitenciales', nombre: 'Arras Penitenciales', precio: 145 },
       { slug: 'arras-confirmatorias', nombre: 'Arras Confirmatorias', precio: 145 },
@@ -901,6 +902,8 @@ export async function generateMetadata({
           ? `Contrato alquiler temporada 【${data.precio}€】 · Causa LAU · 48h`
           : servicio === 'pack-arras-revision-documental'
         ? `Pack Arras Plus Comprador 【${data.precio}€】 Arras + Revisión Documental`
+        : servicio === 'ayuda-en-la-compra'
+          ? `Ayuda en la compra 【${data.precio}€】 Gestor online hasta escritura`
         : servicio === 'pack-arras-plus-vendedor'
           ? `Pack Arras Plus Vendedor 【${data.precio}€】 Arras + Documentación para Escritura`
           : servicio === 'pack-due-diligence-precompra'
@@ -923,6 +926,8 @@ export async function generateMetadata({
           ? `Alquiler por temporada con causa acreditada. ${data.precio}€ IVA incl., sin prórroga LAU automática. Gestor asignado · 48 h · WhatsApp.`
           : servicio === 'pack-arras-revision-documental'
         ? `Arras penitenciales + revisión documental completa para compradores entre particulares. ${data.precio}€ IVA incl. Informe en 3-5 días.`
+        : servicio === 'ayuda-en-la-compra'
+          ? `Arras, revisión documental y gestor online durante tu compra (particular, agencia o banco). ${data.precio}€ IVA incl. Hasta escritura.`
         : servicio === 'pack-arras-plus-vendedor'
           ? `Arras penitenciales + recopilación y análisis documental para vendedores particulares. ${data.precio}€ IVA incl. Informe en 3-5 días.`
           : servicio === 'pack-due-diligence-precompra'

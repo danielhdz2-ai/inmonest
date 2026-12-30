@@ -482,14 +482,88 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
       },
       {
         q: '¿Sustituye al servicio de compra completa (687 €)?',
-        a: 'No. Este pack cubre arras + revisión documental. La compra completa te acompaña desde reserva hasta escritura con gestor dedicado en todo el proceso.',
+        a: 'No. Este pack cubre arras + revisión documental hasta la señal. Si quieres un gestor online contigo hasta escritura, mira Ayuda en la compra (495 €). La compra completa (687 €) es el acompañamiento más exhaustivo, también con agencias y honorarios.',
       },
     ],
     relacionados: [
+      { slug: 'ayuda-en-la-compra', nombre: 'Ayuda en la compra', precio: 495 },
       { slug: 'pack-arras-plus-vendedor', nombre: 'Pack Arras Plus Vendedor', precio: 450 },
       { slug: 'arras-penitenciales', nombre: 'Solo Arras', precio: 145 },
       { slug: 'pack-due-diligence-precompra', nombre: 'Due Diligence', precio: 350 },
       { slug: 'compra-completa-reserva-escritura', nombre: 'Compra Completa', precio: 687 },
+    ],
+  },
+
+  'ayuda-en-la-compra': {
+    nombre: 'Ayuda en la compra',
+    precio: p('ayuda-en-la-compra', 495),
+    categoria: 'Servicios Premium',
+    tagline:
+      'Tu gestor online durante la compra: arras, revisión de papeles y acompañamiento hasta escritura — particular, agencia o banco',
+    descripcion:
+      'Comprar vivienda suele ser una montaña rusa de papeles: la reserva, las arras, la comunidad de vecinos, la hipoteca, la notaría… y cada operación cambia si compras a un particular, con una inmobiliaria o a un piso de un fondo o banco. Ayuda en la compra es para ti si ya estás en trámites y quieres a alguien de confianza al otro lado de la pantalla. Unimos lo esencial del Pack Arras Plus —contrato de arras bien hecho y revisión seria del inmueble— con el acompañamiento online del servicio de compra completa: te explicamos en lenguaje claro qué te envían, qué conviene firmar y qué preguntar, paso a paso, hasta el día de la escritura. Todo 100 % online, en toda España.',
+    image: '/gestoria10.jpg',
+    imageAlt: 'Acompañamiento online para compradores de vivienda',
+    paraQuien: [
+      'Compradores entre particulares que quieren arras seguras y alguien que revise el piso antes de la señal',
+      'Quien compra con agencia y quiere entender reservas, arras y documentación sin firmar a ciegas',
+      'Compradores de vivienda de banco o fondo (REO) con plazos y papeles propios de la entidad',
+      'Personas en plena compra que prefieren un gestor asignado por WhatsApp, email o teléfono',
+    ],
+    incluye: [
+      'Gestor inmobiliario asignado durante toda la compra (100 % online)',
+      'Redacción de contrato de arras penitenciales personalizado (PDF en 48h)',
+      'Revisión de actas de comunidad (últimos 2 años), derramas, IBI y suministros',
+      'Verificación del ITE, nota registral y certificados obligatorios si aplican',
+      'Revisión y explicación en lenguaje claro de borradores (reserva, arras, nota de encargo con agencia)',
+      'Orientación en cada fase: señal, arras, financiación y preparación de escritura',
+      'Seguimiento continuo por email, teléfono y WhatsApp hasta la firma ante notario',
+      'Informe documental PDF con hallazgos y recomendaciones en 3-5 días',
+    ],
+    pasos: [
+      {
+        num: '01',
+        titulo: 'Cuéntanos en qué punto estás',
+        desc: 'Contratas online y nos explicas si compras a particular, con agencia o a un banco, qué fase llevas y qué documentos tienes.',
+      },
+      {
+        num: '02',
+        titulo: 'Arras y revisión de papeles',
+        desc: 'Redactamos tus arras mientras auditamos la documentación del inmueble. Tu gestor responde dudas en tiempo real.',
+      },
+      {
+        num: '03',
+        titulo: 'Te acompañamos hasta escritura',
+        desc: 'Revisamos lo que te manden, te orientamos sobre plazos y trámites y te preparamos para firmar en notaría con tranquilidad.',
+      },
+    ],
+    faq: [
+      {
+        q: '¿Me sirve si compro con una agencia inmobiliaria?',
+        a: 'Sí. Muchos clientes contratan justo porque la agencia les manda contratos y no saben si las cláusulas les protegen. Revisamos y te explicamos reserva, arras y documentación del inmueble; no sustituimos a la agencia en la búsqueda del piso, pero sí te damos criterio jurídico de tu lado.',
+      },
+      {
+        q: '¿Y si el piso es de un banco o fondo?',
+        a: 'También. Las operaciones con entidades suelen traer plazos cortos y modelos de contrato propios. Te ayudamos a entender qué firmas, qué documentación piden y qué revisar del inmueble antes de entregar dinero.',
+      },
+      {
+        q: '¿En qué se diferencia del Pack Arras Plus (450 €)?',
+        a: 'El Pack Arras Plus se centra en arras redactadas + informe documental: es ideal justo antes de la señal. Ayuda en la compra (495 €) incluye eso y además un gestor que te acompaña online durante todo el proceso hasta la escritura.',
+      },
+      {
+        q: '¿Y de la compra completa (687 €)?',
+        a: 'La compra completa es nuestro nivel máximo: auditoría más exhaustiva de honorarios y contratos con agencia y coordinación muy intensiva con notaría. Ayuda en la compra es el punto intermedio perfecto si quieres arras, revisión documental y un gestor a tu lado a distancia, con precio cerrado de 495 €.',
+      },
+      {
+        q: '¿Tengo que ir a una oficina?',
+        a: 'No. Todo el servicio es online: subes documentos, hablas con tu gestor por WhatsApp o teléfono y firmas los PDF que te enviamos. La escritura la firmas en notaría como en cualquier compra.',
+      },
+    ],
+    relacionados: [
+      { slug: 'pack-arras-revision-documental', nombre: 'Pack Arras Plus Comprador', precio: 450 },
+      { slug: 'compra-completa-reserva-escritura', nombre: 'Compra Completa', precio: 687 },
+      { slug: 'pack-due-diligence-precompra', nombre: 'Due Diligence', precio: 350 },
+      { slug: 'arras-penitenciales', nombre: 'Solo Arras', precio: 145 },
     ],
   },
 

@@ -123,6 +123,7 @@ export async function POST(req: NextRequest) {
     'pack-due-diligence-precompra':        { name: 'Pack Due Diligence Pre-Compra',                    price_eur: 350 },
     'pack-arras-revision-documental':      { name: 'Pack Arras Plus Comprador',   price_eur: 450 },
     'pack-arras-plus-vendedor':            { name: 'Pack Arras Plus Vendedor',    price_eur: 450 },
+    'ayuda-en-la-compra':                  { name: 'Ayuda en la compra',          price_eur: 495 },
     'contrato-compraventa':                { name: 'Contrato de Compraventa de Vivienda',              price_eur: 145 },
     'asesoramiento-arras-venta':           { name: 'Asesoramiento Arras hasta Escritura (Vendedores)', price_eur: 350 },
   }

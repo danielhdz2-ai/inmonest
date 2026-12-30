@@ -338,6 +338,19 @@ export const GESTORIA_SERVICIOS: Record<string, GestoriaServicio> = {
       'Informe con riesgos y tareas pendientes en 3-5 días',
     ],
   },
+  'ayuda-en-la-compra': {
+    nombre: 'Ayuda en la compra',
+    precio: 495,
+    categoria: 'Servicios Premium',
+    incluye: [
+      'Gestor asignado que te acompaña online en todo el proceso',
+      'Redacción de arras penitenciales personalizado (48h)',
+      'Revisión documental: comunidad, ITE, nota simple y cargas',
+      'Explicación clara de borradores (particular, agencia o banco)',
+      'Seguimiento hasta escritura por email, teléfono y WhatsApp',
+      'Informe documental PDF con hallazgos (3-5 días)',
+    ],
+  },
   'contrato-compraventa': {
     nombre: 'Contrato de Compraventa de Vivienda',
     precio: 145,

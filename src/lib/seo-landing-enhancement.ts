@@ -936,6 +936,32 @@ export const SEO_ENHANCE_TITLE: Record<string, SeoEnhanceParams> = {
     faqs: [{ q: '¿Cuánto cuesta?', a: '687 € IVA incluido, sin comisión de captación.' }],
   },
 
+  '/gestoria/ayuda-en-la-compra': {
+    title: 'Ayuda en la compra 495 € | Gestor online hasta escritura',
+    description:
+      'Acompañamiento online para compradores: arras, revisión de papeles y seguimiento hasta notaría. Particular, agencia o banco. 495 € IVA incl.',
+    h1: 'Ayuda en la compra — no vayas solo al proceso',
+    intro: [
+      'Comprar casa genera muchas dudas. Te asignamos un gestor que te explica cada paso a distancia, revise la documentación del piso y te acompañe hasta la escritura.',
+    ],
+    bullets: [
+      {
+        label: '495 €',
+        text: 'Entre el Pack Arras Plus (450 €) y la compra completa (687 €): arras, informe y gestor contigo todo el camino.',
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Solo entre particulares?',
+        a: 'No. También si compras con inmobiliaria o a un piso de banco o fondo: te ayudamos a entender los contratos y la documentación de tu operación.',
+      },
+      {
+        q: '¿Es 100 % online?',
+        a: 'Sí. Hablas con tu gestor por WhatsApp, email o teléfono y subes documentos al panel. La escritura la firmas en notaría como siempre.',
+      },
+    ],
+  },
+
   '/gestoria/contrato-alquiler': {
     title: 'Contrato alquiler LAU 145 € | Ley Vivienda 2026 · 48 h',
     description:

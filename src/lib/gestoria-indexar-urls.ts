@@ -24,6 +24,7 @@ export const GESTORIA_INDEXAR_PRIORIDAD_ALTA = [
   '/gestoria/arras-penitenciales',
   '/gestoria/arras-confirmatorias',
   '/gestoria/compra-completa-reserva-escritura',
+  '/gestoria/ayuda-en-la-compra',
   '/gestoria/venta-completa-reserva-escritura',
   '/gestoria/pack-due-diligence-precompra',
   '/gestoria/pack-arras-revision-documental',

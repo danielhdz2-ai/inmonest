@@ -95,6 +95,25 @@ const SERVICES: Service[] = [
     badge: 'Compradores',
   },
   {
+    key: 'ayuda-en-la-compra',
+    name: 'Ayuda en la compra',
+    shortName: 'Ayuda en la compra',
+    category: 'compraventa',
+    description:
+      'Tu gestor online mientras compras: arras seguras, revisión de papeles del piso y acompañamiento hasta escritura. Válido si compras a un particular, con agencia o a un piso de banco — todo a distancia, sin ir a una oficina.',
+    includes: [
+      'Gestor asignado durante toda la compra (email, WhatsApp y teléfono)',
+      'Arras penitenciales redactadas por gestoría (48h)',
+      'Revisión documental: comunidad, ITE, nota simple y cargas',
+      'Te explicamos en claro lo que te mandan para firmar',
+      'Seguimiento hasta el día de la escritura en notaría',
+      'Informe documental PDF (3-5 días)',
+    ],
+    price: 495,
+    image: '/gestoria10.jpg',
+    badge: 'Compradores',
+  },
+  {
     key: 'pack-arras-plus-vendedor',
     name: 'Pack Arras Plus Vendedor',
     shortName: 'Pack Arras Vendedor',

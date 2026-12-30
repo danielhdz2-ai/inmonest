@@ -40,6 +40,12 @@ const SERVICIOS = [
     href: '/gestoria/solicitar/pack-arras-plus-vendedor',
   },
   {
+    slug: 'ayuda-en-la-compra',
+    label: 'Ayuda en la compra',
+    precio: '495 €',
+    href: '/gestoria/solicitar/ayuda-en-la-compra',
+  },
+  {
     slug: 'venta-completa-reserva-escritura',
     label: 'Venta integral hasta escritura',
     precio: '687 €',
