@@ -501,7 +501,7 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
     tagline:
       'Tu gestor online durante la compra: arras, revisión de papeles y acompañamiento hasta escritura — particular, agencia o banco',
     descripcion:
-      'Comprar vivienda suele ser una montaña rusa de papeles: la reserva, las arras, la comunidad de vecinos, la hipoteca, la notaría… y cada operación cambia si compras a un particular, con una inmobiliaria o a un piso de un fondo o banco. Ayuda en la compra es para ti si ya estás en trámites y quieres a alguien de confianza al otro lado de la pantalla. Unimos lo esencial del Pack Arras Plus —contrato de arras bien hecho y revisión seria del inmueble— con el acompañamiento online del servicio de compra completa: te explicamos en lenguaje claro qué te envían, qué conviene firmar y qué preguntar, paso a paso, hasta el día de la escritura. Todo 100 % online, en toda España.',
+      'Comprar vivienda suele ser una montaña rusa de papeles: la reserva, las arras, la comunidad de vecinos, la hipoteca, la notaría… y cada operación cambia si compras a un particular, con una inmobiliaria o a un piso de un fondo o banco. Ayuda en la compra es para ti si ya estás en trámites y quieres a alguien de confianza al otro lado de la pantalla. Trabajamos para que cumplas con las garantías que te corresponden como comprador: revisamos y redactamos los contratos, recabamos y analizamos la documentación del inmueble, y estamos pendientes del vendedor, de los intermediarios, de las gestorías del banco y de la notaría hasta que firmes la escritura pública. Unimos lo esencial del Pack Arras Plus con el acompañamiento del servicio de compra completa, a un precio intermedio de 495 €, 100 % online en toda España.',
     image: '/gestoria10.jpg',
     imageAlt: 'Acompañamiento online para compradores de vivienda',
     paraQuien: [
@@ -523,40 +523,86 @@ export const GESTORIA_SERVICIOS_ADICIONALES: Record<string, GestoriaServiceLandi
     pasos: [
       {
         num: '01',
-        titulo: 'Cuéntanos en qué punto estás',
-        desc: 'Contratas online y nos explicas si compras a particular, con agencia o a un banco, qué fase llevas y qué documentos tienes.',
+        titulo: 'Contratas y asignamos gestor',
+        desc: 'Pago online, expediente en el panel y primera conversación en menos de 24 h.',
       },
       {
         num: '02',
-        titulo: 'Arras y revisión de papeles',
-        desc: 'Redactamos tus arras mientras auditamos la documentación del inmueble. Tu gestor responde dudas en tiempo real.',
+        titulo: 'Contratos a tu favor',
+        desc: 'Redactamos o revisamos reserva y arras; te explicamos cada cláusula antes de firmar.',
       },
       {
         num: '03',
-        titulo: 'Te acompañamos hasta escritura',
-        desc: 'Revisamos lo que te manden, te orientamos sobre plazos y trámites y te preparamos para firmar en notaría con tranquilidad.',
+        titulo: 'Documentación del piso',
+        desc: 'Recabamos y revisamos comunidad, ITE, registro y certificados. Informe en 3–5 días.',
+      },
+      {
+        num: '04',
+        titulo: 'Seguimiento activo',
+        desc: 'Pendientes de vendedor, agencia, banco y gestorías hasta la pre-escritura.',
+      },
+      {
+        num: '05',
+        titulo: 'Escritura pública',
+        desc: 'Revisión orientativa de la minuta notarial y soporte el día de la firma.',
       },
     ],
     faq: [
       {
+        q: '¿Qué es exactamente Ayuda en la compra?',
+        a: 'Es un servicio de acompañamiento online para compradores: un gestor inmobiliario te ayuda con contratos, documentación del inmueble y seguimiento de todo el proceso hasta la escritura pública por 495 € IVA incluido. No buscamos el piso por ti; trabajamos en la parte jurídica y documental para que no vayas solo.',
+      },
+      {
+        q: '¿Solo vale para comprar a un particular?',
+        a: 'No. También si compras con inmobiliaria o a un piso de banco o fondo. Cambian los modelos de contrato y los plazos, pero nuestro papel es el mismo: revisar, redactar cuando toca, recabar papeles y estar pendientes de vendedor, intermediarios, gestorías bancarias y notaría.',
+      },
+      {
         q: '¿Me sirve si compro con una agencia inmobiliaria?',
-        a: 'Sí. Muchos clientes contratan justo porque la agencia les manda contratos y no saben si las cláusulas les protegen. Revisamos y te explicamos reserva, arras y documentación del inmueble; no sustituimos a la agencia en la búsqueda del piso, pero sí te damos criterio jurídico de tu lado.',
+        a: 'Sí, y es uno de los casos más habituales. Te ayudamos a entender la reserva, las arras y la documentación del inmueble sin sustituir a la agencia en la captación del piso, pero con criterio jurídico de tu lado y sin comisión sobre el precio de compra.',
       },
       {
         q: '¿Y si el piso es de un banco o fondo?',
-        a: 'También. Las operaciones con entidades suelen traer plazos cortos y modelos de contrato propios. Te ayudamos a entender qué firmas, qué documentación piden y qué revisar del inmueble antes de entregar dinero.',
+        a: 'También. Las entidades suelen usar contratos tipo y plazos ajustados. Te explicamos qué firmas, qué revisar del inmueble antes de entregar dinero y coordinamos el calendario con tu gestor hasta la escritura.',
+      },
+      {
+        q: '¿Cuánto cuesta y hay comisiones ocultas?',
+        a: '495 € IVA incluido, tarifa plana. No cobramos porcentaje sobre el precio del piso ni comisión de agencia. Los gastos de notaría, registro, impuestos (ITP) y tasación hipotecaria van aparte, como en cualquier compra.',
       },
       {
         q: '¿En qué se diferencia del Pack Arras Plus (450 €)?',
-        a: 'El Pack Arras Plus se centra en arras redactadas + informe documental: es ideal justo antes de la señal. Ayuda en la compra (495 €) incluye eso y además un gestor que te acompaña online durante todo el proceso hasta la escritura.',
+        a: 'El Pack Arras Plus se centra en arras redactadas más informe documental hasta la señal. Ayuda en la compra (495 €) incluye eso y además un gestor que te acompaña online durante todo el camino hasta la escritura, con seguimiento a vendedor, banco y notaría.',
       },
       {
         q: '¿Y de la compra completa (687 €)?',
-        a: 'La compra completa es nuestro nivel máximo: auditoría más exhaustiva de honorarios y contratos con agencia y coordinación muy intensiva con notaría. Ayuda en la compra es el punto intermedio perfecto si quieres arras, revisión documental y un gestor a tu lado a distancia, con precio cerrado de 495 €.',
+        a: 'La compra completa es el nivel más exhaustivo: auditoría más profunda de honorarios y contratos con agencia y coordinación muy intensiva con notaría. Ayuda en la compra es el punto intermedio ideal si quieres arras, documentación y gestor a distancia sin pagar 687 €.',
       },
       {
-        q: '¿Tengo que ir a una oficina?',
-        a: 'No. Todo el servicio es online: subes documentos, hablas con tu gestor por WhatsApp o teléfono y firmas los PDF que te enviamos. La escritura la firmas en notaría como en cualquier compra.',
+        q: '¿Qué contratos revisáis o redactáis?',
+        a: 'Reserva de compra, contrato de arras (penitenciales en la práctica), borradores que te envíe el vendedor, la agencia o el banco, y revisión orientativa de la minuta de escritura. Si ya firmaste algo, podemos incorporarnos y revisar lo firmado para los pasos siguientes.',
+      },
+      {
+        q: '¿Puedo contratar si ya firmé la reserva o las arras?',
+        a: 'Sí. Te incorporamos en la fase en que estés, revisamos lo ya firmado para detectar riesgos y te acompañamos en lo que queda hasta la escritura pública.',
+      },
+      {
+        q: '¿Gestionáis la hipoteca?',
+        a: 'No somos el banco ni intermediarios hipotecarios. Sí te orientamos sobre cláusulas de financiación en las arras, plazos de tasación y documentación que suele pedir la gestoría del banco, y estamos pendientes para que no se atasco la operación.',
+      },
+      {
+        q: '¿Estáis pendientes del vendedor y de la notaría?',
+        a: 'Sí. Recordamos documentación que falte al vendedor, revisamos comunicaciones que nos envíes y, cuando el notario mande el borrador de escritura, lo revisamos en lo esencial y te preparamos para el día de la firma.',
+      },
+      {
+        q: '¿Cuánto dura el servicio?',
+        a: 'Desde que contratas hasta que firmas la escritura ante notario. En la práctica suele ser entre 2 y 4 meses según hipoteca, vendedor y notaría. Tu gestor sigue contigo todo ese tiempo.',
+      },
+      {
+        q: '¿Es 100 % online?',
+        a: 'Sí: contratación, subida de documentos, revisiones y conversaciones con tu gestor son online (WhatsApp, email, teléfono y panel). La escritura pública la firmas en notaría como en cualquier compraventa.',
+      },
+      {
+        q: '¿Qué no incluye el servicio?',
+        a: 'No incluimos la búsqueda del piso, tasación hipotecaria, honorarios de notaría/registro, ITP ni gestión registral posterior salvo orientación. No representamos a la agencia del vendedor ni al banco: vamos a tu lado como comprador.',
       },
     ],
     relacionados: [

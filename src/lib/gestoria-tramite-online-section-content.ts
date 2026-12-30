@@ -9,6 +9,7 @@ export type TramiteOnlineSectionTipo =
   | 'due-diligence'
   | 'venta-completa'
   | 'compra-completa'
+  | 'ayuda-compra'
   | 'pack-arras-documental'
   | 'pack-arras-vendedor'
 
@@ -142,6 +143,34 @@ export function getTramiteOnlineSectionContent(
         ],
         imagenAlt: `Venta completa online en ${ciudad} — panel y gestor`,
         overlaySubtitulo: `${ciudad} · gestor asignado · pack reserva a escritura`,
+      }
+
+    case 'ayuda-compra':
+      return {
+        titulo: `Ayuda en la compra en ${ciudad}: gestor online hasta escritura`,
+        hero:
+          'Trámite 100 % online para compradores: revisamos y redactamos contratos, recabamos documentación y te acompañamos con vendedor, agencia, banco y notaría — tarifa plana 495 €.',
+        desc: 'Trabajamos para que cumplas con las garantías que te corresponden, que entiendas cada borrador y que no te pierdas entre plazos de hipoteca, gestorías bancarias y papeles del vendedor.',
+        puntos: [
+          {
+            titulo: 'Panel mi-cuenta/contratos',
+            desc: 'Subes PDFs, ves el estado del expediente y hablas con tu gestor en un solo sitio.',
+          },
+          {
+            titulo: 'Gestor con teléfono directo',
+            desc: 'Asignado en 24 h — WhatsApp, llamada o videollamada durante toda la compra.',
+          },
+          {
+            titulo: 'Contratos y documentación',
+            desc: 'Arras, reserva y revisión del inmueble (comunidad, ITE, registro) incluidas.',
+          },
+          {
+            titulo: 'Seguimiento a todos los actores',
+            desc: 'Vendedor, intermediarios, gestorías del banco y minuta de notaría: un interlocutor de tu lado.',
+          },
+        ],
+        imagenAlt: `Ayuda en la compra online en ${ciudad}`,
+        overlaySubtitulo: `${ciudad} · gestor comprador · hasta escritura`,
       }
 
     case 'compra-completa':

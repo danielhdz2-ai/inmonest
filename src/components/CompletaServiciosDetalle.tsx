@@ -1,11 +1,16 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { CheckCircle } from '@/components/ui/Icons'
-import { getCompletaServicioMeta } from '@/lib/completa-reserva-escritura-registry'
+import {
+  getCompletaServicioMeta,
+  type CompletaServicioMeta,
+} from '@/lib/completa-reserva-escritura-registry'
 import type { CompletaServicioModo } from '@/lib/completa-reserva-escritura-pasos-content'
 
 type Props = {
-  modo: CompletaServicioModo
+  modo?: CompletaServicioModo
+  /** Meta alternativa (p. ej. Ayuda en la compra 495 €) */
+  meta?: CompletaServicioMeta
   /** Ciudad o barrio mostrado en copy (p. ej. "Sant Antoni, Barcelona") */
   lugarNombre: string
   solicitarHref: string
@@ -13,16 +18,25 @@ type Props = {
   modalidadOverlay?: string
   /** Título H2 opcional (p. ej. con barrio) */
   headingOverride?: string
+  /** Texto bajo la tarifa plana */
+  tarifaDescripcion?: string
 }
 
 export default function CompletaServiciosDetalle({
   modo,
+  meta: metaOverride,
   lugarNombre,
   solicitarHref,
   modalidadOverlay = '100 % online · gestor asignado · despacho Les Corts (Barcelona)',
   headingOverride,
+  tarifaDescripcion,
 }: Props) {
-  const meta = getCompletaServicioMeta(modo)
+  const meta = metaOverride ?? (modo ? getCompletaServicioMeta(modo) : null)
+  if (!meta) return null
+
+  const tarifaTexto =
+    tarifaDescripcion ??
+    'Sin comisión sobre el precio del piso. Trámite online con gestor real; cita presencial en Barcelona si lo prefieres.'
 
   return (
     <section
@@ -46,10 +60,7 @@ export default function CompletaServiciosDetalle({
               </p>
               <p className="text-4xl font-extrabold text-gold-600">{meta.precio} €</p>
             </div>
-            <p className="max-w-xs text-sm text-gray-600">
-              Sin comisión sobre el precio del piso. Trámite online con gestor real; cita presencial en Barcelona si lo
-              prefieres.
-            </p>
+            <p className="max-w-xs text-sm text-gray-600">{tarifaTexto}</p>
           </div>
         </div>
 

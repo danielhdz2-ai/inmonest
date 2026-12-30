@@ -14,15 +14,18 @@ export default function SeoLandingEnhanceBlock({ path }: { path: string }) {
   const data = SEO_ENHANCE_TITLE[path]
   if (!data) return null
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: data.faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  }
+  const hasFaqs = data.faqs.length > 0
+  const faqSchema = hasFaqs
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: data.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }
+    : null
 
   return (
     <section
@@ -30,7 +33,7 @@ export default function SeoLandingEnhanceBlock({ path }: { path: string }) {
       aria-label="Información local y preguntas frecuentes"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <JsonLd schema={faqSchema} />
+        {faqSchema ? <JsonLd schema={faqSchema} /> : null}
 
         {data.intro?.length ? (
           <div className="mb-10">
@@ -56,15 +59,19 @@ export default function SeoLandingEnhanceBlock({ path }: { path: string }) {
           </div>
         ) : null}
 
-        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-5">Preguntas frecuentes</h2>
-        <div className="space-y-3">
-          {data.faqs.map((f) => (
-            <details key={f.q} className="bg-white border border-gray-200 rounded-lg p-5 group">
-              <summary className="font-bold text-gray-900 cursor-pointer list-none">{f.q}</summary>
-              <p className="text-sm text-gray-700 mt-3 leading-relaxed">{f.a}</p>
-            </details>
-          ))}
-        </div>
+        {hasFaqs ? (
+          <>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-5">Preguntas frecuentes</h2>
+            <div className="space-y-3">
+              {data.faqs.map((f) => (
+                <details key={f.q} className="bg-white border border-gray-200 rounded-lg p-5 group">
+                  <summary className="font-bold text-gray-900 cursor-pointer list-none">{f.q}</summary>
+                  <p className="text-sm text-gray-700 mt-3 leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </>
+        ) : null}
       </div>
     </section>
   )

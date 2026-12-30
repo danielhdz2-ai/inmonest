@@ -26,6 +26,8 @@ import GestoriaDueDiligenceModulosCompletos, {
 } from '@/components/GestoriaDueDiligenceModulosCompletos'
 import CompletaServiciosDetalle from '@/components/CompletaServiciosDetalle'
 import GestoriaCompletaModalidadSections from '@/components/GestoriaCompletaModalidadSections'
+import GestoriaTramiteOnlineSection from '@/components/GestoriaTramiteOnlineSection'
+import { getAyudaCompraServicioMeta } from '@/lib/ayuda-en-la-compra-registry'
 import InmonestOficinaBarcelonaSection from '@/components/InmonestOficinaBarcelonaSection'
 import BarcelonaCompletaBarriosHubSection from '@/components/BarcelonaCompletaBarriosHubSection'
 import GestoriaCompletaNacionalConversion from '@/components/GestoriaCompletaNacionalConversion'
@@ -1027,16 +1029,17 @@ export default async function ServicioGestoriaPage({
   const dueDiligencePanelId = 'panel-gestoria-due-diligence'
   const ventaCompletaPack = servicio === 'venta-completa-reserva-escritura'
   const compraCompletaPack = servicio === 'compra-completa-reserva-escritura'
+  const ayudaCompraPack = servicio === 'ayuda-en-la-compra'
   const completaPack = ventaCompletaPack || compraCompletaPack
-  const showTramiteOnlineNote = Boolean(alquilerVariant || arrasVariant || dueDiligencePack || completaPack)
+  const showTramiteOnlineNote = Boolean(
+    alquilerVariant || arrasVariant || dueDiligencePack || completaPack || ayudaCompraPack,
+  )
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaJson }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqSchemaJson }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJson }} />
-      <SeoLandingEnhanceBlock path={`/gestoria/${servicio}`} />
-
       <Navbar />
       <WhatsAppButton />
 
@@ -1063,7 +1066,7 @@ export default async function ServicioGestoriaPage({
             <span className="text-3xl font-bold text-gold-400 sm:text-4xl">{data.precio} €</span>
             <span className="text-xs text-white/55">IVA incluido</span>
             <span className="hidden text-sm text-white/60 sm:inline">
-              {dueDiligencePack
+              {dueDiligencePack || ayudaCompraPack
                 ? '· Informe en 3–5 días · 100 % online'
                 : '· Entrega en 48h · PDF firmable'}
             </span>
@@ -1085,6 +1088,26 @@ export default async function ServicioGestoriaPage({
           </div>
         </div>
       </GestoriaHeroFullBleed>
+
+      {ayudaCompraPack ? (
+        <>
+          <GestoriaTramiteOnlineSection
+            ciudad="toda España"
+            panelAnchorId="panel-gestoria-demo"
+            tipo="ayuda-compra"
+          />
+          <CompletaServiciosDetalle
+            meta={getAyudaCompraServicioMeta()}
+            lugarNombre="toda España"
+            solicitarHref={`/gestoria/solicitar/${servicio}`}
+            modalidadOverlay="100 % online · gestor asignado · acompañamiento hasta notaría"
+            tarifaDescripcion="Sin comisión sobre el precio del piso. Gestor real por WhatsApp, email y teléfono hasta la escritura pública. Válido comprando a particular, con agencia o a un banco."
+          />
+          <div id="panel-gestoria-demo" className="scroll-mt-24">
+            <GestoriaPanelShowcase servicioLabel="ayuda en la compra" />
+          </div>
+        </>
+      ) : null}
 
       {completaPack ? (
         <GestoriaCompletaNacionalAboveFold
@@ -1299,7 +1322,7 @@ export default async function ServicioGestoriaPage({
 
         <GestoriaBlindajeOperacion servicioSlug={servicio} />
 
-        {!completaPack ? (
+        {!completaPack && !ayudaCompraPack ? (
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-6">Cómo funciona</h2>
             <div
@@ -1327,13 +1350,17 @@ export default async function ServicioGestoriaPage({
           phase="contact"
         />
 
-        {!alquilerVariant && !arrasVariant && !dueDiligencePack && !completaPack ? (
+        {!alquilerVariant && !arrasVariant && !dueDiligencePack && !completaPack && !ayudaCompraPack ? (
           <GestoriaPanelShowcase servicioLabel={data.nombre.toLowerCase()} />
         ) : null}
 
         {/* ── FAQ ──────────────────────────────────────────────────────── */}
         <section>
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Preguntas frecuentes</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">
+            {ayudaCompraPack
+              ? 'Preguntas frecuentes sobre Ayuda en la compra'
+              : 'Preguntas frecuentes'}
+          </h2>
           <div className="space-y-4">
             {data.faq.map((item, i) => (
               <details key={i} className="group border border-gray-200 rounded-xl overflow-hidden">
@@ -1364,10 +1391,16 @@ export default async function ServicioGestoriaPage({
           }))}
         />
 
+        <SeoLandingEnhanceBlock path={`/gestoria/${servicio}`} />
+
         <GestoriaCtaBanner
           eyebrow="Contratar online"
           title={<>¿Listo para solicitar tu {data.nombre.toLowerCase()}?</>}
-          description="En menos de 48h tienes el documento listo para firmar. Redactado por expertos, sin plantillas genéricas."
+          description={
+            ayudaCompraPack
+              ? 'Tu gestor empieza en 24 h: contratos, documentación del piso y acompañamiento hasta la escritura. 495 € IVA incluido, sin comisión sobre el precio del piso.'
+              : 'En menos de 48h tienes el documento listo para firmar. Redactado por expertos, sin plantillas genéricas.'
+          }
           primaryHref={`/gestoria/solicitar/${servicio}`}
           primaryLabel={`Solicitar — ${data.precio} € (IVA incl.)`}
           secondaryHref={GESTORIA_SOLICITAR_HUB}
