@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import GestoriaGuiaPageLayout from '@/components/GestoriaGuiaPageLayout'
+import GestorContactBanner from '@/components/GestorContactBanner'
 import { precioLabel } from '@/lib/gestoria-precios-ui'
 import { withGestoriaIndexRobots } from '@/lib/gestoria-indexacion-tier'
 
@@ -70,6 +71,14 @@ export default function ComprarPisoSinAgenciaGestoriaPage() {
       ctaPrimaryLabel={`Solicitar ayuda — ${precioLabel('ayuda-en-la-compra')}`}
       ctaImageSrc="/promo1.png"
       ctaImageAlt="Servicio de ayuda en la compra"
+      belowHero={
+        <GestorContactBanner
+          title="Contacta con Daniel — compra entre particulares"
+          subtitle="Te orienta sobre reserva, due diligence, arras y compra integral. Teléfono 745 022 862 y WhatsApp directo."
+          whatsappMessage="Hola Daniel, quiero comprar piso sin agencia y necesito información"
+          imagePosition="left"
+        />
+      }
       relacionados={[
         {
           slug: 'arras-penitenciales',

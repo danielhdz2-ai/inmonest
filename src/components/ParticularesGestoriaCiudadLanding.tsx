@@ -2,7 +2,11 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/NavbarServer'
 import WhatsAppButton from '@/components/WhatsAppButton'
-import { buildGestoriaWhatsAppHref, gestoriaWhatsAppMessageForPath } from '@/lib/gestoria-contact'
+import {
+  buildGestoriaWhatsAppHref,
+  gestoriaWhatsAppMessageForPath,
+  GESTORIA_PHONE_DISPLAY,
+} from '@/lib/gestoria-contact'
 import LeadCaptureForm from '@/components/LeadCaptureForm'
 import PageHeroImage from '@/components/PageHeroImage'
 import ParticularesGestoriaServiciosCatalog from '@/components/ParticularesGestoriaServiciosCatalog'
@@ -25,6 +29,9 @@ import { GESTORIA_NAV_SOLICITAR_LABEL_MOBILE, GESTORIA_SOLICITAR_HUB } from '@/l
 import { LANDINGS_CIUDAD_PREMIUM_SLUGS } from '@/lib/landings-ciudad-premium'
 import BarcelonaConversionStrip from '@/components/BarcelonaConversionStrip'
 import AlquilerParticularesTopBanner from '@/components/marketing/AlquilerParticularesTopBanner'
+import GestorContactBanner from '@/components/GestorContactBanner'
+import GestorDanielSection from '@/components/GestorDanielSection'
+import { getGestorCopy } from '@/lib/gestoria-servicio-template'
 
 const BASE_URL = 'https://inmonest.com'
 
@@ -139,6 +146,23 @@ export default function ParticularesGestoriaCiudadLanding({
           : 'con contrato LAU blindado'
 
   const gestoriaBreadcrumbHref = ciudad === 'barcelona' ? '/gestoria/barcelona' : '/gestoria'
+
+  const isCompraventaSinAgencia =
+    variant === 'comprar-piso-sin-agencia' || variant === 'vender-piso'
+  const danielWaCompraventa =
+    variant === 'comprar-piso-sin-agencia'
+      ? `Hola Daniel, quiero comprar piso en ${nombre} sin agencia y necesito información`
+      : variant === 'vender-piso'
+        ? `Hola Daniel, quiero vender piso en ${nombre} sin comisión de agencia y necesito información`
+        : ''
+  const gestorServicioKey =
+    variant === 'comprar-piso-sin-agencia' ? 'ayuda-en-la-compra' : 'venta-completa-reserva-escritura'
+  const gestorServicioNombre =
+    variant === 'comprar-piso-sin-agencia'
+      ? 'Comprar piso sin agencia'
+      : variant === 'vender-piso'
+        ? 'Vender piso sin agencia'
+        : ''
 
   const faqMerged = [TRANSITION_FAQ, ...faqs.filter((f) => f.q !== TRANSITION_FAQ.q)]
 
@@ -282,6 +306,14 @@ export default function ParticularesGestoriaCiudadLanding({
                 Hub gestoría Barcelona
               </Link>
             )}
+            {isCompraventaSinAgencia && (
+              <a
+                href="#gestor-daniel"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
+              >
+                Hablar con Daniel
+              </a>
+            )}
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4">
@@ -301,9 +333,12 @@ export default function ParticularesGestoriaCiudadLanding({
 
       <section className="bg-amber-50 border-y border-amber-200/80">
         <div className="max-w-4xl mx-auto px-4 py-5 text-sm text-amber-950 leading-relaxed">
-          <strong>Inmonest ya no publica ni busca anuncios.</strong> Si alquilas o alquilas en {nombre} como
-          particular, nuestro servicio es jurídico: contrato LAU, arras, revisión y panel de cliente — sin
-          comisiones de intermediación inmobiliaria.
+          <strong>Inmonest ya no publica ni busca anuncios.</strong>{' '}
+          {variant === 'comprar-piso-sin-agencia'
+            ? `Si compras en ${nombre} como particular, nuestro servicio es jurídico: due diligence, arras y compra integral — sin comisiones de agencia.`
+            : variant === 'vender-piso'
+              ? `Si vendes en ${nombre} como particular, te ayudamos con arras, documentación y venta integral — sin comisiones de intermediación.`
+              : `Si alquilas en ${nombre} como particular, nuestro servicio es jurídico: contrato LAU, arras, revisión y panel de cliente — sin comisiones de intermediación inmobiliaria.`}
           {ciudad === 'barcelona' && (
             <>
               {' '}
@@ -320,6 +355,15 @@ export default function ParticularesGestoriaCiudadLanding({
       </section>
 
       {ciudad === 'barcelona' && <BarcelonaConversionStrip variant="portal" />}
+
+      {isCompraventaSinAgencia && (
+        <GestorContactBanner
+          title={`Contacta con Daniel — compraventa en ${nombre}`}
+          subtitle="Te explica reserva, arras, due diligence o venta integral. WhatsApp y teléfono directo. Lunes a viernes 9:00–19:00."
+          whatsappMessage={danielWaCompraventa}
+          imagePosition="left"
+        />
+      )}
 
       {mercado &&
         (variant === 'pisos' || variant === 'vender-piso' || variant === 'comprar-piso-sin-agencia') && (
@@ -348,6 +392,15 @@ export default function ParticularesGestoriaCiudadLanding({
 
       <ParticularesGestoriaServiciosCatalog ciudad={ciudad} nombre={nombre} />
 
+      {isCompraventaSinAgencia && (
+        <GestorContactBanner
+          title="¿No sabes qué servicio contratar primero?"
+          subtitle="Daniel revisa tu caso: si solo necesitas arras, pack documental o acompañamiento hasta escritura. Llama o escribe por WhatsApp."
+          whatsappMessage={danielWaCompraventa}
+          imagePosition="right"
+        />
+      )}
+
       <GestoriaAlquilerTramiteOnlineSection
         ciudadNombre={nombre}
         panelAnchorId="panel-gestoria-portal-ciudad"
@@ -366,7 +419,26 @@ export default function ParticularesGestoriaCiudadLanding({
       <GestoriaCiudadServiciosYPanel
         ciudadNombre={nombre}
         ciudadSlug={ciudad}
-        sectionIntro={`En ${nombre} cubrimos alquiler LAU, temporada, habitación y compraventa integral entre particulares: precio cerrado, bloques ilustrados y panel de seguimiento.`}
+        sectionIntro={
+          variant === 'comprar-piso-sin-agencia'
+            ? `En ${nombre} te acompañamos en compra entre particulares: ayuda en la compra, due diligence, arras y servicio integral hasta escritura — con precio cerrado y panel de seguimiento.`
+            : variant === 'vender-piso'
+              ? `En ${nombre} cubrimos venta entre particulares: arras, pack vendedor y servicio integral hasta escritura, con gestor asignado.`
+              : `En ${nombre} cubrimos alquiler LAU, temporada, habitación y compraventa integral entre particulares: precio cerrado, bloques ilustrados y panel de seguimiento.`
+        }
+        midJourneyContact={
+          isCompraventaSinAgencia
+            ? {
+                title: 'Antes de firmar arras, habla con Daniel',
+                subtitle:
+                  variant === 'comprar-piso-sin-agencia'
+                    ? `Revisa contigo nota simple, reserva y qué servicio encaja: ayuda en la compra (${precioLabel('ayuda-en-la-compra')}), due diligence o compra integral. Llama al ${GESTORIA_PHONE_DISPLAY} o WhatsApp.`
+                    : `Revisa contigo documentación de vendedor y packs: venta integral (687 €), pack vendedor (450 €) o solo arras. Llama al ${GESTORIA_PHONE_DISPLAY} o WhatsApp.`,
+                whatsappMessage: danielWaCompraventa,
+                imagePosition: 'left',
+              }
+            : undefined
+        }
       />
 
       <section className="bg-gray-50 py-14">
@@ -436,6 +508,15 @@ export default function ParticularesGestoriaCiudadLanding({
           </ol>
         </div>
       </section>
+
+      {isCompraventaSinAgencia && (
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-4">
+          <GestorDanielSection
+            copy={getGestorCopy(gestorServicioKey, gestorServicioNombre)}
+            whatsappMessage={danielWaCompraventa}
+          />
+        </div>
+      )}
 
       <section className="bg-gray-50 py-14">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

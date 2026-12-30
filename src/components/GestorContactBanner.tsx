@@ -60,7 +60,7 @@ export default function GestorContactBanner({
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
             >
-              WhatsApp
+              WhatsApp con Daniel
             </TrackedContactLink>
           </div>
         </GestoriaImageBanner>

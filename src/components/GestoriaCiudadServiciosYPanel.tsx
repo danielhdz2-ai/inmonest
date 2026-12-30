@@ -1,5 +1,6 @@
 import ContratosServiciosProfundos from '@/app/contratos-inmobiliarios/ContratosServiciosProfundos'
 import AgenciaGestoriaPanelDemo from '@/app/agencias/gestoria/AgenciaGestoriaPanelDemo'
+import GestorContactBanner from '@/components/GestorContactBanner'
 import { getContratosCiudadEnriquecimiento } from '@/lib/contratos-inmobiliarios-ciudad-enriquecimiento'
 import {
   getContratosInmobiliariosCiudad,
@@ -18,16 +19,25 @@ const CIUDADES_VENTA_LANDING = new Set([
   'valladolid',
 ])
 
+type MidJourneyContact = {
+  title?: string
+  subtitle?: string
+  whatsappMessage?: string
+  imagePosition?: 'left' | 'right'
+}
+
 type Props = {
   ciudadNombre: string
   ciudadSlug: string
   sectionIntro?: string
+  midJourneyContact?: MidJourneyContact
 }
 
 export default function GestoriaCiudadServiciosYPanel({
   ciudadNombre,
   ciudadSlug,
   sectionIntro,
+  midJourneyContact,
 }: Props) {
   const contratosConfig = isContratosInmobiliariosCiudad(ciudadSlug)
     ? getContratosInmobiliariosCiudad(ciudadSlug)
@@ -60,6 +70,14 @@ export default function GestoriaCiudadServiciosYPanel({
           ventaInfo: ventaHref,
         }}
       />
+      {midJourneyContact ? (
+        <GestorContactBanner
+          title={midJourneyContact.title}
+          subtitle={midJourneyContact.subtitle}
+          whatsappMessage={midJourneyContact.whatsappMessage}
+          imagePosition={midJourneyContact.imagePosition ?? 'right'}
+        />
+      ) : null}
       <AgenciaGestoriaPanelDemo audience="particular" ciudadNombre={ciudadNombre} />
     </>
   )
