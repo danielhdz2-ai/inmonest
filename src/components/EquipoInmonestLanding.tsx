@@ -3,13 +3,17 @@ import Link from 'next/link'
 import GestorContactBanner from '@/components/GestorContactBanner'
 import {
   EQUIPO_IMAGENES,
+  GESTORIA_COMPRA_INTEGRAL_HREF,
   MISSION_PILLARS,
   SELLOS_EQUIPO,
 } from '@/lib/equipo-inmonest'
+import { precioLabel } from '@/lib/gestoria-precios-ui'
 import { GESTORIA_PHONE_DISPLAY, GESTORIA_PHONE_HREF } from '@/lib/gestoria-contact'
 import TrackedContactLink from '@/components/TrackedContactLink'
 
 export default function EquipoInmonestLanding() {
+  const compraIntegralPrecio = precioLabel('compra-completa-reserva-escritura')
+
   return (
     <main className="min-h-screen bg-white">
       {/* Hero */}
@@ -292,7 +296,55 @@ export default function EquipoInmonestLanding() {
         imagePosition="right"
       />
 
-      <section className="py-12 bg-cream-50 text-center px-4">
+      {/* Acompañamiento de compra */}
+      <section className="py-16 md:py-20 bg-cream-50 border-t border-gold-100">
+        <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
+          <div className="order-2 lg:order-1">
+            <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">
+              Acompañamiento de compra
+            </p>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-5 leading-tight">
+              Del primer contacto con el piso a las llaves en tu mano
+            </h2>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              Comprar entre particulares no significa ir a ciegas. Revisamos documentación, te
+              orientamos en arras y reserva, coordinamos con la parte vendedora y te acompañamos hasta
+              la firma en notaría — con el mismo trato que ves en la foto: cercano, claro y sin presión
+              de agencia.
+            </p>
+            <p className="text-gray-600 leading-relaxed mb-8">
+              Nuestro servicio de compra integral cubre la gestoría completa de la operación: due
+              diligence, contratos, comunicación entre partes y seguimiento del expediente en panel
+              de cliente. Precio cerrado, sin comisión sobre el precio del inmueble.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={GESTORIA_COMPRA_INTEGRAL_HREF}
+                className="inline-flex items-center justify-center rounded-full bg-gold-500 px-6 py-3 text-sm font-bold text-white hover:bg-gold-600 transition-colors"
+              >
+                Compra integral — {compraIntegralPrecio}
+              </Link>
+              <Link
+                href="/gestoria/solicitar/compra-completa-reserva-escritura"
+                className="inline-flex items-center justify-center rounded-full border-2 border-gold-500/80 px-6 py-3 text-sm font-semibold text-gold-700 hover:bg-white transition-colors"
+              >
+                Solicitar acompañamiento
+              </Link>
+            </div>
+          </div>
+          <div className="relative aspect-[4/5] max-h-[560px] rounded-2xl overflow-hidden shadow-xl order-1 lg:order-2">
+            <Image
+              src={EQUIPO_IMAGENES.danielEntregaLlavesCompra}
+              alt="Daniel Hernández entrega las llaves a compradores tras el cierre con gestoría Inmonest"
+              fill
+              className="object-cover object-center"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-cream-50 text-center px-4 border-t border-gold-100/80">
         <p className="text-sm text-gray-500 mb-4">¿Buscabas la página corporativa anterior?</p>
         <Link href="/sobre-nosotros" className="text-gold-700 font-semibold hover:underline">
           Sobre nosotros (misión y datos) →

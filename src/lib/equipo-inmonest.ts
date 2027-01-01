@@ -9,7 +9,10 @@ export const EQUIPO_IMAGENES = {
   exitoNotaria1: '/gestor/exito1.jpg',
   exitoNotaria2: '/gestor/exito-notaria-2.jpeg',
   exitoNotaria3: '/gestor/exito-notaria-cierre.jpg',
+  danielEntregaLlavesCompra: '/gestor/daniel-entrega-llaves-compra.jpg',
 } as const
+
+export const GESTORIA_COMPRA_INTEGRAL_HREF = '/gestoria/compra-completa-reserva-escritura' as const
 
 export const SELLOS_EQUIPO = {
   api: { src: '/sellos-confianza/api.jpg', alt: 'Agente de la Propiedad Inmobiliaria (API)' },
