@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/lib/supabase/client'
 
@@ -21,6 +22,7 @@ const SIDEBAR_CONTRATOS = [
 ] as const
 
 const SIDEBAR_NAV = [
+  { label: 'Quiénes somos', href: '/quienes-somos', highlight: true },
   { label: 'Gestoría', href: '/gestoria' },
   { label: 'Servicios', href: '/servicios' },
   { label: 'Contratos por ciudad', href: '/contratos-inmobiliarios' },
@@ -44,6 +46,8 @@ const SERVICIOS_QUICK: Array<{ label: string; href: string; highlight?: boolean 
 ]
 
 export default function Navbar({ isLoggedIn = false, stickyShell = true }: NavbarProps) {
+  const pathname = usePathname()
+  const quienesSomosActive = pathname === '/quienes-somos'
   const [sideOpen, setSideOpen] = useState(false)
   const [serviciosOpen, setServiciosOpen] = useState(false)
   const [loggedIn, setLoggedIn] = useState(isLoggedIn)
@@ -127,6 +131,18 @@ export default function Navbar({ isLoggedIn = false, stickyShell = true }: Navba
               className="inline-flex items-center rounded-full bg-gold-500 text-white font-semibold hover:bg-gold-600 transition-colors whitespace-nowrap px-4 py-2 text-sm touch-manipulation"
             >
               Gestoría
+            </Link>
+
+            <Link
+              href="/quienes-somos"
+              aria-current={quienesSomosActive ? 'page' : undefined}
+              className={`inline-flex items-center rounded-full font-semibold transition-colors whitespace-nowrap px-4 py-2 text-sm touch-manipulation ${
+                quienesSomosActive
+                  ? 'bg-white text-gold-600 ring-2 ring-gold-500 shadow-sm'
+                  : 'border-2 border-gold-500/80 text-gold-600 hover:bg-cream-100'
+              }`}
+            >
+              Quiénes somos
             </Link>
 
             <div
@@ -272,7 +288,11 @@ export default function Navbar({ isLoggedIn = false, stickyShell = true }: Navba
               key={item.href}
               href={item.href}
               onClick={close}
-              className="flex items-center gap-3 px-6 py-3.5 text-sm font-medium text-gray-800 hover:bg-cream-100 hover:text-gold-500 transition-colors border-b border-gray-50 last:border-0"
+              className={`flex items-center gap-3 px-6 py-3.5 text-sm font-medium transition-colors border-b border-gray-50 last:border-0 ${
+                'highlight' in item && item.highlight
+                  ? 'text-gold-700 bg-cream-50 hover:bg-cream-100 font-semibold'
+                  : 'text-gray-800 hover:bg-cream-100 hover:text-gold-500'
+              }`}
             >
               {item.label}
             </Link>

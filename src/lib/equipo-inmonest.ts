@@ -1,0 +1,34 @@
+/** Fotos del equipo en /public/gestor (nombres sin espacios para URLs estables). */
+export const EQUIPO_IMAGENES = {
+  daniel: '/gestor/daniel-hernandez.png',
+  mariaJose: '/gestor/maria-jose-herrera.png',
+  duo: '/gestor/daniel-maria-jose.png',
+  danielOficina: '/gestor/daniel-oficina.png',
+  exitoNotaria1: '/gestor/exito1.jpg',
+  exitoNotaria2: '/gestor/exito-notaria-2.jpeg',
+  exitoNotaria3: '/gestor/exito-notaria-3.jfif',
+} as const
+
+export const SELLOS_EQUIPO = {
+  api: { src: '/sellos-confianza/api.jpg', alt: 'Agente de la Propiedad Inmobiliaria (API)' },
+  consejoGestores: {
+    src: '/sellos-confianza/banner-consejo.jpg',
+    alt: 'Consejo General de Colegios de Gestores Administrativos',
+  },
+  icab: { src: '/sellos-confianza/Logo-ICAB-2023-scaled.jpg', alt: 'Il·lustre Col·legi de l\'Advocacia de Barcelona (ICAB)' },
+} as const
+
+export const MISSION_PILLARS = [
+  {
+    title: 'Sin comisiones de agencia',
+    text: 'Precio cerrado por servicio: contratos, packs y compra o venta integral. Tú negocias; nosotros blindamos la parte jurídica.',
+  },
+  {
+    title: 'Gestoría + derecho inmobiliario',
+    text: 'Daniel (gestor administrativo y agente inmobiliario) y María José (abogada inmobiliaria) cubren operativa y defensa legal en el mismo equipo.',
+  },
+  {
+    title: 'Trato cercano en cada trámite',
+    text: 'WhatsApp, teléfono y panel de cliente. Explicamos en lenguaje claro lo que firmas antes de arras, LAU o escritura.',
+  },
+] as const

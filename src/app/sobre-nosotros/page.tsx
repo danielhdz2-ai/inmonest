@@ -54,6 +54,12 @@ export default function SobreNosotrosPage() {
       <Navbar />
       <WhatsAppButton />
 
+      <div className="bg-gold-500/10 border-b border-gold-200 text-center py-3 px-4 text-sm">
+        <Link href="/quienes-somos" className="font-semibold text-gold-800 hover:underline">
+          Conoce al equipo — Daniel Hernández y María José Herrera →
+        </Link>
+      </div>
+
       {/* Hero */}
       <section className="bg-gradient-to-br from-orange-50 to-white py-16 px-4">
         <div className="max-w-6xl mx-auto">

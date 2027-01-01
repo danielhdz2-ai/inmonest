@@ -55,6 +55,7 @@ const STATIC_CORE: MetadataRoute.Sitemap = [
     priority: 0.84,
   })),
   { url: `${BASE_URL}/sobre-nosotros`, changeFrequency: 'monthly', priority: 0.7 },
+  { url: `${BASE_URL}/quienes-somos`, changeFrequency: 'monthly', priority: 0.82 },
   { url: `${BASE_URL}/contacto`, changeFrequency: 'monthly', priority: 0.5 },
   { url: `${BASE_URL}/aviso-legal`, changeFrequency: 'yearly', priority: 0.2 },
   { url: `${BASE_URL}/privacidad`, changeFrequency: 'yearly', priority: 0.2 },
