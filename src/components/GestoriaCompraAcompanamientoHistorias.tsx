@@ -1,6 +1,7 @@
-import Image from 'next/image'
 import Link from 'next/link'
+import EquipoNotariaFotoContenida from '@/components/EquipoNotariaFotoContenida'
 import {
+  EQUIPO_EXITO_NOTARIA_SIZES,
   EQUIPO_IMAGENES,
   GESTORIA_COMPRA_INTEGRAL_HREF,
 } from '@/lib/equipo-inmonest'
@@ -11,35 +12,8 @@ type Props = {
   ciudadNombre?: string
 }
 
-const NOTARIA_CIERRE = { w: 1024, h: 460 }
-const NOTARIA_MESA = { w: 1599, h: 1103 }
-const LLAVES = { w: 1024, h: 1536 }
-
-function HistoriaFoto({
-  src,
-  alt,
-  width,
-  height,
-}: {
-  src: string
-  alt: string
-  width: number
-  height: number
-}) {
-  return (
-    <div className="flex w-full items-center justify-center rounded-2xl bg-gray-50 p-2 ring-1 ring-black/5 shadow-sm">
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        quality={90}
-        className="h-auto w-full max-w-full object-contain rounded-xl"
-        sizes="(max-width: 768px) 100vw, 520px"
-      />
-    </div>
-  )
-}
+const mobileCtaRow =
+  'flex flex-col sm:flex-row flex-wrap gap-3 [&_a]:w-full sm:[&_a]:w-auto [&_a]:min-h-11 [&_a]:justify-center'
 
 export default function GestoriaCompraAcompanamientoHistorias({ ciudadNombre }: Props) {
   const compraIntegralPrecio = precioLabel('compra-completa-reserva-escritura')
@@ -47,13 +21,16 @@ export default function GestoriaCompraAcompanamientoHistorias({ ciudadNombre }: 
 
   return (
     <div className="border-t border-gold-100" aria-labelledby="gestoria-compra-historias">
-      <section className="py-14 sm:py-16 bg-cream-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div className="order-2 lg:order-1">
+      <section className="py-10 sm:py-14 md:py-16 bg-cream-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-14 items-center">
+          <div className="order-2 lg:order-1 min-w-0">
             <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">
               Acompañamiento de compra
             </p>
-            <h2 id="gestoria-compra-historias" className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4 leading-tight">
+            <h2
+              id="gestoria-compra-historias"
+              className="text-xl sm:text-2xl md:text-3xl font-extrabold text-gray-900 mb-4 leading-tight"
+            >
               Del primer contacto con el piso a las llaves en tu mano
             </h2>
             <p className="text-gray-600 leading-relaxed mb-4 text-sm sm:text-base">
@@ -66,7 +43,7 @@ export default function GestoriaCompraAcompanamientoHistorias({ ciudadNombre }: 
               ayudarte a llegar a <strong className="font-semibold text-gray-800">escritura pública</strong> para que
               el inmueble sea tuyo con garantías. Precio cerrado, sin comisión sobre el precio del piso.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className={mobileCtaRow}>
               <Link
                 href={GESTORIA_COMPRA_INTEGRAL_HREF}
                 className="inline-flex items-center justify-center rounded-full bg-gold-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-gold-600 transition-colors"
@@ -81,28 +58,28 @@ export default function GestoriaCompraAcompanamientoHistorias({ ciudadNombre }: 
               </Link>
             </div>
           </div>
-          <div className="order-1 lg:order-2">
-            <HistoriaFoto
+          <div className="order-1 lg:order-2 w-full">
+            <EquipoNotariaFotoContenida
               src={EQUIPO_IMAGENES.danielEntregaLlavesCompra}
               alt="Daniel Hernández de Inmonest entrega las llaves a compradores tras el cierre"
-              width={LLAVES.w}
-              height={LLAVES.h}
+              size={EQUIPO_EXITO_NOTARIA_SIZES.llaves}
+              layout="feature"
             />
           </div>
         </div>
       </section>
 
-      <section className="py-14 sm:py-16 bg-white border-t border-gold-100/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <HistoriaFoto
+      <section className="py-10 sm:py-14 md:py-16 bg-white border-t border-gold-100/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-14 items-center">
+          <EquipoNotariaFotoContenida
             src={EQUIPO_IMAGENES.exitoNotaria3}
             alt="Compradores con las llaves tras firmar en notaría con gestoría Inmonest"
-            width={NOTARIA_CIERRE.w}
-            height={NOTARIA_CIERRE.h}
+            size={EQUIPO_EXITO_NOTARIA_SIZES.exito3}
+            layout="feature"
           />
-          <div>
+          <div className="min-w-0">
             <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">Caso real · notaría</p>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 mb-4 leading-snug">
+            <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-gray-900 mb-4 leading-snug">
               El objetivo es que firmes tranquilo y salgas con las llaves
             </h3>
             <p className="text-gray-600 leading-relaxed mb-4 text-sm sm:text-base">
@@ -118,11 +95,11 @@ export default function GestoriaCompraAcompanamientoHistorias({ ciudadNombre }: 
         </div>
       </section>
 
-      <section className="py-14 sm:py-16 bg-cream-50 border-t border-gold-100/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div className="order-2 lg:order-1">
+      <section className="py-10 sm:py-14 md:py-16 bg-cream-50 border-t border-gold-100/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-14 items-center">
+          <div className="order-2 lg:order-1 min-w-0">
             <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">Servicio al cliente</p>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 mb-4 leading-snug">
+            <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-gray-900 mb-4 leading-snug">
               Contigo en cada fase, en mesa y en el día a día
             </h3>
             <p className="text-gray-600 leading-relaxed mb-4 text-sm sm:text-base">
@@ -139,12 +116,12 @@ export default function GestoriaCompraAcompanamientoHistorias({ ciudadNombre }: 
               </Link>
             </p>
           </div>
-          <div className="order-1 lg:order-2">
-            <HistoriaFoto
+          <div className="order-1 lg:order-2 w-full">
+            <EquipoNotariaFotoContenida
               src={EQUIPO_IMAGENES.exitoNotaria2}
               alt="Reunión de compraventa con Daniel y clientes en despacho notarial"
-              width={NOTARIA_MESA.w}
-              height={NOTARIA_MESA.h}
+              size={EQUIPO_EXITO_NOTARIA_SIZES.exito2}
+              layout="feature"
             />
           </div>
         </div>

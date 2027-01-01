@@ -50,6 +50,14 @@ export const EQUIPO_NOTARIA_GALERIA = [
   },
 ] as const
 
+export function equipoExitoSizeForSrc(src: string): (typeof EQUIPO_EXITO_NOTARIA_SIZES)[keyof typeof EQUIPO_EXITO_NOTARIA_SIZES] {
+  if (src === EQUIPO_IMAGENES.exitoNotaria1) return EQUIPO_EXITO_NOTARIA_SIZES.exito1
+  if (src === EQUIPO_IMAGENES.exitoNotaria2) return EQUIPO_EXITO_NOTARIA_SIZES.exito2
+  if (src === EQUIPO_IMAGENES.exitoNotaria3) return EQUIPO_EXITO_NOTARIA_SIZES.exito3
+  if (src === EQUIPO_IMAGENES.danielEntregaLlavesCompra) return EQUIPO_EXITO_NOTARIA_SIZES.llaves
+  return EQUIPO_EXITO_NOTARIA_SIZES.exito1
+}
+
 export const GESTORIA_COMPRA_INTEGRAL_HREF = '/gestoria/compra-completa-reserva-escritura' as const
 
 export const SELLOS_EQUIPO = {

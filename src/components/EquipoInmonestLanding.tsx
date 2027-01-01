@@ -10,35 +10,16 @@ import {
   GESTORIA_COMPRA_INTEGRAL_HREF,
   MISSION_PILLARS,
   SELLOS_EQUIPO,
+  equipoExitoSizeForSrc,
 } from '@/lib/equipo-inmonest'
 import { GESTOR_BANNER_DANIEL } from '@/lib/gestores-inmonest'
 import { precioLabel } from '@/lib/gestoria-precios-ui'
 import { GESTORIA_PHONE_DISPLAY, GESTORIA_PHONE_HREF } from '@/lib/gestoria-contact'
 import TrackedContactLink from '@/components/TrackedContactLink'
+import EquipoNotariaFotoContenida from '@/components/EquipoNotariaFotoContenida'
 
-function EquipoNotariaFotoContenida({
-  src,
-  alt,
-  size,
-}: {
-  src: string
-  alt: string
-  size: { width: number; height: number }
-}) {
-  return (
-    <div className="flex w-full items-center justify-center rounded-2xl bg-gray-50 p-2 shadow-lg ring-1 ring-black/5">
-      <Image
-        src={src}
-        alt={alt}
-        width={size.width}
-        height={size.height}
-        quality={90}
-        className="h-auto w-full max-w-full object-contain rounded-xl"
-        sizes="(max-width: 1024px) 100vw, 520px"
-      />
-    </div>
-  )
-}
+const mobileCtaRow =
+  'flex flex-col sm:flex-row flex-wrap gap-3 [&_a]:w-full sm:[&_a]:w-auto [&_a]:min-h-11 [&_a]:justify-center'
 
 export default function EquipoInmonestLanding() {
   const compraIntegralPrecio = precioLabel('compra-completa-reserva-escritura')
@@ -82,20 +63,24 @@ export default function EquipoInmonestLanding() {
             </div>
           </div>
 
-          <div className="relative order-1 lg:order-2 flex min-h-[420px] items-center justify-center bg-black lg:min-h-[min(88vh,820px)]">
-            <div className="relative flex w-full max-w-[610px] items-center justify-center lg:h-full lg:max-w-none">
+          <div className="relative order-1 lg:order-2 flex min-h-0 items-center justify-center bg-black py-6 sm:py-8 lg:min-h-[min(88vh,820px)] lg:py-0">
+            <div className="relative flex w-full max-w-[min(100vw,610px)] items-center justify-center px-3 sm:px-4 lg:h-full lg:max-w-none lg:px-0">
               <Image
                 src={EQUIPO_IMAGENES.duoProtocolos}
                 alt="Daniel Hernández y María José Herrera, fundadores de Inmonest, ante archivos de protocolo notarial"
                 width={EQUIPO_HERO_PROTOCOLOS_SIZE.width}
                 height={EQUIPO_HERO_PROTOCOLOS_SIZE.height}
                 priority
-                quality={92}
-                className="h-auto w-full max-h-[min(72vh,820px)] max-w-[610px] object-contain object-center lg:max-h-full lg:w-[610px] lg:max-w-[610px]"
-                sizes="(max-width: 610px) 100vw, 610px"
+                quality={88}
+                className="h-auto w-full max-h-[min(62vh,640px)] max-w-[min(100%,610px)] object-contain object-center sm:max-h-[min(68vh,720px)] lg:max-h-full lg:w-[610px] lg:max-w-[610px]"
+                sizes="(max-width: 640px) min(100vw, 610px), 610px"
               />
               <div
-                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 sm:w-24 lg:w-28 bg-gradient-to-r from-black to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-black to-transparent lg:hidden"
+                aria-hidden
+              />
+              <div
+                className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-20 sm:w-24 lg:block lg:w-28 bg-gradient-to-r from-black to-transparent"
                 aria-hidden
               />
             </div>
@@ -210,9 +195,9 @@ export default function EquipoInmonestLanding() {
       </section>
 
       {/* Por qué fundamos Inmonest */}
-      <section className="py-16 md:py-20 bg-white border-y border-gold-100">
-        <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div>
+      <section className="py-10 sm:py-16 md:py-20 bg-white border-y border-gold-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-14 items-center">
+          <div className="min-w-0 order-2 lg:order-1">
             <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">
               Por qué creamos Inmonest
             </p>
@@ -244,15 +229,17 @@ export default function EquipoInmonestLanding() {
             </Link>
           </div>
 
-          <div className="flex justify-center lg:justify-end">
+          <div className="order-1 lg:order-2 flex justify-center lg:justify-end w-full">
             <Image
               src={EQUIPO_IMAGENES.duoProtocolosLandscape}
               alt="Daniel Hernández y María José Herrera, fundadores de Inmonest, ante archivos de protocolo notarial"
               width={EQUIPO_PORQUE_PROTOCOLOS_SIZE.width}
               height={EQUIPO_PORQUE_PROTOCOLOS_SIZE.height}
-              quality={92}
-              className="h-auto w-full max-w-[1024px] rounded-2xl shadow-lg ring-1 ring-black/5"
-              sizes="(max-width: 1024px) 100vw, 560px"
+              quality={85}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full max-w-[min(100%,1024px)] max-h-[min(52vw,280px)] sm:max-h-none object-contain rounded-2xl shadow-lg ring-1 ring-black/5"
+              sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 1024px) 90vw, 560px"
             />
           </div>
         </div>
@@ -305,56 +292,46 @@ export default function EquipoInmonestLanding() {
         </div>
       </section>
 
-      {/* Éxitos notaría — tres en fila, foto entera + texto bajo cada una */}
-      <section className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2 text-center">Operaciones que llegan a notaría</h2>
-          <p className="text-center text-gray-500 text-sm mb-10 max-w-2xl mx-auto leading-relaxed">
+      {/* Éxitos notaría — tres en fila (móvil: una debajo de otra), foto entera + texto */}
+      <section className="py-10 sm:py-14 md:py-16 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2 text-center px-1">
+            Operaciones que llegan a notaría
+          </h2>
+          <p className="text-center text-gray-500 text-sm sm:text-[15px] mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed px-1">
             Particulares que cierran compraventa con contratos preparados por nuestro equipo — sin
             intermediarios que se queden con miles de euros en comisión. En cada foto hay un comprador
             al que hemos ayudado a escriturar con garantías y trato transparente.
           </p>
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-            {EQUIPO_NOTARIA_GALERIA.map((item) => {
-              const size =
-                item.src === EQUIPO_IMAGENES.exitoNotaria1
-                  ? EQUIPO_EXITO_NOTARIA_SIZES.exito1
-                  : item.src === EQUIPO_IMAGENES.exitoNotaria2
-                    ? EQUIPO_EXITO_NOTARIA_SIZES.exito2
-                    : EQUIPO_EXITO_NOTARIA_SIZES.exito3
-              return (
-                <figure key={item.src} className="flex flex-col h-full">
-                  <div className="flex min-h-[220px] flex-1 items-center justify-center rounded-xl bg-gray-50 p-2 shadow-md ring-1 ring-black/5">
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      width={size.width}
-                      height={size.height}
-                      quality={90}
-                      className="h-auto w-full max-h-[280px] object-contain rounded-lg"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                  </div>
-                  <figcaption className="mt-4 text-left">
-                    <p className="text-sm font-bold text-gray-900 mb-2">{item.titulo}</p>
-                    <p className="text-sm text-gray-600 leading-relaxed">{item.texto}</p>
-                  </figcaption>
-                </figure>
-              )
-            })}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-8">
+            {EQUIPO_NOTARIA_GALERIA.map((item) => (
+              <figure key={item.src} className="flex flex-col h-full max-w-lg mx-auto w-full md:max-w-none">
+                <EquipoNotariaFotoContenida
+                  src={item.src}
+                  alt={item.alt}
+                  size={equipoExitoSizeForSrc(item.src)}
+                  layout="gallery"
+                />
+                <figcaption className="mt-4 text-left">
+                  <p className="text-sm font-bold text-gray-900 mb-2">{item.titulo}</p>
+                  <p className="text-sm text-gray-600 leading-relaxed">{item.texto}</p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Vocación + servicio al comprador — bloques apilados, imagen y texto en dos columnas */}
-      <section className="py-14 sm:py-16 bg-cream-50 border-t border-gold-100/80">
-        <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <section className="py-10 sm:py-14 md:py-16 bg-cream-50 border-t border-gold-100/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-14 items-center">
           <EquipoNotariaFotoContenida
             src={EQUIPO_IMAGENES.exitoNotaria3}
             alt="Daniel con compradores en notaría tras preparar la compraventa"
             size={EQUIPO_EXITO_NOTARIA_SIZES.exito3}
+            layout="feature"
           />
-          <div>
+          <div className="min-w-0">
             <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">Nuestra vocación</p>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-gray-900 mb-4 leading-snug">
               Un servicio inmobiliario justo, claro y transparente
@@ -377,16 +354,16 @@ export default function EquipoInmonestLanding() {
               <li>Trato honesto a vendedor y comprador en todo el proceso</li>
               <li>Coordinación con banco, gestoría y notaría hasta el cierre</li>
             </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className={`mt-8 ${mobileCtaRow}`}>
               <Link
                 href="/gestoria"
-                className="rounded-full bg-gold-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 transition-colors"
+                className="inline-flex rounded-full bg-gold-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 transition-colors"
               >
                 Empezar ahora
               </Link>
               <Link
                 href="/gestoria/comprar-piso-sin-agencia"
-                className="rounded-full border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-800 hover:bg-white transition-colors"
+                className="inline-flex rounded-full border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-800 hover:bg-white transition-colors"
               >
                 Comprar sin agencia
               </Link>
@@ -395,14 +372,15 @@ export default function EquipoInmonestLanding() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-16 bg-white border-t border-gold-100/80">
-        <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <section className="py-10 sm:py-14 md:py-16 bg-white border-t border-gold-100/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-14 items-center">
           <EquipoNotariaFotoContenida
             src={EQUIPO_IMAGENES.exitoNotaria2}
             alt="Equipo y clientes en reunión previa a la firma en notaría"
             size={EQUIPO_EXITO_NOTARIA_SIZES.exito2}
+            layout="feature"
           />
-          <div>
+          <div className="min-w-0">
             <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">Servicio al cliente</p>
             <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 mb-2 leading-snug">
               Contigo en cada fase
@@ -435,27 +413,27 @@ export default function EquipoInmonestLanding() {
       />
 
       {/* Acompañamiento de compra */}
-      <section className="py-16 md:py-20 bg-cream-50 border-t border-gold-100">
-        <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
-          <div className="order-2 lg:order-1">
+      <section className="py-10 sm:py-16 md:py-20 bg-cream-50 border-t border-gold-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
+          <div className="order-2 lg:order-1 min-w-0">
             <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">
               Acompañamiento de compra
             </p>
             <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-5 leading-tight">
               Del primer contacto con el piso a las llaves en tu mano
             </h2>
-            <p className="text-gray-600 leading-relaxed mb-4">
+            <p className="text-gray-600 leading-relaxed mb-4 text-sm sm:text-base">
               Comprar entre particulares no significa ir a ciegas. Revisamos documentación, te
               orientamos en arras y reserva, coordinamos con la parte vendedora y te acompañamos hasta
               la firma en notaría — con el mismo trato que ves en la foto: cercano, claro y sin presión
               de agencia.
             </p>
-            <p className="text-gray-600 leading-relaxed mb-8">
+            <p className="text-gray-600 leading-relaxed mb-8 text-sm sm:text-base">
               Nuestro servicio de compra integral cubre la gestoría completa de la operación: due
               diligence, contratos, comunicación entre partes y seguimiento del expediente en panel
               de cliente. Precio cerrado, sin comisión sobre el precio del inmueble.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className={mobileCtaRow}>
               <Link
                 href={GESTORIA_COMPRA_INTEGRAL_HREF}
                 className="inline-flex items-center justify-center rounded-full bg-gold-500 px-6 py-3 text-sm font-bold text-white hover:bg-gold-600 transition-colors"
@@ -470,11 +448,12 @@ export default function EquipoInmonestLanding() {
               </Link>
             </div>
           </div>
-          <div className="order-1 lg:order-2">
+          <div className="order-1 lg:order-2 w-full">
             <EquipoNotariaFotoContenida
               src={EQUIPO_IMAGENES.danielEntregaLlavesCompra}
               alt="Daniel Hernández entrega las llaves a compradores tras el cierre con gestoría Inmonest"
               size={EQUIPO_EXITO_NOTARIA_SIZES.llaves}
+              layout="feature"
             />
           </div>
         </div>
