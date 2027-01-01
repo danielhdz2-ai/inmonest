@@ -3,6 +3,7 @@ import Link from 'next/link'
 import GestorContactBanner from '@/components/GestorContactBanner'
 import {
   EQUIPO_HERO_PROTOCOLOS_SIZE,
+  EQUIPO_PORQUE_PROTOCOLOS_SIZE,
   EQUIPO_IMAGENES,
   GESTORIA_COMPRA_INTEGRAL_HREF,
   MISSION_PILLARS,
@@ -184,38 +185,50 @@ export default function EquipoInmonestLanding() {
 
       {/* Por qué fundamos Inmonest */}
       <section className="py-16 md:py-20 bg-white border-y border-gold-100">
-        <div className="max-w-3xl mx-auto px-4 lg:max-w-4xl">
-          <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3 text-center lg:text-left">
-            Por qué creamos Inmonest
-          </p>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-5 leading-tight text-center lg:text-left">
-            Salir de la dinámica de las agencias convencionales — y ofrecer un servicio justo
-          </h2>
-          <p className="text-gray-600 leading-relaxed mb-4 text-center lg:text-left">
-            Un gestor inmobiliario y una abogada inmobiliaria, unidos para que compradores y vendedores
-            tengan las mismas garantías que una gran inmobiliaria, sin comisiones abusivas ni malas
-            praxis del sector.
-          </p>
-          <p className="text-gray-600 leading-relaxed mb-6 text-center lg:text-left">
-            Inmonest nació para que puedas comprar, vender o alquilar con precio transparente,
-            contratos pensados para tu caso y acompañamiento hasta notaría. La ética, la moral y la
-            transparencia no son eslóganes: son la base de cada expediente.
-          </p>
-          <ul className="flex flex-wrap justify-center lg:justify-start gap-2 mb-8">
-            {['Ética', 'Transparencia', 'Equidad comprador y vendedor'].map((label) => (
-              <li
-                key={label}
-                className="rounded-full bg-cream-50 border border-gold-200/80 px-4 py-1.5 text-xs font-semibold text-gold-800"
-              >
-                {label}
-              </li>
-            ))}
-          </ul>
-          <p className="text-center lg:text-left">
+        <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <div>
+            <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">
+              Por qué creamos Inmonest
+            </p>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-5 leading-tight">
+              Salir de la dinámica de las agencias convencionales — y ofrecer un servicio justo
+            </h2>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              Un gestor inmobiliario y una abogada inmobiliaria, unidos para que compradores y vendedores
+              tengan las mismas garantías que una gran inmobiliaria, sin comisiones abusivas ni malas
+              praxis del sector.
+            </p>
+            <p className="text-gray-600 leading-relaxed mb-6">
+              Inmonest nació para que puedas comprar, vender o alquilar con precio transparente,
+              contratos pensados para tu caso y acompañamiento hasta notaría. La ética, la moral y la
+              transparencia no son eslóganes: son la base de cada expediente.
+            </p>
+            <ul className="flex flex-wrap gap-2 mb-8">
+              {['Ética', 'Transparencia', 'Equidad comprador y vendedor'].map((label) => (
+                <li
+                  key={label}
+                  className="rounded-full bg-cream-50 border border-gold-200/80 px-4 py-1.5 text-xs font-semibold text-gold-800"
+                >
+                  {label}
+                </li>
+              ))}
+            </ul>
             <Link href="/sobre-nosotros" className="text-gold-700 font-semibold text-sm hover:underline">
               Misión y datos de Inmonest →
             </Link>
-          </p>
+          </div>
+
+          <div className="flex justify-center lg:justify-end">
+            <Image
+              src={EQUIPO_IMAGENES.duoProtocolosLandscape}
+              alt="Daniel Hernández y María José Herrera, fundadores de Inmonest, ante archivos de protocolo notarial"
+              width={EQUIPO_PORQUE_PROTOCOLOS_SIZE.width}
+              height={EQUIPO_PORQUE_PROTOCOLOS_SIZE.height}
+              quality={92}
+              className="h-auto w-full max-w-[1024px] rounded-2xl shadow-lg ring-1 ring-black/5"
+              sizes="(max-width: 1024px) 100vw, 560px"
+            />
+          </div>
         </div>
       </section>
 

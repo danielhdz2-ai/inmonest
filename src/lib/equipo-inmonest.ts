@@ -5,6 +5,8 @@ export const EQUIPO_IMAGENES = {
   duo: '/gestor/daniel-maria-jose.png',
   /** Fundadores ante protocolo — hero y bloques (vertical). */
   duoProtocolos: '/gestor/daniel-maria-jose-protocolos-vertical.jpg',
+  /** Apretón de manos ante protocolo — bloque «Por qué creamos Inmonest». */
+  duoProtocolosLandscape: '/gestor/daniel-maria-jose-protocolos-landscape.jpg',
   danielOficina: '/gestor/daniel-oficina.png',
   exitoNotaria1: '/gestor/exito1.jpg',
   exitoNotaria2: '/gestor/exito-notaria-2.jpeg',
@@ -14,6 +16,7 @@ export const EQUIPO_IMAGENES = {
 
 /** Píxeles nativos de la foto vertical del hero (no ampliar por encima en CSS). */
 export const EQUIPO_HERO_PROTOCOLOS_SIZE = { width: 610, height: 1024 } as const
+export const EQUIPO_PORQUE_PROTOCOLOS_SIZE = { width: 1024, height: 768 } as const
 
 export const GESTORIA_COMPRA_INTEGRAL_HREF = '/gestoria/compra-completa-reserva-escritura' as const
 
