@@ -16,18 +16,37 @@ export default function EquipoInmonestLanding() {
 
   return (
     <main className="min-h-screen bg-white">
-      {/* Hero — texto + imagen fundadores completa (sin recorte ni marco) */}
-      <section className="bg-cream-50 border-b border-gold-100">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 items-center">
-          <div className="order-2 lg:order-1 px-4 py-12 sm:py-16 lg:py-20 lg:pr-10 xl:pr-14">
-            <p className="text-gold-600 text-xs font-bold uppercase tracking-[0.2em] mb-4">
+      {/* Hero oscuro + difuminado; imagen fundadores completa (contain, sin marco) */}
+      <section className="relative bg-slate-950 text-white overflow-hidden">
+        <div className="absolute inset-0 flex items-center justify-center lg:justify-end lg:pe-6 xl:pe-10 pointer-events-none">
+          <Image
+            src={EQUIPO_IMAGENES.duoProtocolos}
+            alt="Daniel Hernández y María José Herrera, fundadores de Inmonest, ante archivos de protocolo notarial"
+            width={1024}
+            height={768}
+            priority
+            className="w-auto h-auto max-h-[min(52vh,380px)] sm:max-h-[min(58vh,440px)] lg:max-h-[min(82vh,620px)] max-w-[100%] lg:max-w-[min(58vw,820px)] object-contain opacity-95"
+            sizes="(max-width: 1024px) 100vw, 58vw"
+          />
+        </div>
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-black from-[22%] via-black/90 via-[48%] to-black/35 lg:to-black/10"
+          aria-hidden
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/40 lg:from-black/25 lg:to-transparent"
+          aria-hidden
+        />
+        <div className="relative max-w-7xl mx-auto px-4 py-20 sm:py-24 md:py-32 grid lg:grid-cols-2 gap-10 items-center">
+          <div className="z-10 max-w-xl lg:max-w-none">
+            <p className="text-gold-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">
               Fundadores de Inmonest · quiénes somos
             </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-gray-900 leading-tight mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-6">
               Gestoría inmobiliaria para particulares:{' '}
-              <span className="text-gold-600">equitativa, económica y con garantías</span>
+              <span className="text-gold-300">equitativa, económica y con garantías</span>
             </h1>
-            <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-8 max-w-xl">
+            <p className="text-lg text-white/80 leading-relaxed mb-8">
               Daniel Hernández y María José Herrera fundaron Inmonest para que compradores y vendedores
               puedan cerrar operaciones sin depender de las malas prácticas de las agencias: comisiones
               abusivas, presión comercial y contratos genéricos. Gestoría y abogacía inmobiliaria al
@@ -44,23 +63,13 @@ export default function EquipoInmonestLanding() {
                 event="click_phone"
                 city="gestoria"
                 href={GESTORIA_PHONE_HREF}
-                className="inline-flex items-center justify-center rounded-full border-2 border-gold-500/80 px-6 py-3 text-sm font-semibold text-gold-700 hover:bg-white transition-colors"
+                className="inline-flex items-center justify-center rounded-full border border-white/35 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
               >
                 Llamar — {GESTORIA_PHONE_DISPLAY}
               </TrackedContactLink>
             </div>
           </div>
-          <div className="order-1 lg:order-2 flex items-center justify-center bg-[#dde3d6] px-3 py-6 sm:py-8 lg:py-10 lg:min-h-[420px]">
-            <Image
-              src={EQUIPO_IMAGENES.duoProtocolos}
-              alt="Daniel Hernández y María José Herrera, fundadores de Inmonest, ante archivos de protocolo notarial"
-              width={1024}
-              height={768}
-              priority
-              className="w-full h-auto max-h-[min(72vh,640px)] object-contain"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-          </div>
+          <div className="hidden lg:block" aria-hidden />
         </div>
       </section>
 
