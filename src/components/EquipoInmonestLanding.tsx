@@ -17,27 +17,11 @@ export default function EquipoInmonestLanding() {
 
   return (
     <main className="min-h-screen bg-white">
-      {/* Hero negro: imagen completa a la derecha; difuminado solo en el borde del panel de texto */}
-      <section className="relative overflow-hidden min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex items-center bg-black text-white">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={EQUIPO_IMAGENES.duoProtocolos}
-            alt="Daniel Hernández y María José Herrera, fundadores de Inmonest, ante archivos de protocolo notarial"
-            fill
-            priority
-            className="object-contain object-[76%_center] sm:object-[82%_center] lg:object-[right_center]"
-            sizes="100vw"
-          />
-        </div>
-
-        <div className="relative z-10 flex w-full min-h-[inherit] items-center">
-          <div className="relative w-full sm:max-w-[88%] lg:max-w-[min(52rem,58%)] xl:max-w-[min(50rem,54%)] min-h-[inherit] flex items-center px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
-            <div className="absolute inset-0 bg-black" aria-hidden />
-            <div
-              className="absolute top-0 bottom-0 right-0 w-16 sm:w-20 lg:w-28 translate-x-full bg-gradient-to-r from-black to-transparent"
-              aria-hidden
-            />
-            <div className="relative max-w-xl sm:max-w-lg lg:max-w-xl text-left">
+      {/* Hero: columna negra + foto vertical; difuminado solo donde empieza la imagen */}
+      <section className="bg-black text-white">
+        <div className="grid lg:grid-cols-2 lg:min-h-[min(92vh,820px)]">
+          <div className="relative z-20 flex items-center bg-black px-4 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24 order-2 lg:order-1">
+            <div className="max-w-xl">
               <p className="text-gold-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">
                 Fundadores de Inmonest · quiénes somos
               </p>
@@ -45,7 +29,7 @@ export default function EquipoInmonestLanding() {
                 Gestoría inmobiliaria para particulares:{' '}
                 <span className="text-gold-300">equitativa, económica y con garantías</span>
               </h1>
-              <p className="text-lg text-white/75 max-w-xl leading-relaxed mb-8">
+              <p className="text-lg text-white/75 leading-relaxed mb-8">
                 Daniel Hernández y María José Herrera fundaron Inmonest para que compradores y vendedores
                 puedan cerrar operaciones sin depender de las malas prácticas de las agencias: comisiones
                 abusivas, presión comercial y contratos genéricos. Gestoría y abogacía inmobiliaria al
@@ -68,6 +52,27 @@ export default function EquipoInmonestLanding() {
                 </TrackedContactLink>
               </div>
             </div>
+          </div>
+
+          <div className="relative order-1 lg:order-2 min-h-[min(58vh,560px)] lg:min-h-full bg-black">
+            <Image
+              src={EQUIPO_IMAGENES.duoProtocolos}
+              alt="Daniel Hernández y María José Herrera, fundadores de Inmonest, ante archivos de protocolo notarial"
+              width={610}
+              height={1024}
+              priority
+              quality={90}
+              className="h-full w-full object-cover object-[center_22%]"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[28%] min-w-[5.5rem] max-w-[11rem] sm:max-w-[13rem] bg-gradient-to-r from-black via-black/70 to-transparent"
+              aria-hidden
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-black/80 to-transparent lg:hidden"
+              aria-hidden
+            />
           </div>
         </div>
       </section>

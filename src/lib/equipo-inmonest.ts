@@ -3,8 +3,8 @@ export const EQUIPO_IMAGENES = {
   daniel: '/gestor/daniel-hernandez.png',
   mariaJose: '/gestor/maria-jose-herrera.png',
   duo: '/gestor/daniel-maria-jose.png',
-  /** Fundadores ante archivos protocolo — sección «por qué existe Inmonest». */
-  duoProtocolos: '/gestor/daniel-maria-jose-protocolos.jpg',
+  /** Fundadores ante protocolo — hero y bloques (vertical, alta resolución). */
+  duoProtocolos: '/gestor/daniel-maria-jose-protocolos-vertical.jpg',
   danielOficina: '/gestor/daniel-oficina.png',
   exitoNotaria1: '/gestor/exito1.jpg',
   exitoNotaria2: '/gestor/exito-notaria-2.jpeg',

@@ -12,7 +12,7 @@ export const GESTOR_MARIA_JOSE_HERRERA = {
 
 /** Imagen fija del módulo «Cómo trabajamos» en landings de gestoría (servicio nacional). */
 export const GESTORIA_COMO_TRABAJAMOS_IMAGEN = {
-  src: '/gestor/daniel-maria-jose-protocolos.jpg',
+  src: '/gestor/daniel-maria-jose-protocolos-vertical.jpg',
   alt: 'Daniel Hernández y María José Herrera, fundadores de Inmonest',
 } as const
 

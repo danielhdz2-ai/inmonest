@@ -38,8 +38,8 @@ export function GestoriaImageBanner({
 }: GestoriaImageBannerProps) {
   const gradientToContent =
     imagePosition === 'right'
-      ? 'bg-gradient-to-r from-black via-black/55 to-transparent'
-      : 'bg-gradient-to-l from-black via-black/55 to-transparent'
+      ? 'bg-gradient-to-r from-black/85 via-black/40 to-transparent lg:opacity-0'
+      : 'bg-gradient-to-l from-black/85 via-black/40 to-transparent lg:opacity-0'
 
   const mobileGradient = 'bg-gradient-to-t from-black via-black/40 to-black/20'
 
@@ -61,10 +61,18 @@ export function GestoriaImageBanner({
         alt={imageAlt}
         fill
         className={imageClassName}
+        quality={90}
         sizes="(max-width: 1024px) 100vw, 440px"
       />
+      <div
+        className={cn(
+          'absolute inset-y-0 z-[1] hidden w-16 bg-gradient-to-r from-black to-transparent sm:w-20 lg:block',
+          imagePosition === 'right' ? 'left-0' : 'right-0 bg-gradient-to-l',
+        )}
+        aria-hidden
+      />
       <div className={cn('absolute inset-0 lg:hidden', mobileGradient)} />
-      <div className={cn('absolute inset-0 hidden lg:block', gradientToContent)} />
+      <div className={cn('absolute inset-0 lg:hidden', gradientToContent)} />
     </div>
   )
 
