@@ -269,26 +269,33 @@ export default function EquipoInmonestLanding() {
             Particulares que cierran compraventa con contratos preparados por nuestro equipo — sin
             intermediarios que se queden con miles de euros en comisión.
           </p>
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-3 gap-4 md:items-stretch">
             {[
-              { src: EQUIPO_IMAGENES.exitoNotaria1, alt: 'Firma y asesoramiento en operación inmobiliaria' },
-              { src: EQUIPO_IMAGENES.exitoNotaria2, alt: 'Reunión de compraventa ante notaría' },
+              {
+                src: EQUIPO_IMAGENES.exitoNotaria1,
+                alt: 'Firma y asesoramiento en operación inmobiliaria',
+                frameClass: 'aspect-[4/3]',
+                imgClass: 'object-cover object-center',
+              },
+              {
+                src: EQUIPO_IMAGENES.exitoNotaria2,
+                alt: 'Reunión de compraventa ante notaría',
+                frameClass: 'aspect-[4/3]',
+                imgClass: 'object-cover object-center',
+              },
               {
                 src: EQUIPO_IMAGENES.exitoNotaria3,
                 alt: 'Compradores reciben las llaves tras firmar en notaría con Inmonest',
+                frameClass: 'aspect-[1024/460] md:aspect-auto md:min-h-0 md:h-full',
+                imgClass: 'object-contain object-center',
+                shellClass: 'bg-gray-50',
               },
             ].map((img) => (
               <div
                 key={img.src}
-                className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-md bg-gray-100 flex items-center justify-center"
+                className={`relative rounded-xl overflow-hidden shadow-md ${img.frameClass} ${img.shellClass ?? ''}`}
               >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  className="object-contain object-center p-1"
-                  sizes="33vw"
-                />
+                <Image src={img.src} alt={img.alt} fill className={img.imgClass} sizes="33vw" />
               </div>
             ))}
           </div>
