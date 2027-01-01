@@ -278,8 +278,17 @@ export default function EquipoInmonestLanding() {
                 alt: 'Compradores reciben las llaves tras firmar en notaría con Inmonest',
               },
             ].map((img) => (
-              <div key={img.src} className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-md">
-                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="33vw" />
+              <div
+                key={img.src}
+                className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-md bg-gray-100 flex items-center justify-center"
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  className="object-contain object-center p-1"
+                  sizes="33vw"
+                />
               </div>
             ))}
           </div>
