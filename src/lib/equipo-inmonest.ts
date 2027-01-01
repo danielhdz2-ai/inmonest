@@ -3,7 +3,7 @@ export const EQUIPO_IMAGENES = {
   daniel: '/gestor/daniel-hernandez.png',
   mariaJose: '/gestor/maria-jose-herrera.png',
   duo: '/gestor/daniel-maria-jose.png',
-  /** Fundadores ante protocolo — hero y bloques (vertical, alta resolución). */
+  /** Fundadores ante protocolo — hero y bloques (vertical). */
   duoProtocolos: '/gestor/daniel-maria-jose-protocolos-vertical.jpg',
   danielOficina: '/gestor/daniel-oficina.png',
   exitoNotaria1: '/gestor/exito1.jpg',
@@ -11,6 +11,9 @@ export const EQUIPO_IMAGENES = {
   exitoNotaria3: '/gestor/exito-notaria-cierre.jpg',
   danielEntregaLlavesCompra: '/gestor/daniel-entrega-llaves-compra.jpg',
 } as const
+
+/** Píxeles nativos de la foto vertical del hero (no ampliar por encima en CSS). */
+export const EQUIPO_HERO_PROTOCOLOS_SIZE = { width: 610, height: 1024 } as const
 
 export const GESTORIA_COMPRA_INTEGRAL_HREF = '/gestoria/compra-completa-reserva-escritura' as const
 

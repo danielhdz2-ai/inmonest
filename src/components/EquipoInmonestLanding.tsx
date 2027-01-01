@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import GestorContactBanner from '@/components/GestorContactBanner'
 import {
+  EQUIPO_HERO_PROTOCOLOS_SIZE,
   EQUIPO_IMAGENES,
   GESTORIA_COMPRA_INTEGRAL_HREF,
   MISSION_PILLARS,
@@ -17,10 +18,10 @@ export default function EquipoInmonestLanding() {
 
   return (
     <main className="min-h-screen bg-white">
-      {/* Hero: columna negra + foto vertical; difuminado solo donde empieza la imagen */}
+      {/* Hero: negro + foto vertical a tamaño nativo (sin ampliar) + difuminado en el borde */}
       <section className="bg-black text-white">
-        <div className="grid lg:grid-cols-2 lg:min-h-[min(92vh,820px)]">
-          <div className="relative z-20 flex items-center bg-black px-4 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24 order-2 lg:order-1">
+        <div className="mx-auto grid max-w-[1280px] lg:grid-cols-[minmax(0,1fr)_610px] lg:items-stretch lg:min-h-[min(88vh,820px)]">
+          <div className="relative z-20 flex items-center px-4 sm:px-10 lg:px-12 py-14 sm:py-16 lg:py-20 order-2 lg:order-1">
             <div className="max-w-xl">
               <p className="text-gold-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">
                 Fundadores de Inmonest · quiénes somos
@@ -54,25 +55,23 @@ export default function EquipoInmonestLanding() {
             </div>
           </div>
 
-          <div className="relative order-1 lg:order-2 min-h-[min(58vh,560px)] lg:min-h-full bg-black">
-            <Image
-              src={EQUIPO_IMAGENES.duoProtocolos}
-              alt="Daniel Hernández y María José Herrera, fundadores de Inmonest, ante archivos de protocolo notarial"
-              width={610}
-              height={1024}
-              priority
-              quality={90}
-              className="h-full w-full object-cover object-[center_22%]"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-            <div
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[28%] min-w-[5.5rem] max-w-[11rem] sm:max-w-[13rem] bg-gradient-to-r from-black via-black/70 to-transparent"
-              aria-hidden
-            />
-            <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-black/80 to-transparent lg:hidden"
-              aria-hidden
-            />
+          <div className="relative order-1 lg:order-2 flex min-h-[420px] items-center justify-center bg-black lg:min-h-[min(88vh,820px)]">
+            <div className="relative flex w-full max-w-[610px] items-center justify-center lg:h-full lg:max-w-none">
+              <Image
+                src={EQUIPO_IMAGENES.duoProtocolos}
+                alt="Daniel Hernández y María José Herrera, fundadores de Inmonest, ante archivos de protocolo notarial"
+                width={EQUIPO_HERO_PROTOCOLOS_SIZE.width}
+                height={EQUIPO_HERO_PROTOCOLOS_SIZE.height}
+                priority
+                quality={92}
+                className="h-auto w-full max-h-[min(72vh,820px)] max-w-[610px] object-contain object-center lg:max-h-full lg:w-[610px] lg:max-w-[610px]"
+                sizes="(max-width: 610px) 100vw, 610px"
+              />
+              <div
+                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 sm:w-24 lg:w-28 bg-gradient-to-r from-black to-transparent"
+                aria-hidden
+              />
+            </div>
           </div>
         </div>
       </section>
