@@ -1,6 +1,11 @@
 import Image from 'next/image'
 import TrackedContactLink from '@/components/TrackedContactLink'
-import { GESTOR_DANIEL_HERNANDEZ } from '@/lib/gestores-inmonest'
+import {
+  GESTOR_DANIEL_HERNANDEZ,
+  GESTOR_MARIA_JOSE_HERRERA,
+  GESTORIA_COMO_TRABAJAMOS_DANIEL_IMAGEN,
+} from '@/lib/gestores-inmonest'
+import { GESTORIA_PHONE_DISPLAY, GESTORIA_PHONE_HREF } from '@/lib/gestoria-contact'
 
 type Props = {
   ciudad: string
@@ -16,7 +21,7 @@ const PASOS = [
   },
   {
     num: '02',
-    titulo: 'Un gestor de Inmonest te atiende',
+    titulo: 'Daniel o María José te atienden',
     desc: 'Despejamos dudas legales (fianza, duración, señal, hipoteca…). Te explicamos qué necesitas realmente.',
   },
   {
@@ -32,26 +37,27 @@ const PASOS = [
 ]
 
 export default function ComoTrabajamosContrato({ ciudad, ciudadSlug, servicio }: Props) {
+  const servicioLabel = servicio === 'alquiler' ? 'contrato de alquiler' : 'contrato de arras'
   const wa = encodeURIComponent(
-    servicio === 'alquiler'
-      ? `Hola, necesito info sobre el contrato de alquiler en ${ciudad}`
-      : `Hola, necesito info sobre el contrato de arras en ${ciudad}`,
+    `Hola, necesito info sobre el ${servicioLabel} en ${ciudad}. Quiero hablar con Daniel o María José.`,
   )
 
   return (
     <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-      <div className="relative h-64 sm:h-80 lg:h-full min-h-[280px] rounded-2xl overflow-hidden">
+      <div className="relative h-72 sm:h-96 lg:h-full min-h-[300px] rounded-2xl overflow-hidden bg-black">
         <Image
-          src={GESTOR_DANIEL_HERNANDEZ.foto}
-          alt={`${GESTOR_DANIEL_HERNANDEZ.nombre} atendiendo consultas en ${ciudad}`}
+          src={GESTORIA_COMO_TRABAJAMOS_DANIEL_IMAGEN.src}
+          alt={`${GESTORIA_COMO_TRABAJAMOS_DANIEL_IMAGEN.alt} — atención en ${ciudad}`}
           fill
-          className="object-cover object-top"
+          className="object-contain object-center"
           sizes="(max-width: 1024px) 100vw, 50vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
         <div className="absolute bottom-4 left-4 right-4 text-white">
           <p className="text-sm font-semibold">{GESTOR_DANIEL_HERNANDEZ.nombre}</p>
-          <p className="text-xs text-white/80">Resuelve dudas antes de contratar · {ciudad}</p>
+          <p className="text-xs text-white/80">
+            Contacta con Daniel o con María José · {ciudad}
+          </p>
         </div>
       </div>
 
@@ -61,9 +67,9 @@ export default function ComoTrabajamosContrato({ ciudad, ciudadSlug, servicio }:
           Primero hablas con un gestor. Después decides.
         </h2>
         <p className="text-gray-600 mb-6 leading-relaxed">
-          No vendemos plantillas: te atendemos como gestoría inmobiliaria especializada. La idea es simple — llamas,
-          resolvemos dudas del {servicio === 'alquiler' ? 'alquiler' : 'contrato de arras'} en {ciudad}, y solo si te
-          encaja contratas la redacción.
+          No vendemos plantillas: te atendemos como gestoría inmobiliaria especializada. Llamas, resolvemos dudas del{' '}
+          {servicio === 'alquiler' ? 'alquiler' : 'contrato de arras'} en {ciudad}, y solo si te encaja contratas la
+          redacción.
         </p>
 
         <ol className="space-y-4 mb-6">
@@ -80,14 +86,18 @@ export default function ComoTrabajamosContrato({ ciudad, ciudadSlug, servicio }:
           ))}
         </ol>
 
+        <p className="text-sm text-gray-600 mb-4">
+          Teléfono y WhatsApp directos — {GESTOR_DANIEL_HERNANDEZ.nombre} o {GESTOR_MARIA_JOSE_HERRERA.nombre}.
+        </p>
+
         <div className="flex flex-wrap gap-3">
           <TrackedContactLink
             event="click_phone"
             city={ciudadSlug}
-            href="tel:+34745022862"
+            href={GESTORIA_PHONE_HREF}
             className="inline-flex items-center gap-2 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-bold px-5 py-3 text-sm"
           >
-            Llama a tu gestor — 745 022 862
+            Llamar — {GESTORIA_PHONE_DISPLAY}
           </TrackedContactLink>
           <TrackedContactLink
             event="click_whatsapp"
@@ -97,7 +107,7 @@ export default function ComoTrabajamosContrato({ ciudad, ciudadSlug, servicio }:
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl border border-green-600 text-green-700 hover:bg-green-50 font-semibold px-5 py-3 text-sm"
           >
-            WhatsApp
+            WhatsApp con Daniel o María José
           </TrackedContactLink>
         </div>
       </div>

@@ -1,7 +1,12 @@
 import Image from 'next/image'
 import TrackedContactLink from '@/components/TrackedContactLink'
 import { getComoTrabajamosIntro } from '@/lib/gestoria-servicio-contexto'
-import { GESTOR_CARMEN_GUTIERREZ } from '@/lib/gestores-inmonest'
+import {
+  GESTOR_DANIEL_HERNANDEZ,
+  GESTOR_MARIA_JOSE_HERRERA,
+  GESTORIA_COMO_TRABAJAMOS_IMAGEN,
+} from '@/lib/gestores-inmonest'
+import { GESTORIA_PHONE_DISPLAY, GESTORIA_PHONE_HREF } from '@/lib/gestoria-contact'
 
 type Props = {
   servicioSlug: string
@@ -16,8 +21,8 @@ const PASOS = [
   },
   {
     num: '02',
-    titulo: 'Un gestor de Inmonest te atiende',
-    desc: 'Despejamos dudas legales antes de que pagues. Te explicamos qué necesitas realmente y si este servicio encaja con tu situación.',
+    titulo: 'Daniel o María José te atienden',
+    desc: 'Gestoría y abogacía inmobiliaria en el mismo equipo: resolvemos dudas legales antes de que pagues y vemos si este servicio encaja contigo.',
   },
   {
     num: '03',
@@ -34,23 +39,25 @@ const PASOS = [
 export default function ComoTrabajamosGestoria({ servicioSlug, servicioNombre }: Props) {
   const intro = getComoTrabajamosIntro(servicioSlug, servicioNombre)
   const wa = encodeURIComponent(
-    `Hola Carmen, tengo dudas sobre ${servicioNombre} antes de contratar`,
+    `Hola, tengo dudas sobre ${servicioNombre} antes de contratar. Quiero hablar con Daniel o María José.`,
   )
 
   return (
     <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-      <div className="relative h-64 sm:h-80 lg:h-full min-h-[280px] rounded-2xl overflow-hidden">
+      <div className="relative h-72 sm:h-96 lg:h-full min-h-[300px] rounded-2xl overflow-hidden bg-black">
         <Image
-          src={GESTOR_CARMEN_GUTIERREZ.foto}
-          alt={`${GESTOR_CARMEN_GUTIERREZ.nombre}, gestora Inmonest en Andalucia`}
+          src={GESTORIA_COMO_TRABAJAMOS_IMAGEN.src}
+          alt={GESTORIA_COMO_TRABAJAMOS_IMAGEN.alt}
           fill
-          className="object-cover object-top"
+          className="object-contain object-center"
           sizes="(max-width: 1024px) 100vw, 50vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
         <div className="absolute bottom-4 left-4 right-4 text-white">
-          <p className="text-sm font-semibold">Carmen Gutierrez — Gestora Inmonest (Andalucia)</p>
-          <p className="text-xs text-white/80">Gestoría inmobiliaria — cuéntanos tu caso</p>
+          <p className="text-sm font-semibold">
+            {GESTOR_DANIEL_HERNANDEZ.nombre} · {GESTOR_MARIA_JOSE_HERRERA.nombre}
+          </p>
+          <p className="text-xs text-white/80">Contacta con Daniel o con María José antes de contratar</p>
         </div>
       </div>
 
@@ -77,22 +84,28 @@ export default function ComoTrabajamosGestoria({ servicioSlug, servicioNombre }:
           ))}
         </ol>
 
+        <p className="text-sm text-gray-600 mb-4">
+          Teléfono y WhatsApp directos — te responde el equipo de gestoría (Daniel o María José).
+        </p>
+
         <div className="flex flex-wrap gap-3">
           <TrackedContactLink
             event="click_phone"
-            href="tel:+34745022862"
+            city="gestoria"
+            href={GESTORIA_PHONE_HREF}
             className="inline-flex items-center gap-2 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-bold px-5 py-3 text-sm"
           >
-            Llama a tu gestor — 745 022 862
+            Llamar — {GESTORIA_PHONE_DISPLAY}
           </TrackedContactLink>
           <TrackedContactLink
             event="click_whatsapp"
+            city="gestoria"
             href={`https://wa.me/34745022862?text=${wa}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl border border-green-600 text-green-700 hover:bg-green-50 font-semibold px-5 py-3 text-sm"
           >
-            WhatsApp
+            WhatsApp con Daniel o María José
           </TrackedContactLink>
         </div>
       </div>
