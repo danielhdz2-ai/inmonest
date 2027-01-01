@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import TrackedContactLink from '@/components/TrackedContactLink'
 import { getComoTrabajamosIntro } from '@/lib/gestoria-servicio-contexto'
+import { GESTOR_CARMEN_GUTIERREZ } from '@/lib/gestores-inmonest'
 
 type Props = {
   servicioSlug: string
@@ -40,10 +41,10 @@ export default function ComoTrabajamosGestoria({ servicioSlug, servicioNombre }:
     <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
       <div className="relative h-64 sm:h-80 lg:h-full min-h-[280px] rounded-2xl overflow-hidden">
         <Image
-          src="/gestor/gestora.jpg"
-          alt="Carmen Gutierrez, gestora Inmonest en Andalucia"
+          src={GESTOR_CARMEN_GUTIERREZ.foto}
+          alt={`${GESTOR_CARMEN_GUTIERREZ.nombre}, gestora Inmonest en Andalucia`}
           fill
-          className="object-cover object-center"
+          className="object-cover object-top"
           sizes="(max-width: 1024px) 100vw, 50vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />

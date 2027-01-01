@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import TrackedContactLink from '@/components/TrackedContactLink'
+import { GESTOR_DANIEL_HERNANDEZ } from '@/lib/gestores-inmonest'
 
 type Props = {
   ciudad: string
@@ -41,15 +42,15 @@ export default function ComoTrabajamosContrato({ ciudad, ciudadSlug, servicio }:
     <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
       <div className="relative h-64 sm:h-80 lg:h-full min-h-[280px] rounded-2xl overflow-hidden">
         <Image
-          src="/gestor/gestora.jpg"
-          alt={`Gestor inmobiliario Inmonest atendiendo consultas en ${ciudad}`}
+          src={GESTOR_DANIEL_HERNANDEZ.foto}
+          alt={`${GESTOR_DANIEL_HERNANDEZ.nombre} atendiendo consultas en ${ciudad}`}
           fill
-          className="object-cover object-center"
+          className="object-cover object-top"
           sizes="(max-width: 1024px) 100vw, 50vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
         <div className="absolute bottom-4 left-4 right-4 text-white">
-          <p className="text-sm font-semibold">Tu gestor Inmonest</p>
+          <p className="text-sm font-semibold">{GESTOR_DANIEL_HERNANDEZ.nombre}</p>
           <p className="text-xs text-white/80">Resuelve dudas antes de contratar · {ciudad}</p>
         </div>
       </div>

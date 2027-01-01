@@ -9,6 +9,7 @@ type GestoriaImageBannerProps = {
   size?: 'lg' | 'md' | 'sm'
   /** Columna estrecha (ficha piso): imagen arriba, texto abajo — evita recorte lateral */
   stacked?: boolean
+  imageClassName?: string
   className?: string
   children: React.ReactNode
 }
@@ -31,6 +32,7 @@ export function GestoriaImageBanner({
   imagePosition = 'right',
   size = 'md',
   stacked = false,
+  imageClassName = 'object-cover object-center',
   className,
   children,
 }: GestoriaImageBannerProps) {
@@ -54,7 +56,13 @@ export function GestoriaImageBanner({
           (imagePosition === 'left' ? 'order-first lg:order-first' : 'order-first lg:order-last'),
       )}
     >
-      <Image src={imageSrc} alt={imageAlt} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 440px" />
+      <Image
+        src={imageSrc}
+        alt={imageAlt}
+        fill
+        className={imageClassName}
+        sizes="(max-width: 1024px) 100vw, 440px"
+      />
       <div className={cn('absolute inset-0 lg:hidden', mobileGradient)} />
       <div className={cn('absolute inset-0 hidden lg:block', gradientToContent)} />
     </div>

@@ -15,6 +15,9 @@ type GestorContactBannerProps = {
   title?: string
   subtitle?: string
   imagePosition?: 'left' | 'right'
+  imageSrc?: string
+  imageAlt?: string
+  imageClassName?: string
 }
 
 const WA_NUMBER = '34745022862'
@@ -24,6 +27,9 @@ export default function GestorContactBanner({
   title = 'Habla con tu gestoría inmobiliaria',
   subtitle = 'Te explicamos el proceso, resolvemos dudas y te informamos sin compromiso. Lunes a viernes 9:00–19:00.',
   imagePosition = 'left',
+  imageSrc = GESTORIA_LLAMADA_BANNER.src,
+  imageAlt = GESTORIA_LLAMADA_BANNER.alt,
+  imageClassName,
 }: GestorContactBannerProps) {
   const pathname = usePathname() ?? '/'
   const message = whatsappMessage ?? gestoriaWhatsAppMessageForPath(pathname)
@@ -33,8 +39,9 @@ export default function GestorContactBanner({
     <section className="py-12 px-4">
       <div className="max-w-5xl mx-auto">
         <GestoriaImageBanner
-          imageSrc={GESTORIA_LLAMADA_BANNER.src}
-          imageAlt={GESTORIA_LLAMADA_BANNER.alt}
+          imageSrc={imageSrc}
+          imageAlt={imageAlt}
+          imageClassName={imageClassName ?? 'object-cover object-center'}
           imagePosition={imagePosition}
           size="md"
         >

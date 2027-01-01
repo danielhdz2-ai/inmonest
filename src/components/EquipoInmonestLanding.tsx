@@ -7,6 +7,7 @@ import {
   MISSION_PILLARS,
   SELLOS_EQUIPO,
 } from '@/lib/equipo-inmonest'
+import { GESTOR_BANNER_DANIEL } from '@/lib/gestores-inmonest'
 import { precioLabel } from '@/lib/gestoria-precios-ui'
 import { GESTORIA_PHONE_DISPLAY, GESTORIA_PHONE_HREF } from '@/lib/gestoria-contact'
 import TrackedContactLink from '@/components/TrackedContactLink'
@@ -217,12 +218,12 @@ export default function EquipoInmonestLanding() {
       {/* Daniel en oficina — servicio y atención */}
       <section className="py-16 bg-slate-900 text-white">
         <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
-          <div className="relative aspect-[4/3] sm:aspect-video rounded-2xl overflow-hidden shadow-2xl">
+          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
             <Image
               src={EQUIPO_IMAGENES.danielOficina}
               alt="Daniel Hernández atendiendo a clientes de gestoría inmobiliaria"
               fill
-              className="object-cover object-[50%_18%] sm:object-[50%_22%]"
+              className="object-cover object-[52%_8%]"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           </div>
@@ -269,33 +270,33 @@ export default function EquipoInmonestLanding() {
             Particulares que cierran compraventa con contratos preparados por nuestro equipo — sin
             intermediarios que se queden con miles de euros en comisión.
           </p>
-          <div className="grid md:grid-cols-3 gap-4 md:items-stretch">
+          <div className="grid md:grid-cols-3 gap-4">
             {[
               {
                 src: EQUIPO_IMAGENES.exitoNotaria1,
                 alt: 'Firma y asesoramiento en operación inmobiliaria',
-                frameClass: 'aspect-[4/3]',
-                imgClass: 'object-cover object-center',
               },
               {
                 src: EQUIPO_IMAGENES.exitoNotaria2,
                 alt: 'Reunión de compraventa ante notaría',
-                frameClass: 'aspect-[4/3]',
-                imgClass: 'object-cover object-center',
               },
               {
                 src: EQUIPO_IMAGENES.exitoNotaria3,
                 alt: 'Compradores reciben las llaves tras firmar en notaría con Inmonest',
-                frameClass: 'aspect-[1024/460] md:aspect-auto md:min-h-0 md:h-full',
-                imgClass: 'object-contain object-center',
-                shellClass: 'bg-gray-50',
               },
             ].map((img) => (
-              <div
-                key={img.src}
-                className={`relative rounded-xl overflow-hidden shadow-md ${img.frameClass} ${img.shellClass ?? ''}`}
-              >
-                <Image src={img.src} alt={img.alt} fill className={img.imgClass} sizes="33vw" />
+              <div key={img.src} className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-md">
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  className={
+                    img.src === EQUIPO_IMAGENES.exitoNotaria3
+                      ? 'object-cover object-[36%_center]'
+                      : 'object-cover object-center'
+                  }
+                  sizes="33vw"
+                />
               </div>
             ))}
           </div>
@@ -307,6 +308,9 @@ export default function EquipoInmonestLanding() {
         subtitle="Daniel y el equipo te orientan sin compromiso. Teléfono y WhatsApp directos."
         whatsappMessage="Hola Daniel, quiero conocer los servicios de gestoría de Inmonest"
         imagePosition="right"
+        imageSrc={GESTOR_BANNER_DANIEL.src}
+        imageAlt={GESTOR_BANNER_DANIEL.alt}
+        imageClassName="object-cover object-[52%_12%]"
       />
 
       {/* Acompañamiento de compra */}

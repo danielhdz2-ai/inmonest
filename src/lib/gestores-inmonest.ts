@@ -12,6 +12,13 @@ export const GESTOR_MARIA_JOSE_HERRERA = {
 
 export const GESTOR_CARMEN_GUTIERREZ = {
   nombre: 'Carmen Gutierrez',
-  foto: '/gestor/gestora.jpg',
+  /** Sustituye cuando exista retrato propio en /public/gestor */
+  foto: '/gestor-experto-oficina.jpg',
   rol: 'Gestora Inmonest (Andalucia)',
+} as const
+
+/** Banner «cómo trabajamos» / contacto cuando toca mostrar al gestor (Daniel). */
+export const GESTOR_BANNER_DANIEL = {
+  src: '/gestor/daniel-oficina.png',
+  alt: 'Daniel Hernández, gestor inmobiliario Inmonest',
 } as const
