@@ -18,6 +18,38 @@ export const EQUIPO_IMAGENES = {
 export const EQUIPO_HERO_PROTOCOLOS_SIZE = { width: 610, height: 1024 } as const
 export const EQUIPO_PORQUE_PROTOCOLOS_SIZE = { width: 1024, height: 768 } as const
 
+/** Tamaños nativos aproximados — no ampliar en CSS (object-contain). */
+export const EQUIPO_EXITO_NOTARIA_SIZES = {
+  exito1: { width: 1024, height: 768 },
+  exito2: { width: 1599, height: 1103 },
+  exito3: { width: 1024, height: 460 },
+  llaves: { width: 1024, height: 1536 },
+} as const
+
+export const EQUIPO_NOTARIA_GALERIA = [
+  {
+    src: EQUIPO_IMAGENES.exitoNotaria1,
+    alt: 'Familia y gestoría Inmonest tras cerrar la compraventa en notaría',
+    titulo: 'Cuidamos al comprador desde el arranque',
+    texto:
+      'Revisamos documentación y contratos antes de que firmes arras: el objetivo es que compres con garantías reales, no con prisas ni letra pequeña que solo entiende un abogado.',
+  },
+  {
+    src: EQUIPO_IMAGENES.exitoNotaria2,
+    alt: 'Reunión de compraventa con Daniel y clientes en despacho notarial',
+    titulo: 'Transparencia en mesa y en el día a día',
+    texto:
+      'Explicamos plazos, hipoteca y certificados con trato cercano. Sabes qué firmas y por qué; honorarios y alcance del servicio quedan cerrados al empezar, sin sorpresas de agencia.',
+  },
+  {
+    src: EQUIPO_IMAGENES.exitoNotaria3,
+    alt: 'Compradores con las llaves tras firmar escritura pública con Inmonest',
+    titulo: 'Llegar a escriturar con éxito',
+    texto:
+      'Coordinamos con vendedor, banco y notaría para que el expediente llegue al protocolo completo. Esto es lo que buscamos: escritura pública firmada y llaves en tu mano, con tranquilidad.',
+  },
+] as const
+
 export const GESTORIA_COMPRA_INTEGRAL_HREF = '/gestoria/compra-completa-reserva-escritura' as const
 
 export const SELLOS_EQUIPO = {

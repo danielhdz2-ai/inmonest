@@ -4,7 +4,9 @@ import GestorContactBanner from '@/components/GestorContactBanner'
 import {
   EQUIPO_HERO_PROTOCOLOS_SIZE,
   EQUIPO_PORQUE_PROTOCOLOS_SIZE,
+  EQUIPO_EXITO_NOTARIA_SIZES,
   EQUIPO_IMAGENES,
+  EQUIPO_NOTARIA_GALERIA,
   GESTORIA_COMPRA_INTEGRAL_HREF,
   MISSION_PILLARS,
   SELLOS_EQUIPO,
@@ -13,6 +15,30 @@ import { GESTOR_BANNER_DANIEL } from '@/lib/gestores-inmonest'
 import { precioLabel } from '@/lib/gestoria-precios-ui'
 import { GESTORIA_PHONE_DISPLAY, GESTORIA_PHONE_HREF } from '@/lib/gestoria-contact'
 import TrackedContactLink from '@/components/TrackedContactLink'
+
+function EquipoNotariaFotoContenida({
+  src,
+  alt,
+  size,
+}: {
+  src: string
+  alt: string
+  size: { width: number; height: number }
+}) {
+  return (
+    <div className="flex w-full items-center justify-center rounded-2xl bg-gray-50 p-2 shadow-lg ring-1 ring-black/5">
+      <Image
+        src={src}
+        alt={alt}
+        width={size.width}
+        height={size.height}
+        quality={90}
+        className="h-auto w-full max-w-full object-contain rounded-xl"
+        sizes="(max-width: 1024px) 100vw, 520px"
+      />
+    </div>
+  )
+}
 
 export default function EquipoInmonestLanding() {
   const compraIntegralPrecio = precioLabel('compra-completa-reserva-escritura')
@@ -279,43 +305,121 @@ export default function EquipoInmonestLanding() {
         </div>
       </section>
 
-      {/* Éxitos notaría */}
-      <section className="py-16">
+      {/* Éxitos notaría — tres en fila, foto entera + texto bajo cada una */}
+      <section className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-2xl font-bold text-gray-900 mb-2 text-center">Operaciones que llegan a notaría</h2>
-          <p className="text-center text-gray-500 text-sm mb-10 max-w-xl mx-auto">
+          <p className="text-center text-gray-500 text-sm mb-10 max-w-2xl mx-auto leading-relaxed">
             Particulares que cierran compraventa con contratos preparados por nuestro equipo — sin
-            intermediarios que se queden con miles de euros en comisión.
+            intermediarios que se queden con miles de euros en comisión. En cada foto hay un comprador
+            al que hemos ayudado a escriturar con garantías y trato transparente.
           </p>
-          <div className="grid md:grid-cols-3 gap-4">
-            {[
-              {
-                src: EQUIPO_IMAGENES.exitoNotaria1,
-                alt: 'Firma y asesoramiento en operación inmobiliaria',
-              },
-              {
-                src: EQUIPO_IMAGENES.exitoNotaria2,
-                alt: 'Reunión de compraventa ante notaría',
-              },
-              {
-                src: EQUIPO_IMAGENES.exitoNotaria3,
-                alt: 'Compradores reciben las llaves tras firmar en notaría con Inmonest',
-              },
-            ].map((img) => (
-              <div key={img.src} className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-md">
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  className={
-                    img.src === EQUIPO_IMAGENES.exitoNotaria3
-                      ? 'object-cover object-[36%_center]'
-                      : 'object-cover object-center'
-                  }
-                  sizes="33vw"
-                />
-              </div>
-            ))}
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+            {EQUIPO_NOTARIA_GALERIA.map((item) => {
+              const size =
+                item.src === EQUIPO_IMAGENES.exitoNotaria1
+                  ? EQUIPO_EXITO_NOTARIA_SIZES.exito1
+                  : item.src === EQUIPO_IMAGENES.exitoNotaria2
+                    ? EQUIPO_EXITO_NOTARIA_SIZES.exito2
+                    : EQUIPO_EXITO_NOTARIA_SIZES.exito3
+              return (
+                <figure key={item.src} className="flex flex-col h-full">
+                  <div className="flex min-h-[220px] flex-1 items-center justify-center rounded-xl bg-gray-50 p-2 shadow-md ring-1 ring-black/5">
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      width={size.width}
+                      height={size.height}
+                      quality={90}
+                      className="h-auto w-full max-h-[280px] object-contain rounded-lg"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                  </div>
+                  <figcaption className="mt-4 text-left">
+                    <p className="text-sm font-bold text-gray-900 mb-2">{item.titulo}</p>
+                    <p className="text-sm text-gray-600 leading-relaxed">{item.texto}</p>
+                  </figcaption>
+                </figure>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Vocación + servicio al comprador — bloques apilados, imagen y texto en dos columnas */}
+      <section className="py-14 sm:py-16 bg-cream-50 border-t border-gold-100/80">
+        <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <EquipoNotariaFotoContenida
+            src={EQUIPO_IMAGENES.exitoNotaria3}
+            alt="Daniel con compradores en notaría tras preparar la compraventa"
+            size={EQUIPO_EXITO_NOTARIA_SIZES.exito3}
+          />
+          <div>
+            <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">Nuestra vocación</p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-gray-900 mb-4 leading-snug">
+              Un servicio inmobiliario justo, claro y transparente
+            </h2>
+            <p className="text-gray-800 font-medium mb-4">
+              En Inmonest esto es vocación, no solo una transacción.
+            </p>
+            <p className="text-gray-600 leading-relaxed mb-4 text-sm sm:text-base">
+              <strong className="font-semibold text-gray-800">Cuidar al comprador</strong> significa
+              anticipar riesgos en registros, comunidad y contratos; decirte qué está incluido en el
+              precio fijo y qué depende de notaría o impuestos. Sin letra pequeña ni comisión oculta
+              sobre el precio del piso.
+            </p>
+            <p className="text-gray-600 leading-relaxed mb-6 text-sm sm:text-base">
+              Te acompañamos hasta que la escritura pública quede firmada: nuestra medida de éxito es
+              que consigas escriturar con todas las garantías y un trato cercano en cada llamada.
+            </p>
+            <ul className="space-y-3 text-sm text-gray-700 border-l-2 border-gold-400/80 pl-4">
+              <li>Honorarios transparentes: precio fijo acordado al empezar</li>
+              <li>Trato honesto a vendedor y comprador en todo el proceso</li>
+              <li>Coordinación con banco, gestoría y notaría hasta el cierre</li>
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/gestoria"
+                className="rounded-full bg-gold-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gold-700 transition-colors"
+              >
+                Empezar ahora
+              </Link>
+              <Link
+                href="/gestoria/comprar-piso-sin-agencia"
+                className="rounded-full border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-800 hover:bg-white transition-colors"
+              >
+                Comprar sin agencia
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14 sm:py-16 bg-white border-t border-gold-100/80">
+        <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <EquipoNotariaFotoContenida
+            src={EQUIPO_IMAGENES.exitoNotaria2}
+            alt="Equipo y clientes en reunión previa a la firma en notaría"
+            size={EQUIPO_EXITO_NOTARIA_SIZES.exito2}
+          />
+          <div>
+            <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">Servicio al cliente</p>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 mb-2 leading-snug">
+              Contigo en cada fase
+            </h2>
+            <p className="text-gray-900 font-semibold mb-4">
+              Profesionalidad que se nota en las reuniones y en el día a día
+            </p>
+            <p className="text-gray-600 leading-relaxed mb-4 text-sm sm:text-base">
+              En mesa vemos papeles, plazos y ofertas. Si compras, sales sabiendo el siguiente paso —
+              no con más dudas que cuando entraste. Eso es gestoría inmobiliaria con garantías, no solo
+              un PDF enviado por correo.
+            </p>
+            <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
+              Antes de notaría repasamos arras, hipoteca, certificados y fechas con el banco y el
+              vendedor. Muchas operaciones se rompen por silencio: nuestro trabajo incluye esas llamadas
+              que evitan llegar al protocolo con una carpeta a medias — y al comprador sin protección.
+            </p>
           </div>
         </div>
       </section>
@@ -366,13 +470,11 @@ export default function EquipoInmonestLanding() {
               </Link>
             </div>
           </div>
-          <div className="relative aspect-[4/5] max-h-[560px] rounded-2xl overflow-hidden shadow-xl order-1 lg:order-2">
-            <Image
+          <div className="order-1 lg:order-2">
+            <EquipoNotariaFotoContenida
               src={EQUIPO_IMAGENES.danielEntregaLlavesCompra}
               alt="Daniel Hernández entrega las llaves a compradores tras el cierre con gestoría Inmonest"
-              fill
-              className="object-cover object-center"
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              size={EQUIPO_EXITO_NOTARIA_SIZES.llaves}
             />
           </div>
         </div>
