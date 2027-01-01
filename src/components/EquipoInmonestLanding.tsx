@@ -164,6 +164,55 @@ export default function EquipoInmonestLanding() {
         </div>
       </section>
 
+      {/* Por qué fundamos Inmonest */}
+      <section className="py-16 md:py-24 bg-white border-y border-gold-100">
+        <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="relative aspect-[5/4] sm:aspect-[4/3] rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5">
+            <Image
+              src={EQUIPO_IMAGENES.duoProtocolos}
+              alt="Daniel Hernández y María José Herrera, fundadores de Inmonest, ante archivos de protocolo notarial"
+              fill
+              className="object-cover object-center"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
+          <div>
+            <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">
+              Por qué creamos Inmonest
+            </p>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-5 leading-tight">
+              Salir de la dinámica de las agencias convencionales — y ofrecer un servicio justo
+            </h2>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              Esta imagen resume nuestro compromiso: un gestor inmobiliario y una abogada inmobiliaria,
+              unidos para que compradores y vendedores tengan las mismas garantías que una gran inmobiliaria,
+              sin comisiones abusivas ni malas praxis del sector.
+            </p>
+            <p className="text-gray-600 leading-relaxed mb-6">
+              Inmonest nació para que puedas comprar, vender o alquilar con precio transparente,
+              contratos pensados para tu caso y acompañamiento hasta notaría. La ética, la moral y la
+              transparencia no son eslóganes: son la base de cada expediente.
+            </p>
+            <ul className="flex flex-wrap gap-2 mb-8">
+              {['Ética', 'Transparencia', 'Equidad comprador y vendedor'].map((label) => (
+                <li
+                  key={label}
+                  className="rounded-full bg-cream-50 border border-gold-200/80 px-4 py-1.5 text-xs font-semibold text-gold-800"
+                >
+                  {label}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/sobre-nosotros"
+              className="text-gold-700 font-semibold text-sm hover:underline"
+            >
+              Misión y datos de Inmonest →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Daniel en oficina — servicio y atención */}
       <section className="py-16 bg-slate-900 text-white">
         <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
