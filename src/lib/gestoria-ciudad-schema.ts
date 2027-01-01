@@ -50,7 +50,7 @@ export function buildGestorPersonSchema() {
     '@type': 'Person',
     '@id': `${BASE_URL}/#daniel-hernandez`,
     name: GESTOR_DANIEL_HERNANDEZ.nombre,
-    jobTitle: 'Gestor inmobiliario',
+    jobTitle: 'Gestor administrativo y agente inmobiliario · fundador de Inmonest',
     worksFor: { '@id': ORGANIZATION_SCHEMA_ID },
     image: `${BASE_URL}${GESTOR_DANIEL_HERNANDEZ.foto}`,
     knowsAbout: [
@@ -86,7 +86,10 @@ export function buildGestoriaLandingSchemas(input: GestoriaLandingSeoInput) {
     name: 'Inmonest',
     url: BASE_URL,
     telephone: '+34745022862',
-    employee: { '@id': `${BASE_URL}/#daniel-hernandez` },
+    founder: [
+      { '@id': `${BASE_URL}/#daniel-hernandez` },
+      { '@id': `${BASE_URL}/#maria-jose-herrera` },
+    ],
   }
   if (includeRating) {
     provider.aggregateRating = buildGestoriaAggregateRatingSchema()

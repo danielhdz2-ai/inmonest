@@ -9,7 +9,7 @@ const BASE_URL = 'https://inmonest.com'
 export const metadata: Metadata = {
   title: 'Quiénes somos — Equipo Inmonest | Gestoría inmobiliaria para particulares',
   description:
-    'Daniel Hernández (gestor API, 20 años de experiencia) y María José Herrera (abogada inmobiliaria). Gestoría equitativa para comprar y vender sin agencia.',
+    'Daniel Hernández y María José Herrera, fundadores de Inmonest. Gestoría y abogacía inmobiliaria para comprar y vender sin agencia, con precio transparente.',
   alternates: { canonical: `${BASE_URL}/quienes-somos` },
   openGraph: {
     title: 'Quiénes somos — Inmonest',
@@ -35,15 +35,17 @@ const teamSchema = {
   name: 'Inmonest',
   url: BASE_URL,
   description: 'Gestoría inmobiliaria online para particulares en España.',
-  employee: [
+  founder: [
     {
       '@type': 'Person',
+      '@id': `${BASE_URL}/#daniel-hernandez`,
       name: 'Daniel Hernández',
       jobTitle: 'Gestor administrativo y agente inmobiliario',
       image: `${BASE_URL}${EQUIPO_IMAGENES.daniel}`,
     },
     {
       '@type': 'Person',
+      '@id': `${BASE_URL}/#maria-jose-herrera`,
       name: 'María José Herrera',
       jobTitle: 'Abogada especializada en derecho inmobiliario',
       image: `${BASE_URL}${EQUIPO_IMAGENES.mariaJose}`,

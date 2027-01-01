@@ -27,16 +27,17 @@ export default function EquipoInmonestLanding() {
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/40" />
         <div className="relative max-w-6xl mx-auto px-4 py-24 md:py-32">
           <p className="text-gold-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">
-            Quiénes somos
+            Fundadores de Inmonest · quiénes somos
           </p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold max-w-3xl leading-tight mb-6">
             Gestoría inmobiliaria para particulares:{' '}
             <span className="text-gold-300">equitativa, económica y con garantías</span>
           </h1>
           <p className="text-lg text-white/80 max-w-2xl leading-relaxed mb-8">
-            Inmonest nació para que compradores y vendedores puedan cerrar operaciones sin depender de
-            las malas prácticas de las agencias: comisiones abusivas, presión comercial y contratos
-            genéricos. Somos un equipo de gestoría y abogacía inmobiliaria al servicio del popular.
+            Daniel Hernández y María José Herrera fundaron Inmonest para que compradores y vendedores
+            puedan cerrar operaciones sin depender de las malas prácticas de las agencias: comisiones
+            abusivas, presión comercial y contratos genéricos. Gestoría y abogacía inmobiliaria al
+            servicio del popular.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -131,7 +132,9 @@ export default function EquipoInmonestLanding() {
       <section className="py-16 md:py-20 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
           <div className="order-2 lg:order-1">
-            <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-2">Asesoría jurídica</p>
+            <p className="text-gold-600 text-xs font-bold uppercase tracking-widest mb-2">
+              Fundadora · asesoría jurídica
+            </p>
             <h2 className="text-3xl font-extrabold text-gray-900 mb-2">María José Herrera</h2>
             <p className="text-gold-700 font-semibold mb-4">Abogada especializada en derecho inmobiliario</p>
             <p className="text-gray-600 leading-relaxed mb-6">
