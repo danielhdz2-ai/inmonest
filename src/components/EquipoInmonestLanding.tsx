@@ -16,7 +16,7 @@ export default function EquipoInmonestLanding() {
 
   return (
     <main className="min-h-screen bg-white">
-      {/* Hero como home: fondo negro, difuminado, imagen completa (contain) a la derecha */}
+      {/* Hero negro: imagen completa a la derecha; difuminado solo en el borde del panel de texto */}
       <section className="relative overflow-hidden min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex items-center bg-black text-white">
         <div className="absolute inset-0 z-0">
           <Image
@@ -24,49 +24,48 @@ export default function EquipoInmonestLanding() {
             alt="Daniel Hernández y María José Herrera, fundadores de Inmonest, ante archivos de protocolo notarial"
             fill
             priority
-            className="object-contain object-[72%_center] sm:object-[78%_center] lg:object-right"
+            className="object-contain object-[76%_center] sm:object-[82%_center] lg:object-[right_center]"
             sizes="100vw"
           />
         </div>
-        <div
-          className="absolute inset-0 z-[2] bg-gradient-to-r from-black/88 via-black/45 to-transparent"
-          aria-hidden
-        />
-        <div
-          className="absolute inset-0 z-[2] bg-gradient-to-t from-black/35 via-transparent to-black/20 pointer-events-none"
-          aria-hidden
-        />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
-          <div className="max-w-xl sm:max-w-lg lg:max-w-xl mr-auto text-left">
-            <p className="text-gold-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">
-              Fundadores de Inmonest · quiénes somos
-            </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] mb-6">
-              Gestoría inmobiliaria para particulares:{' '}
-              <span className="text-gold-300">equitativa, económica y con garantías</span>
-            </h1>
-            <p className="text-lg text-white/75 max-w-xl leading-relaxed mb-8">
-              Daniel Hernández y María José Herrera fundaron Inmonest para que compradores y vendedores
-              puedan cerrar operaciones sin depender de las malas prácticas de las agencias: comisiones
-              abusivas, presión comercial y contratos genéricos. Gestoría y abogacía inmobiliaria al
-              servicio del popular.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/gestoria/solicitar"
-                className="inline-flex items-center justify-center rounded-full bg-gold-500 px-6 py-3 text-sm font-bold text-white hover:bg-gold-600 transition-colors"
-              >
-                Solicitar gestoría
-              </Link>
-              <TrackedContactLink
-                event="click_phone"
-                city="gestoria"
-                href={GESTORIA_PHONE_HREF}
-                className="inline-flex items-center justify-center rounded-full border border-white/35 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
-              >
-                Llamar — {GESTORIA_PHONE_DISPLAY}
-              </TrackedContactLink>
+        <div className="relative z-10 flex w-full min-h-[inherit] items-center">
+          <div className="relative w-full sm:max-w-[88%] lg:max-w-[min(52rem,58%)] xl:max-w-[min(50rem,54%)] min-h-[inherit] flex items-center px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
+            <div className="absolute inset-0 bg-black" aria-hidden />
+            <div
+              className="absolute top-0 bottom-0 right-0 w-16 sm:w-20 lg:w-28 translate-x-full bg-gradient-to-r from-black to-transparent"
+              aria-hidden
+            />
+            <div className="relative max-w-xl sm:max-w-lg lg:max-w-xl text-left">
+              <p className="text-gold-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">
+                Fundadores de Inmonest · quiénes somos
+              </p>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] mb-6">
+                Gestoría inmobiliaria para particulares:{' '}
+                <span className="text-gold-300">equitativa, económica y con garantías</span>
+              </h1>
+              <p className="text-lg text-white/75 max-w-xl leading-relaxed mb-8">
+                Daniel Hernández y María José Herrera fundaron Inmonest para que compradores y vendedores
+                puedan cerrar operaciones sin depender de las malas prácticas de las agencias: comisiones
+                abusivas, presión comercial y contratos genéricos. Gestoría y abogacía inmobiliaria al
+                servicio del popular.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/gestoria/solicitar"
+                  className="inline-flex items-center justify-center rounded-full bg-gold-500 px-6 py-3 text-sm font-bold text-white hover:bg-gold-600 transition-colors"
+                >
+                  Solicitar gestoría
+                </Link>
+                <TrackedContactLink
+                  event="click_phone"
+                  city="gestoria"
+                  href={GESTORIA_PHONE_HREF}
+                  className="inline-flex items-center justify-center rounded-full border border-white/35 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+                >
+                  Llamar — {GESTORIA_PHONE_DISPLAY}
+                </TrackedContactLink>
+              </div>
             </div>
           </div>
         </div>
