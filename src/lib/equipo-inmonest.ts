@@ -6,7 +6,7 @@ export const EQUIPO_IMAGENES = {
   danielOficina: '/gestor/daniel-oficina.png',
   exitoNotaria1: '/gestor/exito1.jpg',
   exitoNotaria2: '/gestor/exito-notaria-2.jpeg',
-  exitoNotaria3: '/gestor/exito-notaria-3.jfif',
+  exitoNotaria3: '/gestor/exito-notaria-cierre.jpg',
 } as const
 
 export const SELLOS_EQUIPO = {

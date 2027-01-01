@@ -223,7 +223,10 @@ export default function EquipoInmonestLanding() {
             {[
               { src: EQUIPO_IMAGENES.exitoNotaria1, alt: 'Firma y asesoramiento en operación inmobiliaria' },
               { src: EQUIPO_IMAGENES.exitoNotaria2, alt: 'Reunión de compraventa ante notaría' },
-              { src: EQUIPO_IMAGENES.exitoNotaria3, alt: 'Cierre de operación entre particulares' },
+              {
+                src: EQUIPO_IMAGENES.exitoNotaria3,
+                alt: 'Compradores reciben las llaves tras firmar en notaría con Inmonest',
+              },
             ].map((img) => (
               <div key={img.src} className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-md">
                 <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="33vw" />
