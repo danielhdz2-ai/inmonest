@@ -16,37 +16,37 @@ export default function EquipoInmonestLanding() {
 
   return (
     <main className="min-h-screen bg-white">
-      {/* Hero oscuro + difuminado; imagen fundadores completa (contain, sin marco) */}
-      <section className="relative bg-slate-950 text-white overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center lg:justify-end lg:pe-6 xl:pe-10 pointer-events-none">
+      {/* Hero como home: fondo negro, difuminado, imagen completa (contain) a la derecha */}
+      <section className="relative overflow-hidden min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex items-center bg-black text-white">
+        <div className="absolute inset-0 z-0">
           <Image
             src={EQUIPO_IMAGENES.duoProtocolos}
             alt="Daniel Hernández y María José Herrera, fundadores de Inmonest, ante archivos de protocolo notarial"
-            width={1024}
-            height={768}
+            fill
             priority
-            className="w-auto h-auto max-h-[min(52vh,380px)] sm:max-h-[min(58vh,440px)] lg:max-h-[min(82vh,620px)] max-w-[100%] lg:max-w-[min(58vw,820px)] object-contain opacity-95"
-            sizes="(max-width: 1024px) 100vw, 58vw"
+            className="object-contain object-[72%_center] sm:object-[78%_center] lg:object-right"
+            sizes="100vw"
           />
         </div>
         <div
-          className="absolute inset-0 bg-gradient-to-r from-black from-[22%] via-black/90 via-[48%] to-black/35 lg:to-black/10"
+          className="absolute inset-0 z-[2] bg-gradient-to-r from-black/88 via-black/45 to-transparent"
           aria-hidden
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/40 lg:from-black/25 lg:to-transparent"
+          className="absolute inset-0 z-[2] bg-gradient-to-t from-black/35 via-transparent to-black/20 pointer-events-none"
           aria-hidden
         />
-        <div className="relative max-w-7xl mx-auto px-4 py-20 sm:py-24 md:py-32 grid lg:grid-cols-2 gap-10 items-center">
-          <div className="z-10 max-w-xl lg:max-w-none">
+
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
+          <div className="max-w-xl sm:max-w-lg lg:max-w-xl mr-auto text-left">
             <p className="text-gold-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">
               Fundadores de Inmonest · quiénes somos
             </p>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-6">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] mb-6">
               Gestoría inmobiliaria para particulares:{' '}
               <span className="text-gold-300">equitativa, económica y con garantías</span>
             </h1>
-            <p className="text-lg text-white/80 leading-relaxed mb-8">
+            <p className="text-lg text-white/75 max-w-xl leading-relaxed mb-8">
               Daniel Hernández y María José Herrera fundaron Inmonest para que compradores y vendedores
               puedan cerrar operaciones sin depender de las malas prácticas de las agencias: comisiones
               abusivas, presión comercial y contratos genéricos. Gestoría y abogacía inmobiliaria al
@@ -69,7 +69,6 @@ export default function EquipoInmonestLanding() {
               </TrackedContactLink>
             </div>
           </div>
-          <div className="hidden lg:block" aria-hidden />
         </div>
       </section>
 
