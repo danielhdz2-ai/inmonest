@@ -217,12 +217,12 @@ export default function EquipoInmonestLanding() {
       {/* Daniel en oficina — servicio y atención */}
       <section className="py-16 bg-slate-900 text-white">
         <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
-          <div className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl">
+          <div className="relative aspect-[4/3] sm:aspect-video rounded-2xl overflow-hidden shadow-2xl">
             <Image
               src={EQUIPO_IMAGENES.danielOficina}
               alt="Daniel Hernández atendiendo a clientes de gestoría inmobiliaria"
               fill
-              className="object-cover"
+              className="object-cover object-[50%_18%] sm:object-[50%_22%]"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           </div>
