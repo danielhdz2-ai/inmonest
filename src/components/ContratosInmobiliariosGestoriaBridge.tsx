@@ -7,6 +7,17 @@ type Props = {
   enlaceGestoria: string
 }
 
+const PORTAL_COMPRA_SLUGS = new Set([
+  'madrid',
+  'barcelona',
+  'valencia',
+  'sevilla',
+  'malaga',
+  'bilbao',
+  'zaragoza',
+  'alicante',
+])
+
 const VENTA_SLUGS = new Set([
   'madrid',
   'barcelona',
@@ -80,6 +91,28 @@ export default function ContratosInmobiliariosGestoriaBridge({
               Compra completa 687 €
             </Link>
           ) : null}
+          {PORTAL_COMPRA_SLUGS.has(ciudadSlug) ? (
+            <>
+              <Link
+                href={`/${ciudadSlug}/comprar-piso-sin-agencia`}
+                className="rounded-full border border-emerald-500/60 px-4 py-2 font-semibold text-emerald-950 hover:bg-emerald-50"
+              >
+                Comprar sin agencia
+              </Link>
+              <Link
+                href={`/${ciudadSlug}/arras-confirmatorias`}
+                className="rounded-full border border-gray-300 px-4 py-2 font-semibold hover:border-gold-400"
+              >
+                Arras confirmatorias
+              </Link>
+            </>
+          ) : null}
+          <Link
+            href="/gestoria/comprar-piso-sin-agencia"
+            className="rounded-full border border-gray-300 px-4 py-2 font-semibold hover:border-gold-400"
+          >
+            Hub compradores
+          </Link>
         </div>
       </div>
     </section>

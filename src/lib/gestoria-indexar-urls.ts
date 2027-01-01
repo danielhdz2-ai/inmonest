@@ -26,6 +26,7 @@ export const GESTORIA_INDEXAR_PRIORIDAD_ALTA = [
   '/gestoria/comprar-piso-sin-agencia',
   '/gestoria/arras-penitenciales-vs-confirmatorias',
   '/gestoria/contrato-arrendamiento-vivienda',
+  '/gestoria/ayuda-en-la-compra-particular',
   '/gestoria/compra-completa-reserva-escritura',
   '/gestoria/ayuda-en-la-compra',
   '/gestoria/venta-completa-reserva-escritura',
@@ -212,6 +213,30 @@ export function getGestoriaPrioridadAltaCompletas(): string[] {
 
 /** Enlaces internos destacados (home + /gestoria) */
 export const GESTORIA_ENLACES_INDEXACION = [
+  {
+    href: '/gestoria/comprar-piso-sin-agencia',
+    title: 'Comprar piso sin agencia',
+    description: 'Ayuda en la compra, arras y compra integral entre particulares.',
+    badge: 'Compradores',
+  },
+  {
+    href: '/gestoria/ayuda-en-la-compra-particular',
+    title: 'Ayuda compra a un particular',
+    description: `Gestoría cuando compras al propietario directamente.`,
+    badge: 'Long-tail',
+  },
+  {
+    href: '/barcelona/comprar-piso-sin-agencia',
+    title: 'Comprar sin agencia Barcelona',
+    description: 'Due diligence y arras en el mercado catalán.',
+    badge: 'BCN',
+  },
+  {
+    href: '/barcelona/pack-arras-vendedor',
+    title: 'Pack vendedor Barcelona (barrios)',
+    description: 'Arras + documentación por distrito.',
+    badge: 'BCN',
+  },
   {
     href: '/gestoria/barcelona',
     title: 'Gestoría inmobiliaria Barcelona',

@@ -121,6 +121,10 @@ export default function ComprarPisoSinAgenciaGestoriaPage() {
         </ol>
         <h3>Por ciudad</h3>
         <p>
+          <Link href="/gestoria/ayuda-en-la-compra-particular">Ayuda en la compra a un particular</Link> (mismo
+          servicio, enfoque long-tail).
+        </p>
+        <p>
           Landings locales (mismo servicio, contexto de mercado):{' '}
           <Link href="/barcelona/comprar-piso-sin-agencia">Barcelona</Link>,{' '}
           <Link href="/madrid/comprar-piso-sin-agencia">Madrid</Link>,{' '}

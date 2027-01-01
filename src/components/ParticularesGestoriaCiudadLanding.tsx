@@ -390,7 +390,11 @@ export default function ParticularesGestoriaCiudadLanding({
         </section>
       )}
 
-      <ParticularesGestoriaServiciosCatalog ciudad={ciudad} nombre={nombre} />
+      <ParticularesGestoriaServiciosCatalog
+        ciudad={ciudad}
+        nombre={nombre}
+        focus={variant === 'comprar-piso-sin-agencia' ? 'comprar' : 'default'}
+      />
 
       {isCompraventaSinAgencia && (
         <GestorContactBanner

@@ -46,6 +46,7 @@ export function collectIndexableMarketingPaths(): string[] {
   ])
   const portalBarcelonaExtra = [
     '/barcelona/alquiler-temporada-estudiantes',
+    '/barcelona/pack-arras-vendedor',
   ]
 
   const barcelonaBarrios = [

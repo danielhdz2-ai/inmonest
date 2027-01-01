@@ -12,6 +12,7 @@ import CiudadHubMercado from '@/components/CiudadHubMercado'
 import CiudadHubFaq from '@/components/CiudadHubFaq'
 import JsonLd from '@/components/JsonLd'
 import GestoriaHubConversionFooter from '@/components/GestoriaHubConversionFooter'
+import CiudadHubParticularesSinAgenciaStrip from '@/components/CiudadHubParticularesSinAgenciaStrip'
 import GestoriaCiudadAgenciasBanner from '@/components/GestoriaCiudadAgenciasBanner'
 import { GESTORIA_MADRID_FAQ } from '@/lib/gestoria-madrid-faq'
 import {
@@ -394,6 +395,8 @@ export default function GestoriaMadridPage() {
             </Link>
           </div>
         </section>
+
+        <CiudadHubParticularesSinAgenciaStrip ciudadSlug="madrid" ciudadNombre="Madrid" />
 
         {/* Otras ciudades */}
         <section className="py-12 bg-white border-t border-gray-200">

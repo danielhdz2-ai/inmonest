@@ -10,6 +10,7 @@ import CiudadHubRazones from '@/components/CiudadHubRazones'
 import ComprarConSeguridad from '@/components/ComprarConSeguridad'
 import GestoriaCiudadServiciosYPanel from '@/components/GestoriaCiudadServiciosYPanel'
 import GestoriaHubConversionFooter from '@/components/GestoriaHubConversionFooter'
+import CiudadHubParticularesSinAgenciaStrip from '@/components/CiudadHubParticularesSinAgenciaStrip'
 import GestoriaCiudadAgenciasBanner from '@/components/GestoriaCiudadAgenciasBanner'
 import GestoriaLandingSeo from '@/components/GestoriaLandingSeo'
 import type { CiudadHubConfig } from '@/lib/gestoria-ciudad-hub-data'
@@ -125,6 +126,7 @@ export default function CiudadHubLandingPage({ config }: CiudadHubLandingPagePro
         {isAgenciaGestoriaCiudadSlug(slug) && (
           <GestoriaCiudadAgenciasBanner ciudadSlug={slug} ciudadNombre={nombre} />
         )}
+        <CiudadHubParticularesSinAgenciaStrip ciudadSlug={slug} ciudadNombre={nombre} />
       </main>
 
       <GestoriaHubConversionFooter
