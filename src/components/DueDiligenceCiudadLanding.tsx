@@ -26,6 +26,7 @@ import { GestoriaImageBanner, GestoriaCtaBanner } from '@/components/ui/Gestoria
 import { DUE_DILIGENCE_LANDING, getCiudadCtaImage } from '@/lib/gestoria-images'
 import { GESTORIA_TRAMITE_ONLINE_SHORT } from '@/lib/gestoria-tramite-online'
 import GestoriaTramiteOnlineNote from '@/components/GestoriaTramiteOnlineNote'
+import GestoriaCompraAcompanamientoHistorias from '@/components/GestoriaCompraAcompanamientoHistorias'
 import GestoriaDueDiligenceModulosCompletos, {
   GestoriaDueDiligenceTramiteOnlineSection,
 } from '@/components/GestoriaDueDiligenceModulosCompletos'
@@ -255,6 +256,8 @@ export default function DueDiligenceCiudadLanding({ config }: DueDiligenceCiudad
         panelAnchorId={PANEL_DUE_DILIGENCE_ID}
         partes={{ tramiteOnline: false }}
       />
+
+      <GestoriaCompraAcompanamientoHistorias ciudadNombre={nombre} />
 
       {/* Qué revisamos */}
       <section className="py-16 px-4 bg-slate-50 border-y border-gray-200">

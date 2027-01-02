@@ -43,6 +43,8 @@ import GestoriaLandingCiudadesGrid from '@/components/GestoriaLandingCiudadesGri
 import GestoriaLandingExtras from '@/components/GestoriaLandingExtras'
 import GestoriaBlindajeOperacion from '@/components/GestoriaBlindajeOperacion'
 import ComoTrabajamosGestoria from '@/components/ComoTrabajamosGestoria'
+import GestoriaCompraAcompanamientoHistorias from '@/components/GestoriaCompraAcompanamientoHistorias'
+import { shouldShowGestoriaCompraHistorias } from '@/lib/gestoria-compra-historias'
 import { withFirmaCertIncluido } from '@/lib/firmacert'
 import { GestoriaCheckIcon } from '@/components/ui/GestoriaCheckIcon'
 import { GESTORIA_SERVICIOS_ADICIONALES } from '@/lib/gestoria-servicios-adicionales'
@@ -1342,6 +1344,8 @@ export default async function ServicioGestoriaPage({
         ) : null}
 
         <ComoTrabajamosGestoria servicioSlug={servicio} servicioNombre={data.nombre} />
+
+        {shouldShowGestoriaCompraHistorias(servicio) ? <GestoriaCompraAcompanamientoHistorias /> : null}
 
         <GestoriaLandingExtras
           servicio={servicio}

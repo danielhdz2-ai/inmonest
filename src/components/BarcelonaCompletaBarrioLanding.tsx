@@ -8,6 +8,7 @@ import WhatsAppButton from '@/components/WhatsAppButton'
 import AgenciaGestoriaPanelDemo from '@/app/agencias/gestoria/AgenciaGestoriaPanelDemo'
 import TestimoniosSection from '@/components/TestimoniosSection'
 import GestoriaLandingExtras from '@/components/GestoriaLandingExtras'
+import GestoriaCompraAcompanamientoHistorias from '@/components/GestoriaCompraAcompanamientoHistorias'
 import { GestoriaCheckIcon } from '@/components/ui/GestoriaCheckIcon'
 import { gestoriaLandingBreadcrumbs, howToStepsFromCompletaBloques } from '@/lib/gestoria-ciudad-schema'
 import {
@@ -206,6 +207,8 @@ export default function BarcelonaCompletaBarrioLanding({ modo, config, otrosBarr
         }
         modalidadOverlay={`${allBarrios.length} barrios · panel online · Les Corts presencial`}
       />
+
+      {!isVenta ? <GestoriaCompraAcompanamientoHistorias ciudadNombre={config.nombre} /> : null}
 
       <div id="panel-gestoria-demo" className="scroll-mt-24">
         <AgenciaGestoriaPanelDemo

@@ -27,6 +27,7 @@ import GestoriaTramiteOnlineNote from '@/components/GestoriaTramiteOnlineNote'
 import GestoriaBarrioBarcelonaFaqAboveFold from '@/components/GestoriaBarrioBarcelonaFaqAboveFold'
 import GestoriaBarcelonaHubMiniStrip from '@/components/GestoriaBarcelonaHubMiniStrip'
 import GestoriaPackArrasDocumentalModulosCompletos from '@/components/GestoriaPackArrasDocumentalModulosCompletos'
+import GestoriaCompraAcompanamientoHistorias from '@/components/GestoriaCompraAcompanamientoHistorias'
 import type { ReactNode } from 'react'
 import {
   gestoriaLandingHeroH1,
@@ -235,6 +236,10 @@ export default function PackArrasDocumentalCiudadLanding({
           }
         />
       ) : null}
+
+      <GestoriaCompraAcompanamientoHistorias
+        ciudadNombre={barrioNombre ?? nombre}
+      />
 
       {/* Diferencia vs otros servicios */}
       <section className="py-16 px-4 bg-slate-50 border-y border-gray-200">

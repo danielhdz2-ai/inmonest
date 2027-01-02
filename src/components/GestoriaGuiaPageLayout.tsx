@@ -4,6 +4,8 @@ import GestoriaLandingExtras from '@/components/GestoriaLandingExtras'
 import { GestoriaImageBanner, GestoriaCtaBanner } from '@/components/ui/GestoriaImageBanner'
 import type { RelacionadoServicio } from '@/lib/gestoria-relacionados'
 import { cn } from '@/lib/cn'
+import GestoriaCompraAcompanamientoHistorias from '@/components/GestoriaCompraAcompanamientoHistorias'
+import { shouldShowGestoriaCompraHistorias } from '@/lib/gestoria-compra-historias'
 
 export type GestoriaGuiaHeroAction = {
   href: string
@@ -126,6 +128,8 @@ export default function GestoriaGuiaPageLayout({
         </div>
 
         {belowHero}
+
+        {shouldShowGestoriaCompraHistorias(servicio) ? <GestoriaCompraAcompanamientoHistorias /> : null}
 
         <article className="max-w-4xl mx-auto px-4 sm:px-6 pb-12 space-y-12 text-gray-700">
           {children}

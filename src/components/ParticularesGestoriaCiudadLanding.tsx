@@ -30,6 +30,7 @@ import { LANDINGS_CIUDAD_PREMIUM_SLUGS } from '@/lib/landings-ciudad-premium'
 import BarcelonaConversionStrip from '@/components/BarcelonaConversionStrip'
 import AlquilerParticularesTopBanner from '@/components/marketing/AlquilerParticularesTopBanner'
 import GestorContactBanner from '@/components/GestorContactBanner'
+import GestoriaCompraAcompanamientoHistorias from '@/components/GestoriaCompraAcompanamientoHistorias'
 import GestorDanielSection from '@/components/GestorDanielSection'
 import { getGestorCopy } from '@/lib/gestoria-servicio-template'
 
@@ -364,6 +365,10 @@ export default function ParticularesGestoriaCiudadLanding({
           imagePosition="left"
         />
       )}
+
+      {variant === 'comprar-piso-sin-agencia' ? (
+        <GestoriaCompraAcompanamientoHistorias ciudadNombre={nombre} />
+      ) : null}
 
       {mercado &&
         (variant === 'pisos' || variant === 'vender-piso' || variant === 'comprar-piso-sin-agencia') && (

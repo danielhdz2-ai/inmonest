@@ -13,6 +13,7 @@ import CompletaServiciosDetalle from '@/components/CompletaServiciosDetalle'
 import GestoriaCompletaModalidadSections from '@/components/GestoriaCompletaModalidadSections'
 import InmonestOficinaBarcelonaSection from '@/components/InmonestOficinaBarcelonaSection'
 import BarcelonaCompletaBarriosHubSection from '@/components/BarcelonaCompletaBarriosHubSection'
+import GestoriaCompraAcompanamientoHistorias from '@/components/GestoriaCompraAcompanamientoHistorias'
 import type { CompraCompletaCiudadConfig } from '@/lib/compra-completa-ciudad-data'
 import { COMPRA_COMPLETA_PRECIO } from '@/lib/compra-completa-ciudad-data'
 import { getCompraCompletaFaq } from '@/lib/compra-completa-ciudad-faq'
@@ -120,6 +121,8 @@ export default function CompraCompletaCiudadLanding({ config }: Props) {
         solicitarHref={SOLICITAR_URL}
         showDespachoBarcelona={slug === 'barcelona'}
       />
+
+      <GestoriaCompraAcompanamientoHistorias ciudadNombre={nombre} />
 
       <CompletaServiciosDetalle
         modo="compra"
