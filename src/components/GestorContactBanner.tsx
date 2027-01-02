@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 import {
   GESTORIA_PHONE_DISPLAY,
   GESTORIA_PHONE_HREF,
+  GESTORIA_WHATSAPP_CTA_LABEL,
   gestoriaWhatsAppMessageForPath,
 } from '@/lib/gestoria-contact'
 
@@ -67,7 +68,7 @@ export default function GestorContactBanner({
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
             >
-              WhatsApp con Daniel
+              {GESTORIA_WHATSAPP_CTA_LABEL}
             </TrackedContactLink>
           </div>
         </GestoriaImageBanner>

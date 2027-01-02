@@ -5,6 +5,7 @@ import { gtmPush } from '@/components/GTMProvider'
 import {
   buildGestoriaWhatsAppHref,
   gestoriaWhatsAppMessageForPath,
+  GESTORIA_WHATSAPP_CTA_LABEL,
   shouldShowGestoriaPhone,
 } from '@/lib/gestoria-contact'
 
@@ -45,7 +46,7 @@ export default function WhatsAppButton() {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Contactar por WhatsApp"
+        aria-label={GESTORIA_WHATSAPP_CTA_LABEL}
         onClick={() => gtmPush({ event: 'wa_click', wa_source: 'floating', page_path: path })}
         className={`wa-pulse fixed z-50 flex items-center justify-center w-14 h-14 rounded-full bg-[#25d366] shadow-lg hover:bg-[#1ebe5d] transition-colors max-lg:bottom-[calc(9.5rem+env(safe-area-inset-bottom))] max-lg:right-4 bottom-24 right-6 ${
           hideOnMobileSticky ? 'hidden lg:flex' : ''

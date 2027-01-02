@@ -6,7 +6,13 @@ import {
   GESTOR_MARIA_JOSE_HERRERA,
   GESTORIA_COMO_TRABAJAMOS_IMAGEN,
 } from '@/lib/gestores-inmonest'
-import { GESTORIA_PHONE_DISPLAY, GESTORIA_PHONE_HREF } from '@/lib/gestoria-contact'
+import {
+  GESTORIA_PHONE_DISPLAY,
+  GESTORIA_COMO_TRABAJAMOS_CONTACTO,
+  GESTORIA_PHONE_HREF,
+  GESTORIA_WHATSAPP_CTA_LABEL,
+  gestoriaWhatsAppMessageToDaniel,
+} from '@/lib/gestoria-contact'
 
 type Props = {
   servicioSlug: string
@@ -39,7 +45,9 @@ const PASOS = [
 export default function ComoTrabajamosGestoria({ servicioSlug, servicioNombre }: Props) {
   const intro = getComoTrabajamosIntro(servicioSlug, servicioNombre)
   const wa = encodeURIComponent(
-    `Hola, tengo dudas sobre ${servicioNombre} antes de contratar. Quiero hablar con Daniel o María José.`,
+    gestoriaWhatsAppMessageToDaniel(
+      `Tengo dudas sobre ${servicioNombre} antes de contratar y quiero hablar contigo.`,
+    ),
   )
 
   return (
@@ -57,7 +65,7 @@ export default function ComoTrabajamosGestoria({ servicioSlug, servicioNombre }:
           <p className="text-sm font-semibold">
             {GESTOR_DANIEL_HERNANDEZ.nombre} · {GESTOR_MARIA_JOSE_HERRERA.nombre}
           </p>
-          <p className="text-xs text-white/80">Contacta con Daniel o con María José antes de contratar</p>
+          <p className="text-xs text-white/80">Contacta con Daniel antes de contratar</p>
         </div>
       </div>
 
@@ -66,7 +74,7 @@ export default function ComoTrabajamosGestoria({ servicioSlug, servicioNombre }:
           Cómo trabajamos
         </p>
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
-          Primero hablas con un gestor. Después decides.
+          Primero hablas con tu gestor. Después decides.
         </h2>
         <p className="text-gray-600 mb-6 leading-relaxed">{intro}</p>
 
@@ -84,9 +92,7 @@ export default function ComoTrabajamosGestoria({ servicioSlug, servicioNombre }:
           ))}
         </ol>
 
-        <p className="text-sm text-gray-600 mb-4">
-          Teléfono y WhatsApp directos — te responde el equipo de gestoría (Daniel o María José).
-        </p>
+        <p className="text-sm text-gray-600 mb-4">{GESTORIA_COMO_TRABAJAMOS_CONTACTO}</p>
 
         <div className="flex flex-wrap gap-3">
           <TrackedContactLink
@@ -105,7 +111,7 @@ export default function ComoTrabajamosGestoria({ servicioSlug, servicioNombre }:
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl border border-green-600 text-green-700 hover:bg-green-50 font-semibold px-5 py-3 text-sm"
           >
-            WhatsApp con Daniel o María José
+            {GESTORIA_WHATSAPP_CTA_LABEL}
           </TrackedContactLink>
         </div>
       </div>

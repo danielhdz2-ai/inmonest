@@ -8,7 +8,23 @@ export const GESTORIA_PHONE_TEL = '+34745022862'
 export const GESTORIA_PHONE_HREF = `tel:${GESTORIA_PHONE_TEL}`
 export const GESTORIA_PHONE_WA = '34745022862'
 
+/** Texto del botón/enlace de WhatsApp en landings y módulos de contacto. */
+export const GESTORIA_WHATSAPP_CTA_LABEL = 'Contacta con Daniel'
+
+/** Copy bajo los pasos del módulo «Cómo trabajamos». */
+export const GESTORIA_COMO_TRABAJAMOS_CONTACTO =
+  'Teléfono y WhatsApp directos — te responde el equipo de gestoría (Daniel o María José).'
+
 const WEB_FIRMA = '— Contacto desde la web inmonest.com'
+
+/** Saludo estándar al abrir WhatsApp (canal a Daniel). */
+export function gestoriaWhatsAppMessageToDaniel(cuerpo: string): string {
+  const trimmed = cuerpo.trim()
+  if (/^hola\s+daniel\b/i.test(trimmed)) return trimmed
+  const body = trimmed.replace(/^[Hh]ola,?\s*/, '')
+  const sentence = body.endsWith('.') ? body : `${body}.`
+  return `Hola Daniel, ${sentence.charAt(0).toLowerCase()}${sentence.slice(1)}`
+}
 
 /** Slug de URL → slug de catálogo (cuando la ruta no coincide con el producto). */
 const PATH_SERVICIO_ALIASES: Record<string, string> = {
@@ -30,7 +46,9 @@ const SEGMENTO_SIN_CATALOGO: Record<string, string> = {
 }
 
 export function buildGestoriaLandingWhatsAppMessage(producto: string): string {
-  return `Hola, buenas. Estoy interesado en recibir información sobre ${producto} (gestoría inmobiliaria Inmonest). ${WEB_FIRMA}`
+  return gestoriaWhatsAppMessageToDaniel(
+    `Estoy interesado en recibir información sobre ${producto} (gestoría inmobiliaria Inmonest). ${WEB_FIRMA}`,
+  )
 }
 
 /** @deprecated Usar buildGestoriaLandingWhatsAppMessage(resolveProductoLandingFromPath(path)) */

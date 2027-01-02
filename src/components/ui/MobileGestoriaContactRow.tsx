@@ -2,7 +2,11 @@
 
 import { usePathname } from 'next/navigation'
 import TrackedContactLink from '@/components/TrackedContactLink'
-import { GESTORIA_PHONE_HREF, gestoriaWhatsAppMessageForPath } from '@/lib/gestoria-contact'
+import {
+  GESTORIA_PHONE_HREF,
+  GESTORIA_WHATSAPP_CTA_LABEL,
+  gestoriaWhatsAppMessageForPath,
+} from '@/lib/gestoria-contact'
 
 const WA = '34745022862'
 
@@ -40,9 +44,9 @@ export function MobileGestoriaContactRow({
         href={waHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-gold-400/60 bg-white/10 text-white font-semibold py-3 text-sm touch-manipulation min-h-[44px] backdrop-blur-sm"
+        className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl border-2 border-gold-400/60 bg-white/10 text-white font-semibold py-3 text-xs sm:text-sm touch-manipulation min-h-[44px] backdrop-blur-sm px-1.5 text-center leading-tight"
       >
-        WhatsApp
+        {GESTORIA_WHATSAPP_CTA_LABEL}
       </TrackedContactLink>
     </div>
   )

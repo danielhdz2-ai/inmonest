@@ -1,11 +1,13 @@
 import Image from 'next/image'
 import TrackedContactLink from '@/components/TrackedContactLink'
+import { GESTOR_DANIEL_HERNANDEZ, GESTORIA_COMO_TRABAJAMOS_DANIEL_IMAGEN } from '@/lib/gestores-inmonest'
 import {
-  GESTOR_DANIEL_HERNANDEZ,
-  GESTOR_MARIA_JOSE_HERRERA,
-  GESTORIA_COMO_TRABAJAMOS_DANIEL_IMAGEN,
-} from '@/lib/gestores-inmonest'
-import { GESTORIA_PHONE_DISPLAY, GESTORIA_PHONE_HREF } from '@/lib/gestoria-contact'
+  GESTORIA_PHONE_DISPLAY,
+  GESTORIA_COMO_TRABAJAMOS_CONTACTO,
+  GESTORIA_PHONE_HREF,
+  GESTORIA_WHATSAPP_CTA_LABEL,
+  gestoriaWhatsAppMessageToDaniel,
+} from '@/lib/gestoria-contact'
 
 type Props = {
   ciudad: string
@@ -39,7 +41,9 @@ const PASOS = [
 export default function ComoTrabajamosContrato({ ciudad, ciudadSlug, servicio }: Props) {
   const servicioLabel = servicio === 'alquiler' ? 'contrato de alquiler' : 'contrato de arras'
   const wa = encodeURIComponent(
-    `Hola, necesito info sobre el ${servicioLabel} en ${ciudad}. Quiero hablar con Daniel o María José.`,
+    gestoriaWhatsAppMessageToDaniel(
+      `Necesito información sobre el ${servicioLabel} en ${ciudad} antes de contratar.`,
+    ),
   )
 
   return (
@@ -56,7 +60,7 @@ export default function ComoTrabajamosContrato({ ciudad, ciudadSlug, servicio }:
         <div className="absolute bottom-4 left-4 right-4 text-white">
           <p className="text-sm font-semibold">{GESTOR_DANIEL_HERNANDEZ.nombre}</p>
           <p className="text-xs text-white/80">
-            Contacta con Daniel o con María José · {ciudad}
+            Contacta con Daniel · {ciudad}
           </p>
         </div>
       </div>
@@ -64,12 +68,12 @@ export default function ComoTrabajamosContrato({ ciudad, ciudadSlug, servicio }:
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-gold-500 mb-2">Cómo trabajamos</p>
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
-          Primero hablas con un gestor. Después decides.
+          Primero hablas con tu gestor. Después decides.
         </h2>
         <p className="text-gray-600 mb-6 leading-relaxed">
-          No vendemos plantillas: te atendemos como gestoría inmobiliaria especializada. Llamas, resolvemos dudas del{' '}
-          {servicio === 'alquiler' ? 'alquiler' : 'contrato de arras'} en {ciudad}, y solo si te encaja contratas la
-          redacción.
+          Contáctanos y explícanos tu situación con el{' '}
+          {servicio === 'alquiler' ? 'alquiler' : 'contrato de arras'} en {ciudad}: qué necesitas exactamente y en qué
+          plazo. Te asesoramos; a partir de ahí, tú decides si contratas la redacción.
         </p>
 
         <ol className="space-y-4 mb-6">
@@ -86,9 +90,7 @@ export default function ComoTrabajamosContrato({ ciudad, ciudadSlug, servicio }:
           ))}
         </ol>
 
-        <p className="text-sm text-gray-600 mb-4">
-          Teléfono y WhatsApp directos — {GESTOR_DANIEL_HERNANDEZ.nombre} o {GESTOR_MARIA_JOSE_HERRERA.nombre}.
-        </p>
+        <p className="text-sm text-gray-600 mb-4">{GESTORIA_COMO_TRABAJAMOS_CONTACTO}</p>
 
         <div className="flex flex-wrap gap-3">
           <TrackedContactLink
@@ -107,7 +109,7 @@ export default function ComoTrabajamosContrato({ ciudad, ciudadSlug, servicio }:
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl border border-green-600 text-green-700 hover:bg-green-50 font-semibold px-5 py-3 text-sm"
           >
-            WhatsApp con Daniel o María José
+            {GESTORIA_WHATSAPP_CTA_LABEL}
           </TrackedContactLink>
         </div>
       </div>

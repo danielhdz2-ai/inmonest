@@ -27,7 +27,7 @@ export default function GestoriaCompletaNacionalAboveFold({ modo, precio, solici
           </p>
           <ul className="text-sm text-gray-600 space-y-1 mb-6 list-disc pl-5">
             <li>Arras o reserva redactadas o corregidas por gestor</li>
-            <li>Panel de cliente y WhatsApp con Daniel</li>
+            <li>Panel de cliente y Contacta con Daniel por WhatsApp</li>
             <li>Online o cita en Barcelona (Les Corts) si lo necesitas</li>
           </ul>
           <div className="flex flex-wrap gap-3">

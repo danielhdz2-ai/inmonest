@@ -547,7 +547,7 @@ export default function ContratoAlquilerBarrioBarcelonaLanding({ config }: Props
               href="#gestor-daniel"
               className="border border-white/20 text-white hover:bg-white/10 font-medium py-3 px-8 rounded-xl transition-colors"
             >
-              WhatsApp con Daniel
+              Contacta con Daniel
             </a>
           </div>
         </section>

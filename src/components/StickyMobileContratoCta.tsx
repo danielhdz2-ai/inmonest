@@ -3,7 +3,11 @@
 import { usePathname } from 'next/navigation'
 import TrackedContactLink from '@/components/TrackedContactLink'
 import { mobileNavBottom } from '@/lib/mobile-app-layout'
-import { GESTORIA_PHONE_HREF, gestoriaWhatsAppMessageForPath } from '@/lib/gestoria-contact'
+import {
+  GESTORIA_PHONE_HREF,
+  GESTORIA_WHATSAPP_CTA_LABEL,
+  gestoriaWhatsAppMessageForPath,
+} from '@/lib/gestoria-contact'
 
 type Servicio = 'alquiler' | 'arras' | 'gestoria' | 'due-diligence'
 
@@ -51,9 +55,9 @@ export default function StickyMobileContratoCta({
           href={`https://wa.me/${WA}?text=${waText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500/20 border border-gold-400/50 hover:bg-gold-500/30 text-gold-200 font-bold py-3 text-sm min-h-[44px] touch-manipulation"
+          className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-gold-500/20 border border-gold-400/50 hover:bg-gold-500/30 text-gold-200 font-bold py-3 text-xs sm:text-sm min-h-[44px] touch-manipulation px-1.5 text-center leading-tight"
         >
-          WhatsApp
+          {GESTORIA_WHATSAPP_CTA_LABEL}
         </TrackedContactLink>
       </div>
     </div>

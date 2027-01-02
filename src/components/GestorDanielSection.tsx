@@ -4,6 +4,8 @@ import {
   GESTORIA_PHONE_DISPLAY,
   GESTORIA_PHONE_HREF,
   GESTORIA_PHONE_WA,
+  GESTORIA_WHATSAPP_CTA_LABEL,
+  gestoriaWhatsAppMessageToDaniel,
 } from '@/lib/gestoria-contact'
 import type { GestorServicioCopy } from '@/lib/gestoria-servicio-template'
 import TrackedContactLink from '@/components/TrackedContactLink'
@@ -15,7 +17,9 @@ type GestorDanielSectionProps = {
 }
 
 export default function GestorDanielSection({ copy, whatsappMessage }: GestorDanielSectionProps) {
-  const waHref = `https://wa.me/${GESTORIA_PHONE_WA}?text=${encodeURIComponent(whatsappMessage)}`
+  const waHref = `https://wa.me/${GESTORIA_PHONE_WA}?text=${encodeURIComponent(
+    gestoriaWhatsAppMessageToDaniel(whatsappMessage),
+  )}`
 
   return (
     <section id="gestor-daniel" className="scroll-mt-24 rounded-2xl bg-black py-14 px-6 sm:px-10">
@@ -71,7 +75,7 @@ export default function GestorDanielSection({ copy, whatsappMessage }: GestorDan
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gold-600 transition-colors"
             >
-              WhatsApp con Daniel
+              {GESTORIA_WHATSAPP_CTA_LABEL}
             </a>
             <TrackedContactLink
               event="click_phone"

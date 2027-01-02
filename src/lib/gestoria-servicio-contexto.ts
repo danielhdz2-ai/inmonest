@@ -545,24 +545,34 @@ export function getBeneficiosServicio(slug: string): BeneficioItem[] {
   return SLUG_BENEFICIOS_OVERRIDES[slug] ?? FAMILIA_BENEFICIOS[familiaPorSlug(slug)]
 }
 
+function introComoTrabajamosGenerico(detalleSituacion: string, nombreServicio: string): string {
+  return `Contáctanos: explícanos cuál es tu situación, qué necesitas exactamente${detalleSituacion} y te asesoramos con el ${nombreServicio.toLowerCase()}. A partir de ahí, tú decides si contratas.`
+}
+
 export function getComoTrabajamosIntro(slug: string, nombre: string): string {
   if (slug === 'alquiler-local-comercial') {
-    return `No enviamos plantillas por email y desaparecemos. Primero entendemos si eres propietario o arrendatario, revisamos actividad permitida, licencia, renta y obras del local — y solo después redactamos tu ${nombre.toLowerCase()}.`
+    return introComoTrabajamosGenerico(
+      ' (propietario o arrendatario, actividad, licencia, renta y obras del local)',
+      nombre,
+    )
   }
   const familia = familiaPorSlug(slug)
   switch (familia) {
     case 'alquiler':
-      return `No enviamos plantillas por email y desaparecemos. Primero entendemos si eres propietario o inquilino, revisamos los datos del piso y solo después redactamos tu ${nombre.toLowerCase()}.`
+      return introComoTrabajamosGenerico(' (propietario o inquilino, datos del piso y plazos)', nombre)
     case 'compraventa':
-      return `Antes de redactar tu ${nombre.toLowerCase()}, confirmamos datos de las partes, coherencia registral y condiciones de la operación. Hablas con un gestor real — luego decides si contratas.`
+      return introComoTrabajamosGenerico(
+        ' (partes, inmueble, precio y condiciones de la operación)',
+        nombre,
+      )
     case 'revision':
-      return `Subes el borrador que te han dado, un gestor lo analiza cláusula a cláusula y recibes un informe claro antes de firmar o entregar dinero. Sin letra pequeña ni sorpresas.`
+      return `Contáctanos y cuéntanos qué documento tienes que firmar o revisar. Explícanos tu situación; te asesoramos cláusula a cláusula y tú decides si contratas la revisión.`
     case 'due-diligence':
-      return `Recopilamos la documentación del inmueble, la contrastamos con registral y urbanística, y te entregamos un informe para decidir si compras con tranquilidad o renegocias.`
+      return `Contáctanos y explícanos el inmueble y la fase de la compra. Te asesoramos sobre la documentación a revisar; después, tú decides si encaja nuestro informe pre-compra.`
     case 'premium-compra':
     case 'premium-venta':
-      return `Te asignamos un gestor desde el primer contacto. Coordina contratos, plazos, notaría e impuestos hasta cerrar la operación con todas las garantías.`
+      return `Contáctanos y cuéntanos tu operación de principio a fin. Te asignamos seguimiento de gestor y, con la información clara, tú decides si contratas el acompañamiento integral.`
     default:
-      return `En Inmonest hablas con un gestor antes de pagar. Resolvemos dudas sobre tu ${nombre.toLowerCase()}, te explicamos qué incluye el servicio y solo entonces solicitas la redacción o revisión.`
+      return introComoTrabajamosGenerico('', nombre)
   }
 }

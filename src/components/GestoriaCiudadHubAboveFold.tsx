@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import GestoriaServicioFaqAboveFold from '@/components/GestoriaServicioFaqAboveFold'
-import { buildGestoriaWhatsAppHref } from '@/lib/gestoria-contact'
+import { buildGestoriaWhatsAppHref, GESTORIA_WHATSAPP_CTA_LABEL } from '@/lib/gestoria-contact'
 
 type FaqItem = { q: string; a: string }
 
@@ -28,7 +28,7 @@ export default function GestoriaCiudadHubAboveFold({ ciudadNombre, faqs, whatsap
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white hover:opacity-90"
           >
-            WhatsApp con Daniel
+            {GESTORIA_WHATSAPP_CTA_LABEL}
           </Link>
         </div>
       </section>
